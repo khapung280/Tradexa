@@ -24,6 +24,7 @@ th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #2a3324;
 canvas { width: 100%; height: 360px; background: #121710; border-radius: 12px; }
 .muted { color: #9aa890; }
 .error { color: #f0b4a8; }
+.state { margin: 0; font-size: 22px; letter-spacing: 0.04em; }
 @media (max-width: 720px) {
   header { display: block; }
   header, nav, main { padding: 16px; }

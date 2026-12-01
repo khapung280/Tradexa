@@ -236,6 +236,21 @@ describe("decision safety", () => {
     expect(providerJson.actionable).toBe(false);
   });
 
+  it("keeps an AI BUY or SELL from becoming the decision", async () => {
+    for (const classification of ["BUY", "SELL"] as const) {
+      const result = await runDecision({
+        symbol: "EURUSD",
+        nowMs: NOW,
+        analyze: analyzeFrom([section("H1", "bullish"), section("H4", "bearish")]),
+        provider: provider(validAssessment(classification, ["TREND_H1_BULLISH"])),
+      });
+      expect(result.finalClassification).toBe("WAIT");
+      expect(result.actionable).toBe(false);
+      expect(result.finalLabel).toBe(LIVE_WAIT_LABEL);
+      expect(result.levels.entry).toBe("NOT AVAILABLE");
+    }
+  });
+
   it("fails closed when the provider times out, is rate limited, or errors", async () => {
     const cases = [
       Object.assign(new Error("timed out"), { name: "TimeoutError" }),

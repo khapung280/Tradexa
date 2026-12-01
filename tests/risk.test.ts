@@ -264,6 +264,51 @@ describe("calculateRisk limits", () => {
     expect(result.positionSizeLots).toBe(0.2);
   });
 
+  it("fails closed for EURUSD on a CHF account until a positive USD-to-CHF rate is supplied", () => {
+    const missing = calculateRisk(
+      request({
+        accountCurrency: "CHF",
+      }),
+    );
+    expect(missing).toEqual({ ok: false, error: "conversion_required" });
+    expect(missing).not.toHaveProperty("positionSizeLots");
+    expect(missing).not.toHaveProperty("freeMargin");
+
+    const result = calculateRisk(
+      request({
+        accountCurrency: "CHF",
+        quoteToAccountRate: 0.9,
+        stopLossPips: 20,
+      }),
+    );
+    expect(result.ok).toBe(true);
+    if (!result.ok) {
+      return;
+    }
+    expect(result.accountCurrency).toBe("CHF");
+    expect(result.quote).toBe("USD");
+    expect(result.pipValueCurrency).toBe("USD");
+    expect(result.pipValueQuotePerLot).toBe(10);
+    expect(result.pipValueAccountPerLot).toBe(9);
+    expect(result.quoteToAccountRate).toBe(0.9);
+    expect(result.conversion).toBe("required");
+    expect(result.riskAmount).toBe(100);
+    expect(result.positionSizeLots).toBeCloseTo(100 / 180, 10);
+    expect(result).not.toHaveProperty("freeMargin");
+    expect(result).not.toHaveProperty("usedMargin");
+  });
+
+  it("still enforces the lot cap when a CHF conversion rate makes the position large", () => {
+    const result = calculateRisk(
+      request({
+        accountCurrency: "CHF",
+        quoteToAccountRate: 0.0001,
+      }),
+    );
+    expect(result).toEqual({ ok: false, error: "lot_size_limit" });
+    expect(result).not.toHaveProperty("positionSizeLots");
+  });
+
   it("rejects a lot size above the maximum without returning the size", () => {
     const result = calculateRisk(request({ accountCurrency: "USD" }), {
       maxRiskPercent: 2,

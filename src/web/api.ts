@@ -15,6 +15,9 @@ import {
   readClosedNativeCandles,
   type NativeAnalysisTimeframe,
 } from "../market/nativeCandles.js";
+import { demoPlanningDiagnostics } from "../jforex/execution/diagnostics.js";
+import { DEFAULT_DEMO_DATABASE_PATH, readEmergencyHalt } from "../jforex/execution/store.js";
+import { DEFAULT_DEMO_CANDLE_STORE_PATH, readDemoSignalPanel } from "../jforex/demoSignalPanel.js";
 import { getDailyLossStatus } from "../risk/kill.js";
 import { DEFAULT_RISK_LIMITS, type RiskLimits } from "../risk/limits.js";
 
@@ -32,6 +35,7 @@ export type DashboardRequest = {
   provider?: AiProvider | null;
   budget?: TokenBudget;
   riskLimits?: RiskLimits;
+  demoCandleStorePath?: string;
 };
 
 export type DashboardResponse = {
@@ -57,6 +61,24 @@ export async function handleDashboardRequest(request: DashboardRequest): Promise
     return json(400, { error: "EURUSD is the only symbol with native candles. No prices were estimated." });
   }
   try {
+    if (request.method === "GET" && request.path === "/api/demo-planning") {
+      return json(200, {
+        ...demoPlanningDiagnostics(request.nowMs),
+        emergencyHalt: readEmergencyHalt(DEFAULT_DEMO_DATABASE_PATH),
+      });
+    }
+    if (request.method !== "GET" && request.path === "/api/demo-planning") {
+      return json(405, { error: "Demo planning is read-only. No order was sent.", ordersEnabled: false });
+    }
+    if (request.method === "GET" && request.path === "/api/demo-signal") {
+      return json(200, readDemoSignalPanel(request.demoCandleStorePath ?? DEFAULT_DEMO_CANDLE_STORE_PATH, request.nowMs));
+    }
+    if (request.method !== "GET" && request.path === "/api/demo-signal") {
+      return json(405, { error: "The DEMO signal page is read-only. No order was sent.", ordersEnabled: false });
+    }
+    if (request.method === "POST" && (request.path === "/api/order" || request.path === "/api/demo/submit" || request.path === "/api/submit")) {
+      return json(403, { error: "Order submission is not available. No order was sent.", ordersEnabled: false, liveModeAvailable: false });
+    }
     if (request.method === "GET" && request.path === "/api/overview") {
       return json(200, await overview(request, authorized(request.token, request.authorization)));
     }
@@ -267,7 +289,7 @@ function candles(timeframeRaw: string, limitRaw: string | null, nowMs: number) {
   return {
     available: true,
     dataMode: "HISTORICAL",
-    source: "Dukascopy native bid CSV. Not a live feed.",
+    source: "Dukascopy native bid CSV. Not a live feed. Not the DEMO strategy series.",
     timeframe: timeframeRaw,
     candles: bars.map((bar, index) => ({
       timeMs: bar.timeMs,

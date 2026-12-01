@@ -7,6 +7,7 @@ import { TokenBudget } from "../budget/ledger.js";
 import { readAiConfig, readBudgetConfig, readRiskLimits } from "../config/env.js";
 import { openChatStore } from "../db/store.js";
 import { handleDashboardRequest } from "./api.js";
+import { DEFAULT_DEMO_CANDLE_STORE_PATH } from "../jforex/demoSignalPanel.js";
 
 const FILES: Record<string, { file: string; type: string }> = {
   "/": { file: "index.html", type: "text/html; charset=utf-8" },
@@ -58,6 +59,7 @@ export function startDashboard(requestedPort?: number): void {
         provider,
         budget,
         riskLimits,
+        demoCandleStorePath: process.env.TRADEXA_DEMO_CANDLE_STORE?.trim() || DEFAULT_DEMO_CANDLE_STORE_PATH,
       });
       res.writeHead(result.status, { "content-type": result.contentType, "cache-control": "no-store", ...SECURITY_HEADERS });
       res.end(result.body);

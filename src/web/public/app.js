@@ -6,6 +6,8 @@ const pages = {
   performance: renderPerformance,
   risk: renderRisk,
   settings: renderSettings,
+  planning: renderPlanning,
+  "demo-signal": renderDemoSignal,
 };
 
 document.querySelectorAll("nav button").forEach((button) => {
@@ -64,8 +66,8 @@ async function loadMarket() {
   ]);
   const last = candles.available ? candles.candles.at(-1) : null;
   document.querySelector("#market-note").textContent = last
-    ? `${candles.dataMode}. ${candles.source} Last bar open ${stamp(last.timeMs)}. OHLC ${last.open} / ${last.high} / ${last.low} / ${last.close}.`
-    : candles.reason ?? "No closed candles were available. None were synthesized.";
+    ? `Historical CSV. Not DEMO callback data. ${candles.dataMode}. ${candles.source} Last bar open ${stamp(last.timeMs)}. OHLC ${last.open} / ${last.high} / ${last.low} / ${last.close}.`
+    : `Historical CSV. Not DEMO callback data. ${candles.reason ?? "No closed candles were available. None were synthesized."}`;
   drawCandles(candles.candles ?? []);
   const detail = document.querySelector("#market-detail");
   if (!analysis.available) {
@@ -193,6 +195,61 @@ async function renderRisk() {
     } catch (error) {
       target.textContent = error.message;
     }
+  });
+}
+
+async function renderPlanning() {
+  const data = await getJson("/api/demo-planning");
+  main.innerHTML = `<section class="card"><h2>Demo planning</h2>
+    <p>${escapeText(data.labels.join(". "))}.</p>
+    <p>Connection ${escapeText(data.connectionStatus)}. Account verification ${escapeText(data.accountVerificationStatus)}. Type ${escapeText(data.verifiedAccountType)}. Currency ${escapeText(data.accountCurrency)}. Account identity ${escapeText(data.accountIdentityStatus)}. The identifier is not displayed.</p>
+    <p>Equity ${escapeText(data.equityFreshness)}.</p>
+    <p>EURUSD ${escapeText(data.eurusdQuote)}. Freshness ${escapeText(data.eurusdQuoteFreshness)}. USDCHF ${escapeText(data.usdchfConversion)}. Freshness ${escapeText(data.usdchfQuoteFreshness)}. Risk budget ${escapeText(data.riskBudget)}. Size ${escapeText(data.positionSize)}.</p>
+    <p>Estimated margin ${escapeText(data.estimatedMargin)}. Weekend margin ${escapeText(data.weekendMargin)}. Projected utilization ${escapeText(data.projectedUtilization)}.</p>
+    <p>Preflight ${escapeText(data.preflightStatus)}. Preview ${escapeText(data.manualPreviewStatus)}. Strict preview usable ${String(data.strictPreviewSatisfied)}. Authorization ${escapeText(data.authorizationReadiness)}.</p>
+    <p>User-reported JForex DEMO panel: ${escapeText(data.userReportedPreview.displayedAmount)} displayed units, CHF ${escapeText(String(data.userReportedPreview.normalRequiredMarginChf))} normal / CHF ${escapeText(String(data.userReportedPreview.weekendRequiredMarginChf))} weekend. Source ${escapeText(data.userReportedPreview.classification)}. Timestamp unavailable. Exact bid/ask unavailable. Not usable for the current preflight. Not broker-confirmed.</p>
+    <p>Missing preview fields: ${escapeText((data.previewBlockers || []).join(", "))}.</p>
+    <p>Readiness: engineering ${escapeText(data.readiness.engineering.status)}. Broker ${escapeText(data.readiness.broker.status)}. User decisions ${escapeText(data.readiness.userDecisions.status)}. Market ${escapeText(data.readiness.market.status)}.</p>
+    <p>Missing user decisions: ${escapeText(Object.values(data.userDecisionMessages).join(" "))}</p>
+    <p>DEMO PLANNING ONLY. NO ORDER SUBMISSION. LIVE TRADING UNAVAILABLE.</p>
+    <p>Readiness state ${escapeText(data.signalReadiness.state)}. ${escapeText(data.signalReadiness.explanation)}</p>
+    <p>Signal ${escapeText(data.strategyStatus)}. Fresh crossover ${String(data.signalReadiness.freshCrossover)}. Provenance ${escapeText(data.signalReadiness.signal === null ? "none" : data.signalReadiness.signal.source)}. A read-only preflight is ${data.signalReadiness.preflightAppropriate ? "allowed only as a separate read-only step" : "not requested"}.</p>
+    <p>Strategy ${escapeText(data.strategyStatus)}. Latest closed H1 ${escapeText(data.lastReadOnlyObservation.hourlyClose)}. Latest closed H4 ${escapeText(data.lastReadOnlyObservation.fourHourClose)}. Execution ${escapeText(data.executionStatus)}. LIVE MODE unavailable.</p>
+    <p>Emergency halt ${escapeText(data.emergencyHalt)}. User trading inputs ${escapeText(data.userTradingInputs)}. This margin observation does not authorize an order. The stored quote is not an authorization quote.</p>
+    <p>Execution disabled. Manual demo execution ${String(data.manualDemoExecutionEnabled)}. Live trading ${String(data.liveTradingEnabled)}.</p>
+    <p>Lifecycle ${escapeText(data.orderLifecycle)}. Failed gates: ${escapeText(data.failedGateReasons.join(", "))}.</p>
+    <p>Orders are off. This page cannot submit, modify, or close an order.</p>
+  </section>`;
+}
+
+async function renderDemoSignal() {
+  const data = await getJson("/api/demo-signal");
+  const candidate = data.candidate;
+  const decisions = candidate
+    ? `<h3>H1 decisions</h3>${table(candidate.h1Decisions.map((item) => [item.id, item.decision]), ["Strategy", "Decision"])}
+       <h3>H4 decisions</h3>${table(candidate.h4Decisions.map((item) => [item.id, item.decision]), ["Strategy", "Decision"])}`
+    : "<p>No BUY or SELL candidate. The evaluator has not produced one.</p>";
+  const candidateText = candidate
+    ? `${candidate.consensus}. ${candidate.instrument}. ${candidate.timeframeContext}. H1 ${candidate.h1OpenUtc} to ${candidate.h1CloseUtc}, OHLC ${candidate.h1.open} / ${candidate.h1.high} / ${candidate.h1.low} / ${candidate.h1.close}. H4 ${candidate.h4OpenUtc} to ${candidate.h4CloseUtc}, OHLC ${candidate.h4.open} / ${candidate.h4.high} / ${candidate.h4.low} / ${candidate.h4.close}. Provenance ${candidate.provenance.environment} ${candidate.provenance.offerSide}, H1 ${candidate.provenance.h1Origin}, H4 ${candidate.provenance.h4Origin}. Fingerprint ${candidate.accountFingerprintMasked}. Signal ${candidate.signalEventUtc}. Evidence ${candidate.evidenceReference}.`
+    : "None.";
+  main.innerHTML = `<section class="card">
+    <h2>DEMO signal</h2>
+    <p class="state">${escapeText(data.panelState)}</p>
+    <p>${escapeText(data.detail)}. Consensus ${escapeText(data.consensus === null ? "none" : data.consensus)}. This chart is not the historical CSV page.</p>
+    <p>Environment verified ${String(data.environmentVerified)}. Fingerprint ${escapeText(data.accountFingerprintMasked === null ? "unavailable" : data.accountFingerprintMasked)}.</p>
+    <p>H1 accepted ${data.h1AcceptedCount}. Latest open ${escapeText(data.h1LatestOpenUtc === null ? "unavailable" : data.h1LatestOpenUtc)}. Epoch ${escapeText(data.h1EpochId === null ? "none" : data.h1EpochId)}.</p>
+    <p>H4 accepted ${data.h4AcceptedCount}. Latest open ${escapeText(data.h4LatestOpenUtc === null ? "unavailable" : data.h4LatestOpenUtc)}. Epoch ${escapeText(data.h4EpochId === null ? "none" : data.h4EpochId)}.</p>
+    <p>Continuity ${escapeText(data.continuityStatus)}. Last accepted ${escapeText(data.lastAcceptedAtUtc === null ? "unavailable" : data.lastAcceptedAtUtc)}. Warm-up eligible ${String(data.warmupEligible)}.</p>
+    <p>Last rejection ${data.lastRejected === null ? "unavailable" : escapeText(`${data.lastRejected.reason} ${data.lastRejected.timeframe ?? ""} ${data.lastRejected.timeMs ?? ""}`)}. Rejection log ${escapeText(data.rejectionLog)}.</p>
+    <p>Hourly status ${escapeText(data.hourlyStatus === null ? "none" : data.hourlyStatus)}. Four-hour status ${escapeText(data.fourHourStatus === null ? "none" : data.fourHourStatus)}.</p>
+    <h3>Candidate</h3>
+    <p>${escapeText(candidateText)}</p>
+    ${decisions}
+    <p>Orders are off. ${escapeText(data.orderSubmission)}. Execution ${String(data.executionAvailable)}. This page cannot submit, modify, or close an order.</p>
+    <button id="demo-signal-refresh" type="button">Refresh</button>
+  </section>`;
+  document.querySelector("#demo-signal-refresh").addEventListener("click", () => {
+    show("demo-signal");
   });
 }
 
