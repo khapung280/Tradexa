@@ -16,6 +16,10 @@ import {
   type NativeAnalysisTimeframe,
 } from "../market/nativeCandles.js";
 import { demoPlanningDiagnostics } from "../jforex/execution/diagnostics.js";
+import { DEMO_COLLECTION_OUTPUT_ROOT } from "../jforex/demoCollectionRun.js";
+import { observeCollectorControl, submitResumeRequest } from "../jforex/collectorResume.js";
+import { queryCollectorSightings, type CollectorSighting } from "../jforex/demoCollectionSupervisor.js";
+import { readOperationalOverview, type ProcessSighting, type TaskView } from "./operations.js";
 import { DEFAULT_DEMO_DATABASE_PATH, readEmergencyHalt } from "../jforex/execution/store.js";
 import { DEFAULT_DEMO_CANDLE_STORE_PATH, readDemoSignalPanel } from "../jforex/demoSignalPanel.js";
 import { getDailyLossStatus } from "../risk/kill.js";
@@ -36,6 +40,10 @@ export type DashboardRequest = {
   budget?: TokenBudget;
   riskLimits?: RiskLimits;
   demoCandleStorePath?: string;
+  operationsOutputRoot?: string;
+  operationsCollectors?: () => ProcessSighting[] | "unknown";
+  operationsTask?: () => TaskView;
+  resumeCollectors?: () => CollectorSighting[] | "unknown";
 };
 
 export type DashboardResponse = {
@@ -44,17 +52,120 @@ export type DashboardResponse = {
   body: string;
 };
 
-const LOOPBACK = new Set(["127.0.0.1", "::1", "::ffff:127.0.0.1"]);
+const DASHBOARD_PORT = "8787";
+
+function configuredIpv4(name: string): string | null {
+  const value = process.env[name]?.trim() ?? "";
+  if (!dottedIpv4(value) || value === "0.0.0.0") return null;
+  return value;
+}
+
+export function tailscaleBindIp(): string | null {
+  return configuredIpv4("TAILSCALE_BIND_IP");
+}
+
+export function tailscaleAllowedPeerIp(): string | null {
+  return configuredIpv4("TAILSCALE_ALLOWED_PEER_IP");
+}
+
+export function tailscaleAllowedHost(): string | null {
+  const bind = tailscaleBindIp();
+  const host = process.env.TAILSCALE_ALLOWED_HOST?.trim() ?? "";
+  if (bind === null || host !== `${bind}:${DASHBOARD_PORT}`) return null;
+  return host;
+}
+
+export function tailscaleAllowedOrigin(): string | null {
+  const host = tailscaleAllowedHost();
+  const origin = process.env.TAILSCALE_ALLOWED_ORIGIN?.trim() ?? "";
+  if (host === null || origin !== `http://${host}`) return null;
+  return origin;
+}
+
+/** The TCP peer only. Forwarded headers are not part of this value. */
+export function normalizeDashboardPeer(peer: string): string {
+  const value = peer.trim().toLowerCase();
+  const mapped = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/.exec(value);
+  if (mapped?.[1] !== undefined && dottedIpv4(mapped[1])) {
+    return mapped[1];
+  }
+  return value;
+}
+
+export function dashboardPeerFromConnection(remoteAddress: string | undefined): string {
+  return normalizeDashboardPeer(remoteAddress ?? "");
+}
+
+export function dashboardPeerAllowed(peer: string): boolean {
+  const normalized = normalizeDashboardPeer(peer);
+  const mobile = tailscaleAllowedPeerIp();
+  return normalized === "127.0.0.1" || normalized === "::1" || (mobile !== null && normalized === mobile);
+}
+
+export function dashboardMobilePeer(peer: string): boolean {
+  const mobile = tailscaleAllowedPeerIp();
+  return mobile !== null && normalizeDashboardPeer(peer) === mobile;
+}
+
+export function dashboardHostAllowed(host: string): boolean {
+  const value = host.trim().toLowerCase();
+  if (value.length === 0) {
+    return false;
+  }
+  const tailscaleHost = tailscaleAllowedHost();
+  if (value === `127.0.0.1:${DASHBOARD_PORT}` || value === `localhost:${DASHBOARD_PORT}` || (tailscaleHost !== null && value === tailscaleHost)) {
+    return true;
+  }
+  const hostname = value.startsWith("[")
+    ? value.slice(1, value.indexOf("]"))
+    : value.replace(/:\d+$/, "");
+  return hostname === "::1";
+}
+
+export function dashboardOriginAllowed(origin: string): boolean {
+  let url: URL;
+  try {
+    url = new URL(origin);
+  } catch {
+    return false;
+  }
+  if (url.protocol !== "http:" || url.username.length > 0 || url.password.length > 0 || url.pathname !== "/" || url.search.length > 0 || url.hash.length > 0) {
+    return false;
+  }
+  const hostname = url.hostname.replace(/^\[|\]$/g, "");
+  const tailscaleHost = tailscaleAllowedHost();
+  if (tailscaleHost !== null && origin === `http://${tailscaleHost}` && hostname === tailscaleBindIp() && url.port === DASHBOARD_PORT) {
+    return true;
+  }
+  if (hostname === "127.0.0.1" || hostname === "localhost") {
+    return url.port === DASHBOARD_PORT;
+  }
+  return hostname === "::1" && (url.port === "" || url.port === DASHBOARD_PORT);
+}
 
 export async function handleDashboardRequest(request: DashboardRequest): Promise<DashboardResponse> {
-  if (!LOOPBACK.has(request.peer)) {
-    return json(403, { error: "The dashboard accepts connections from this machine only." });
+  const peer = normalizeDashboardPeer(request.peer);
+  if (!dashboardPeerAllowed(peer)) {
+    return json(403, { error: "The dashboard accepts connections from this machine and one approved Tailscale device only." });
   }
-  if (request.host !== undefined && !localHostHeader(request.host)) {
-    return json(403, { error: "The dashboard accepts connections from this machine only." });
+  if (request.host !== undefined && !dashboardHostAllowed(request.host)) {
+    return json(403, { error: "The dashboard accepts connections from this machine and one approved Tailscale device only." });
   }
-  if (request.origin != null && request.origin.length > 0 && !localOrigin(request.origin)) {
-    return json(403, { error: "The dashboard accepts connections from this machine only." });
+  if (request.origin != null && request.origin.length > 0 && !dashboardOriginAllowed(request.origin)) {
+    return json(403, { error: "The dashboard accepts connections from this machine and one approved Tailscale device only." });
+  }
+  if (dashboardMobilePeer(peer) && request.method !== "GET" && request.method !== "HEAD" && request.path !== "/api/mobile/collector/resume-request") {
+    return json(405, {
+      error: "Mobile dashboard access is read-only. No order was sent.",
+      ordersEnabled: false,
+      orderAuthorized: false,
+      executionAvailable: false,
+      manualDemoExecutionEnabled: false,
+      liveTradingEnabled: false,
+    });
+  }
+  if (request.method === "POST" && request.path === "/api/mobile/collector/resume-request") {
+    return mobileResume(request, peer);
   }
   const symbol = request.search.get("symbol") ?? "EURUSD";
   if (request.path.startsWith("/api/") && symbol !== "EURUSD") {
@@ -78,6 +189,19 @@ export async function handleDashboardRequest(request: DashboardRequest): Promise
     }
     if (request.method === "POST" && (request.path === "/api/order" || request.path === "/api/demo/submit" || request.path === "/api/submit")) {
       return json(403, { error: "Order submission is not available. No order was sent.", ordersEnabled: false, liveModeAvailable: false });
+    }
+    if (request.method === "GET" && request.path === "/api/operations") {
+      return json(200, await readOperationalOverview({
+        nowMs: request.nowMs,
+        ...(request.demoCandleStorePath !== undefined ? { storePath: request.demoCandleStorePath } : {}),
+        ...(request.operationsOutputRoot !== undefined ? { outputRoot: request.operationsOutputRoot } : {}),
+        ...(request.riskLimits !== undefined ? { riskLimits: request.riskLimits } : {}),
+        ...(request.operationsCollectors !== undefined ? { collectors: request.operationsCollectors } : {}),
+        ...(request.operationsTask !== undefined ? { task: request.operationsTask } : {}),
+      }));
+    }
+    if (request.method !== "GET" && request.path === "/api/operations") {
+      return json(405, { error: "The operations overview is read-only. No order was sent.", ordersEnabled: false, orderAuthorized: false, executionAvailable: false, manualDemoExecutionEnabled: false, liveTradingEnabled: false });
     }
     if (request.method === "GET" && request.path === "/api/overview") {
       return json(200, await overview(request, authorized(request.token, request.authorization)));
@@ -338,6 +462,53 @@ function publicDecision(record: DecisionRecord) {
   };
 }
 
+function mobileResume(request: DashboardRequest, peer: string): DashboardResponse {
+  const flags = { ordersEnabled: false as const, orderAuthorized: false as const, executionAvailable: false as const, manualDemoExecutionEnabled: false as const, liveTradingEnabled: false as const };
+  const host = tailscaleAllowedHost();
+  const origin = tailscaleAllowedOrigin();
+  if (!dashboardMobilePeer(peer) || host === null || origin === null || request.host !== host || request.origin !== origin) {
+    return json(403, { error: "The resume request was rejected.", ...flags });
+  }
+  if (!authorized(request.token, request.authorization)) {
+    return json(403, { error: "A collector resume requires the local DASHBOARD_TOKEN. No collector was started.", ...flags });
+  }
+  const outputRoot = request.operationsOutputRoot ?? DEMO_COLLECTION_OUTPUT_ROOT;
+  const storePath = request.demoCandleStorePath ?? DEFAULT_DEMO_CANDLE_STORE_PATH;
+  const sightings = request.resumeCollectors?.() ?? queryCollectorSightings();
+  const view = observeCollectorControl({
+    nowMs: request.nowMs,
+    outputRoot,
+    storePath,
+    sightings,
+    health: "DATA_UNAVAILABLE",
+    runId: null,
+    heartbeatAt: null,
+    h1EpochId: null,
+    h4EpochId: null,
+    h1AcceptedAt: null,
+    h4AcceptedAt: null,
+    continuityStatus: null,
+  });
+  if (view.disabledReason !== null && view.request?.state !== "pending") {
+    return json(409, { error: view.disabledReason, state: view.state, ...flags });
+  }
+  const submitted = submitResumeRequest(outputRoot, {
+    nowMs: request.nowMs,
+    expectedRunId: null,
+    observedCollectorStatus: view.state,
+  });
+  if (!submitted.ok) {
+    return json(409, { error: submitted.reason, ...flags });
+  }
+  return json(202, {
+    message: submitted.message,
+    requestId: submitted.request.requestId,
+    state: "REQUEST_SUBMITTED",
+    idempotent: submitted.idempotent,
+    ...flags,
+  });
+}
+
 function authorized(token: string | null, header: string | null): boolean {
   if (token === null || token.length === 0 || header === null || !header.startsWith("Bearer ")) {
     return false;
@@ -351,24 +522,9 @@ function authorized(token: string | null, header: string | null): boolean {
   return timingSafeEqual(actual, expected);
 }
 
-function localHostHeader(host: string): boolean {
-  const value = host.trim().toLowerCase();
-  if (value.length === 0) {
-    return false;
-  }
-  const hostname = value.startsWith("[")
-    ? value.slice(1, value.indexOf("]"))
-    : value.replace(/:\d+$/, "");
-  return hostname === "127.0.0.1" || hostname === "localhost" || hostname === "::1";
-}
-
-function localOrigin(origin: string): boolean {
-  try {
-    const url = new URL(origin);
-    return url.protocol === "http:" && (url.hostname === "127.0.0.1" || url.hostname === "localhost" || url.hostname === "::1");
-  } catch {
-    return false;
-  }
+function dottedIpv4(value: string): boolean {
+  const parts = value.split(".");
+  return parts.length === 4 && parts.every((part) => /^\d{1,3}$/.test(part) && String(Number(part)) === part && Number(part) <= 255);
 }
 
 function latestClosedCandle(nowMs: number): { source: string; timeMs: number | null } {

@@ -86,6 +86,45 @@ export function classifyDemoStep(
   return "gap";
 }
 
+/** Describes one continuity step. It does not create or repair a candle. */
+export function describeContinuityStep(
+  previousOpenMs: number | null,
+  actualOpenMs: number,
+  period: "H1" | "H4",
+): {
+  timeframe: "H1" | "H4";
+  previousOpenMs: number | null;
+  expectedNextOpenMs: number | null;
+  actualOpenMs: number;
+  gapMs: number | null;
+  step: ReturnType<typeof classifyDemoStep>;
+  reason: string;
+  newEpochId: string | null;
+} {
+  const duration = period === "H1" ? HOUR_MS : FOUR_HOUR_MS;
+  const step = classifyDemoStep(previousOpenMs, actualOpenMs, duration);
+  const expectedNextOpenMs = previousOpenMs === null ? null : previousOpenMs + duration;
+  const gapMs = expectedNextOpenMs === null ? null : actualOpenMs - expectedNextOpenMs;
+  const newEpochId = step === "epoch_start" || step === "gap" ? `e-${actualOpenMs}` : null;
+  const reason = step === "gap"
+    ? `${period.toLowerCase()}_continuity_gap`
+    : step === "out_of_order"
+      ? `${period.toLowerCase()}_out_of_order`
+      : step === "duplicate"
+        ? `${period.toLowerCase()}_duplicate_open`
+        : step;
+  return {
+    timeframe: period,
+    previousOpenMs,
+    expectedNextOpenMs,
+    actualOpenMs,
+    gapMs,
+    step,
+    reason,
+    newEpochId,
+  };
+}
+
 /** H1 strategy candles come from onBar. H4 strategy candles come from the bar feed. */
 export function custodyAcceptsClosedBar(origin: unknown, outcome: string, period: unknown): boolean {
   if (outcome !== "accepted") {
@@ -366,6 +405,10 @@ export type DemoRejectionRecord = {
   readonly origin: string | null;
   readonly reason: string;
   readonly recordedAtMs: number;
+  readonly recordedAtUtc: string;
+  readonly callbackAtMs: number | null;
+  readonly runId: string | null;
+  readonly epochId: string | null;
 };
 
 export function demoRejectionPath(storePath: string): string {
@@ -375,22 +418,44 @@ export function demoRejectionPath(storePath: string): string {
 /** Append-only rejection note. A corrupt log is left untouched and is not repaired. */
 export function appendDemoRejection(
   storePath: string,
-  draft: { timeframe: unknown; timeMs: unknown; origin: unknown; reason: string; recordedAtMs: number },
+  draft: {
+    timeframe: unknown;
+    timeMs: unknown;
+    origin: unknown;
+    reason: string;
+    recordedAtMs: number;
+    callbackAtMs?: unknown;
+    runId?: unknown;
+    epochId?: unknown;
+  },
 ): { ok: true } | { ok: false; reason: string } {
   if (!demoStorePathAllowed(storePath) || !demoStorePathAllowed(demoRejectionPath(storePath))) {
     return { ok: false, reason: "protected_path_rejected" };
   }
   const reason = draft.reason.trim();
-  if (reason.length === 0 || reason.length > 80) {
+  if (reason.length === 0 || reason.length > 80 || containsSecret(reason)) {
     return { ok: false, reason: "rejection_reason_rejected" };
   }
-  const record: DemoRejectionRecord = {
-    v: 1,
+  const callbackAtMs = optionalTime(draft.callbackAtMs);
+  const runId = optionalToken(draft.runId);
+  const epochId = optionalToken(draft.epochId);
+  if (draft.callbackAtMs !== undefined && callbackAtMs === null) {
+    return { ok: false, reason: "rejection_time_rejected" };
+  }
+  if ((draft.runId !== undefined && runId === null) || (draft.epochId !== undefined && epochId === null)) {
+    return { ok: false, reason: "rejection_context_rejected" };
+  }
+  const record = {
+    v: 1 as const,
     timeframe: draft.timeframe === "H1" || draft.timeframe === "H4" ? draft.timeframe : null,
     timeMs: typeof draft.timeMs === "number" && Number.isFinite(draft.timeMs) ? draft.timeMs : null,
-    origin: typeof draft.origin === "string" && draft.origin.length > 0 && draft.origin.length <= 64 ? draft.origin : null,
+    origin: typeof draft.origin === "string" && draft.origin.length > 0 && draft.origin.length <= 64 && !containsSecret(draft.origin) ? draft.origin : null,
     reason,
     recordedAtMs: draft.recordedAtMs,
+    recordedAtUtc: new Date(draft.recordedAtMs).toISOString(),
+    ...(callbackAtMs === null ? {} : { callbackAtMs }),
+    ...(runId === null ? {} : { runId }),
+    ...(epochId === null ? {} : { epochId }),
   };
   if (!Number.isFinite(record.recordedAtMs) || record.recordedAtMs < 0) {
     return { ok: false, reason: "rejection_time_rejected" };
@@ -405,6 +470,48 @@ export function appendDemoRejection(
     return { ok: false, reason: "rejection_write_failed" };
   }
   return { ok: true };
+}
+
+/** A diagnostic rejection is recorded only when the callback itself carried both a reason and a candle time. */
+export function diagnosticRejectionDraft(input: {
+  timeframe: "H1" | "H4";
+  reason: unknown;
+  openMs: unknown;
+  callbackAtMs: unknown;
+  recordedAtMs: number;
+  runId?: string;
+  epochId?: string;
+}): {
+  timeframe: "H1" | "H4";
+  timeMs: number;
+  origin: string | null;
+  reason: string;
+  recordedAtMs: number;
+  callbackAtMs?: number;
+  runId?: string;
+  epochId?: string;
+} | null {
+  if (typeof input.reason !== "string") {
+    return null;
+  }
+  const reason = input.reason.trim();
+  if (reason.length === 0 || reason.length > 80 || containsSecret(reason)) {
+    return null;
+  }
+  if (typeof input.openMs !== "number" || !Number.isFinite(input.openMs) || input.openMs < 0) {
+    return null;
+  }
+  const callbackAtMs = optionalTime(input.callbackAtMs);
+  return {
+    timeframe: input.timeframe,
+    timeMs: input.openMs,
+    origin: reason.includes("bar_feed") ? "bar_feed" : reason.includes("on_bar") || reason.endsWith("_forming_bar") || reason === "forming_bar" ? "on_bar" : null,
+    reason,
+    recordedAtMs: input.recordedAtMs,
+    ...(callbackAtMs === null ? {} : { callbackAtMs }),
+    ...(input.runId === undefined || input.runId.length === 0 ? {} : { runId: input.runId }),
+    ...(input.epochId === undefined || input.epochId.length === 0 ? {} : { epochId: input.epochId }),
+  };
 }
 
 export function readDemoRejections(storePath: string): { status: "missing" } | { status: "corrupt"; reason: string } | { status: "ok"; records: readonly DemoRejectionRecord[] } {
@@ -468,6 +575,14 @@ function parseRejection(value: unknown): DemoRejectionRecord | null {
   if (typeof record.recordedAtMs !== "number" || !Number.isFinite(record.recordedAtMs) || record.recordedAtMs < 0) {
     return null;
   }
+  const callbackAtMs = record.callbackAtMs === undefined || record.callbackAtMs === null ? null : optionalTime(record.callbackAtMs);
+  const runId = record.runId === undefined || record.runId === null ? null : optionalToken(record.runId);
+  const epochId = record.epochId === undefined || record.epochId === null ? null : optionalToken(record.epochId);
+  if ((record.callbackAtMs !== undefined && record.callbackAtMs !== null && callbackAtMs === null)
+    || (record.runId !== undefined && record.runId !== null && runId === null)
+    || (record.epochId !== undefined && record.epochId !== null && epochId === null)) {
+    return null;
+  }
   return {
     v: 1,
     timeframe,
@@ -475,7 +590,30 @@ function parseRejection(value: unknown): DemoRejectionRecord | null {
     origin,
     reason: record.reason,
     recordedAtMs: record.recordedAtMs,
+    recordedAtUtc: typeof record.recordedAtUtc === "string" ? record.recordedAtUtc : new Date(record.recordedAtMs).toISOString(),
+    callbackAtMs,
+    runId,
+    epochId,
   };
+}
+
+function optionalTime(value: unknown): number | null {
+  return typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : null;
+}
+
+function optionalToken(value: unknown): string | null {
+  if (typeof value !== "string") {
+    return null;
+  }
+  const token = value.trim();
+  if (token.length === 0 || token.length > 80 || containsSecret(token)) {
+    return null;
+  }
+  return token;
+}
+
+function containsSecret(value: string): boolean {
+  return /password|secret|token|credential/i.test(value);
 }
 
 function writeAtomically(path: string, contents: string): boolean {

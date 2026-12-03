@@ -35,6 +35,7 @@ import {
   activeDemoSeries,
   appendDemoCandle,
   appendDemoRejection,
+  diagnosticRejectionDraft,
   custodyAcceptsClosedBar,
   readDemoCandleStore,
 } from "./demoCandleStore.js";
@@ -313,6 +314,39 @@ export function createJforexDemoClient(options: {
   let pendingAccount: Record<string, unknown> | null = null;
   let quoteListener: ((quote: DemoQuote) => void) | null = null;
   const seenEvents = new Set<string>();
+  const loggedDiagnosticRejections = new Set<string>();
+  const recordDiagnosticRejection = (message: Record<string, unknown>): void => {
+    if (options.demoCandleStorePath === undefined) {
+      return;
+    }
+    const runId = globalThis.process.env.TRADEXA_DEMO_COLLECTION_RUN_ID;
+    const epochId = session.lastAcceptance()?.epochId ?? "";
+    const rows = [
+      { timeframe: "H1" as const, reason: message.h1RejectionReason, openMs: message.h1OpenTimestamp, callbackAtMs: message.h1DeliveryAt },
+      { timeframe: "H4" as const, reason: message.h4RejectionReason, openMs: message.h4OpenTimestamp, callbackAtMs: message.h4DeliveryAt },
+    ];
+    for (const row of rows) {
+      const draft = diagnosticRejectionDraft({
+        timeframe: row.timeframe,
+        reason: row.reason,
+        openMs: row.openMs,
+        callbackAtMs: row.callbackAtMs,
+        recordedAtMs: now(),
+        ...(typeof runId === "string" && runId.length > 0 ? { runId } : {}),
+        ...(epochId.length > 0 ? { epochId } : {}),
+      });
+      if (draft === null) {
+        continue;
+      }
+      const key = `${draft.timeframe}|${draft.timeMs}|${draft.reason}`;
+      if (loggedDiagnosticRejections.has(key)) {
+        continue;
+      }
+      if (appendDemoRejection(options.demoCandleStorePath, draft).ok) {
+        loggedDiagnosticRejections.add(key);
+      }
+    }
+  };
   const pending = new Map<string, { resolve: (result: DemoResult) => void; reject: (error: Error) => void }>();
   let requestNumber = 0;
   let startRequestId: string | null = null;
@@ -493,6 +527,7 @@ export function createJforexDemoClient(options: {
     }
     if (message.name === "diagnostics") {
       diagnostics = readDiagnostics(message, diagnostics);
+      recordDiagnosticRejection(message);
       return;
     }
     if (message.name === "closed_bar") {
@@ -511,12 +546,17 @@ export function createJforexDemoClient(options: {
           pushCustodyCandle(message);
         }
       } else if (options.demoCandleStorePath !== undefined) {
+        const runId = globalThis.process.env.TRADEXA_DEMO_COLLECTION_RUN_ID;
+        const epochId = session.lastAcceptance()?.epochId ?? "";
         appendDemoRejection(options.demoCandleStorePath, {
           timeframe: message.timeframe,
           timeMs: message.timeMs,
           origin: message.origin,
           reason: recorded,
           recordedAtMs: now(),
+          callbackAtMs: now(),
+          ...(typeof runId === "string" && runId.length > 0 ? { runId } : {}),
+          ...(epochId.length > 0 ? { epochId } : {}),
         });
       }
       diagnostics = {

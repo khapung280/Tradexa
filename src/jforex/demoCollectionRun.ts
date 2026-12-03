@@ -41,6 +41,10 @@ export type CollectionClient = {
     h1Accepted: number;
     h4Accepted: number;
     lastRejection: string | null;
+    h1OpenTimestamp?: number | null;
+    h1CloseTimestamp?: number | null;
+    h4OpenTimestamp?: number | null;
+    h4CloseTimestamp?: number | null;
   };
   evaluateObservedSignal: () => { verdict: string; reason: string };
 };
@@ -226,6 +230,10 @@ export async function runAuthorizedDemoCollection(options: DemoCollectionRunOpti
         h4Callbacks: diagnostics.h4Callbacks,
         h1Accepted: diagnostics.h1Accepted,
         h4Accepted: diagnostics.h4Accepted,
+        h1OpenTimestamp: diagnostics.h1OpenTimestamp ?? null,
+        h1CloseTimestamp: diagnostics.h1CloseTimestamp ?? null,
+        h4OpenTimestamp: diagnostics.h4OpenTimestamp ?? null,
+        h4CloseTimestamp: diagnostics.h4CloseTimestamp ?? null,
         h1Epoch,
         h4Epoch,
         lastRejection: diagnostics.lastRejection,
