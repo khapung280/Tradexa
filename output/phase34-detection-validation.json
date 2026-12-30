@@ -1,0 +1,4819 @@
+{
+  "nowUtc": "2026-12-21T16:03:57.529Z",
+  "configOk": true,
+  "configReason": null,
+  "credentialsConfigured": true,
+  "enableFlagExactTrue": true,
+  "liveDataEnabled": true,
+  "provider": "alpaca_iex",
+  "feed": "iex",
+  "rules": {
+    "minDailyBars": 30,
+    "breakoutLookback": 20,
+    "breakoutRelativeVolume": 1.5,
+    "flagPoleBars": 10,
+    "flagBars": 5,
+    "flagMinImpulsePct": 8,
+    "flagMaxRangePct": 6,
+    "flagMaxRetracePct": 50,
+    "rsiPeriod": 14,
+    "rsiOversold": 30,
+    "staleDailyMaxAgeMs": 345600000,
+    "staleQuoteMaxAgeMs": 15000,
+    "includeEtfs": false
+  },
+  "http": {
+    "requests": 21,
+    "statuses": [
+      200
+    ],
+    "feeds": [
+      "iex"
+    ],
+    "paths": [
+      "/v2/stocks/bars",
+      "/v2/stocks/AAPL/quotes/latest",
+      "/v2/stocks/MSFT/quotes/latest",
+      "/v2/stocks/NVDA/quotes/latest",
+      "/v2/stocks/AMZN/quotes/latest",
+      "/v2/stocks/GOOGL/quotes/latest",
+      "/v2/stocks/META/quotes/latest",
+      "/v2/stocks/TSLA/quotes/latest",
+      "/v2/stocks/AVGO/quotes/latest",
+      "/v2/stocks/COST/quotes/latest",
+      "/v2/stocks/NFLX/quotes/latest",
+      "/v2/stocks/JPM/quotes/latest",
+      "/v2/stocks/V/quotes/latest",
+      "/v2/stocks/JNJ/quotes/latest",
+      "/v2/stocks/XOM/quotes/latest",
+      "/v2/stocks/UNH/quotes/latest",
+      "/v2/stocks/WMT/quotes/latest",
+      "/v2/stocks/PG/quotes/latest",
+      "/v2/stocks/HD/quotes/latest",
+      "/v2/stocks/BAC/quotes/latest",
+      "/v2/stocks/DIS/quotes/latest"
+    ]
+  },
+  "scan": {
+    "scannedAtUtc": "2026-12-21T16:03:57.529Z",
+    "provider": "alpaca_iex",
+    "feed": "iex",
+    "liveDataEnabled": true,
+    "lastSuccessfulRefreshUtc": "2026-12-21T16:03:57.529Z",
+    "latestCompletedCandleUtc": "2026-12-18T05:00:00.000Z",
+    "freshness": "fresh",
+    "symbolsFetched": 20,
+    "symbolsScanned": 20,
+    "validSetups": 0,
+    "scanStatus": "NO_SETUP_FOUND",
+    "universeSize": 20,
+    "ordersEnabled": false,
+    "executionAvailable": false,
+    "results": [],
+    "strategyCounts": [
+      {
+        "setupType": "breakout",
+        "scanned": 20,
+        "matched": 0,
+        "rejected": 20,
+        "rejectionReasons": {
+          "no_breakout": 18,
+          "relative_volume_unconfirmed": 2
+        }
+      },
+      {
+        "setupType": "bull_flag",
+        "scanned": 20,
+        "matched": 0,
+        "rejected": 20,
+        "rejectionReasons": {
+          "impulse_too_weak": 18,
+          "flag_range_invalid": 2
+        }
+      },
+      {
+        "setupType": "bear_flag",
+        "scanned": 20,
+        "matched": 0,
+        "rejected": 20,
+        "rejectionReasons": {
+          "impulse_too_weak": 16,
+          "flag_range_invalid": 4
+        }
+      },
+      {
+        "setupType": "oversold_bounce",
+        "scanned": 20,
+        "matched": 0,
+        "rejected": 20,
+        "rejectionReasons": {
+          "rsi_not_oversold": 20
+        }
+      }
+    ],
+    "evaluations": [
+      {
+        "symbol": "AAPL",
+        "exchange": "NASDAQ",
+        "setupType": "breakout",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "no_breakout",
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 359.49,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "AAPL",
+        "exchange": "NASDAQ",
+        "setupType": "bull_flag",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "The later candles form a defined consolidation range.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 35,
+        "invalidationLevel": 323.25,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "AAPL",
+        "exchange": "NASDAQ",
+        "setupType": "bear_flag",
+        "direction": "bearish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 55,
+        "invalidationLevel": 340.45,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "AAPL",
+        "exchange": "NASDAQ",
+        "setupType": "oversold_bounce",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "rsi_not_oversold",
+        "conditionsSatisfied": [
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "conditionsMissing": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "setupScore": 65,
+        "invalidationLevel": 324.99,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "MSFT",
+        "exchange": "NASDAQ",
+        "setupType": "breakout",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "no_breakout",
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 526.49,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "MSFT",
+        "exchange": "NASDAQ",
+        "setupType": "bull_flag",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "The latest completed close breaks the flag in the impulse direction.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 418.67,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "MSFT",
+        "exchange": "NASDAQ",
+        "setupType": "bear_flag",
+        "direction": "bearish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "flag_range_invalid",
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The later candles form a defined consolidation range.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 55,
+        "invalidationLevel": 453.76,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "MSFT",
+        "exchange": "NASDAQ",
+        "setupType": "oversold_bounce",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "rsi_not_oversold",
+        "conditionsSatisfied": [
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "conditionsMissing": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "setupScore": 65,
+        "invalidationLevel": 431.47,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "NVDA",
+        "exchange": "NASDAQ",
+        "setupType": "breakout",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "no_breakout",
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 171.47,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "NVDA",
+        "exchange": "NASDAQ",
+        "setupType": "bull_flag",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "The latest completed close breaks the flag in the impulse direction.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 118.27,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "NVDA",
+        "exchange": "NASDAQ",
+        "setupType": "bear_flag",
+        "direction": "bearish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "flag_range_invalid",
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 35,
+        "invalidationLevel": 141.7,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "NVDA",
+        "exchange": "NASDAQ",
+        "setupType": "oversold_bounce",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "rsi_not_oversold",
+        "conditionsSatisfied": [
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open."
+        ],
+        "conditionsMissing": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "setupScore": 50,
+        "invalidationLevel": 130.41,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "AMZN",
+        "exchange": "NASDAQ",
+        "setupType": "breakout",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "no_breakout",
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 274,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "AMZN",
+        "exchange": "NASDAQ",
+        "setupType": "bull_flag",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "The latest completed close breaks the flag in the impulse direction.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 245.57,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "AMZN",
+        "exchange": "NASDAQ",
+        "setupType": "bear_flag",
+        "direction": "bearish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 10,
+        "invalidationLevel": 266.705,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "AMZN",
+        "exchange": "NASDAQ",
+        "setupType": "oversold_bounce",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "rsi_not_oversold",
+        "conditionsSatisfied": [
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "conditionsMissing": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "setupScore": 65,
+        "invalidationLevel": 253.87,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "GOOGL",
+        "exchange": "NASDAQ",
+        "setupType": "breakout",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "no_breakout",
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 301.645,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "GOOGL",
+        "exchange": "NASDAQ",
+        "setupType": "bull_flag",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "The latest completed close breaks the flag in the impulse direction.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 259.17,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "GOOGL",
+        "exchange": "NASDAQ",
+        "setupType": "bear_flag",
+        "direction": "bearish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "flag_range_invalid",
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 35,
+        "invalidationLevel": 283.25,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "GOOGL",
+        "exchange": "NASDAQ",
+        "setupType": "oversold_bounce",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "rsi_not_oversold",
+        "conditionsSatisfied": [
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open."
+        ],
+        "conditionsMissing": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "setupScore": 50,
+        "invalidationLevel": 270.98,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "META",
+        "exchange": "NASDAQ",
+        "setupType": "breakout",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "relative_volume_unconfirmed",
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "The latest completed close is strictly above resistance.",
+          "Breakout strength is positive versus resistance.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [
+          "Latest volume is at least the configured relative-volume multiple of the lookback average."
+        ],
+        "setupScore": 75,
+        "invalidationLevel": 712.02,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "META",
+        "exchange": "NASDAQ",
+        "setupType": "bull_flag",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "flag_range_invalid",
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The latest completed close breaks the flag in the impulse direction.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it."
+        ],
+        "setupScore": 55,
+        "invalidationLevel": 657.2,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "META",
+        "exchange": "NASDAQ",
+        "setupType": "bear_flag",
+        "direction": "bearish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 10,
+        "invalidationLevel": 716.245,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "META",
+        "exchange": "NASDAQ",
+        "setupType": "oversold_bounce",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "rsi_not_oversold",
+        "conditionsSatisfied": [
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open."
+        ],
+        "conditionsMissing": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "setupScore": 50,
+        "invalidationLevel": 687.97,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "TSLA",
+        "exchange": "NASDAQ",
+        "setupType": "breakout",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "no_breakout",
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 430.41,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "TSLA",
+        "exchange": "NASDAQ",
+        "setupType": "bull_flag",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "The latest completed close breaks the flag in the impulse direction.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 356.23,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "TSLA",
+        "exchange": "NASDAQ",
+        "setupType": "bear_flag",
+        "direction": "bearish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "flag_range_invalid",
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 35,
+        "invalidationLevel": 393.81,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "TSLA",
+        "exchange": "NASDAQ",
+        "setupType": "oversold_bounce",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "rsi_not_oversold",
+        "conditionsSatisfied": [
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "conditionsMissing": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "setupScore": 65,
+        "invalidationLevel": 371.52,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "AVGO",
+        "exchange": "NASDAQ",
+        "setupType": "breakout",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "relative_volume_unconfirmed",
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "The latest completed close is strictly above resistance.",
+          "Breakout strength is positive versus resistance.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [
+          "Latest volume is at least the configured relative-volume multiple of the lookback average."
+        ],
+        "setupScore": 75,
+        "invalidationLevel": 389.64,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "AVGO",
+        "exchange": "NASDAQ",
+        "setupType": "bull_flag",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "flag_range_invalid",
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The later candles form a defined consolidation range."
+        ],
+        "setupScore": 75,
+        "invalidationLevel": 348.11,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "AVGO",
+        "exchange": "NASDAQ",
+        "setupType": "bear_flag",
+        "direction": "bearish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 10,
+        "invalidationLevel": 394,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "AVGO",
+        "exchange": "NASDAQ",
+        "setupType": "oversold_bounce",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "rsi_not_oversold",
+        "conditionsSatisfied": [
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "conditionsMissing": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "setupScore": 65,
+        "invalidationLevel": 368.06,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "COST",
+        "exchange": "NASDAQ",
+        "setupType": "breakout",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "no_breakout",
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 1122.67,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "COST",
+        "exchange": "NASDAQ",
+        "setupType": "bull_flag",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "The later candles form a defined consolidation range.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 35,
+        "invalidationLevel": 998.05,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "COST",
+        "exchange": "NASDAQ",
+        "setupType": "bear_flag",
+        "direction": "bearish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "The later candles form a defined consolidation range.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 35,
+        "invalidationLevel": 1047.62,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "COST",
+        "exchange": "NASDAQ",
+        "setupType": "oversold_bounce",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "rsi_not_oversold",
+        "conditionsSatisfied": [
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open."
+        ],
+        "conditionsMissing": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "setupScore": 50,
+        "invalidationLevel": 1008.46,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "NFLX",
+        "exchange": "NASDAQ",
+        "setupType": "breakout",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "no_breakout",
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 62.7,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "NFLX",
+        "exchange": "NASDAQ",
+        "setupType": "bull_flag",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 10,
+        "invalidationLevel": 57.96,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "NFLX",
+        "exchange": "NASDAQ",
+        "setupType": "bear_flag",
+        "direction": "bearish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 10,
+        "invalidationLevel": 62.27,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "NFLX",
+        "exchange": "NASDAQ",
+        "setupType": "oversold_bounce",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "rsi_not_oversold",
+        "conditionsSatisfied": [
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open."
+        ],
+        "conditionsMissing": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "setupScore": 50,
+        "invalidationLevel": 59.23,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "JPM",
+        "exchange": "NYSE",
+        "setupType": "breakout",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "no_breakout",
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 329.89,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "JPM",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "The latest completed close breaks the flag in the impulse direction.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 288.23,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "JPM",
+        "exchange": "NYSE",
+        "setupType": "bear_flag",
+        "direction": "bearish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 306.63,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "JPM",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "rsi_not_oversold",
+        "conditionsSatisfied": [
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open."
+        ],
+        "conditionsMissing": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "setupScore": 50,
+        "invalidationLevel": 293.9,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "V",
+        "exchange": "NYSE",
+        "setupType": "breakout",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "no_breakout",
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 441.43,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "V",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "The later candles form a defined consolidation range.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 35,
+        "invalidationLevel": 413.32,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "V",
+        "exchange": "NYSE",
+        "setupType": "bear_flag",
+        "direction": "bearish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "The later candles form a defined consolidation range.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 35,
+        "invalidationLevel": 431.91,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "V",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "rsi_not_oversold",
+        "conditionsSatisfied": [
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open."
+        ],
+        "conditionsMissing": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "setupScore": 50,
+        "invalidationLevel": 417.5,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "JNJ",
+        "exchange": "NYSE",
+        "setupType": "breakout",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "no_breakout",
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 278.48,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "JNJ",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "The later candles form a defined consolidation range.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 35,
+        "invalidationLevel": 249.95,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "JNJ",
+        "exchange": "NYSE",
+        "setupType": "bear_flag",
+        "direction": "bearish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 55,
+        "invalidationLevel": 262.04,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "JNJ",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "rsi_not_oversold",
+        "conditionsSatisfied": [
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open."
+        ],
+        "conditionsMissing": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "setupScore": 50,
+        "invalidationLevel": 249.95,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "XOM",
+        "exchange": "NYSE",
+        "setupType": "breakout",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "no_breakout",
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 166.015,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "XOM",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "The later candles form a defined consolidation range.",
+          "The latest completed close breaks the flag in the impulse direction.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The flag retraces against the impulse without fully reversing it."
+        ],
+        "setupScore": 55,
+        "invalidationLevel": 145.7,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "XOM",
+        "exchange": "NYSE",
+        "setupType": "bear_flag",
+        "direction": "bearish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 55,
+        "invalidationLevel": 154.46,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "XOM",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "rsi_not_oversold",
+        "conditionsSatisfied": [
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open."
+        ],
+        "conditionsMissing": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "setupScore": 50,
+        "invalidationLevel": 148.24,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "UNH",
+        "exchange": "NYSE",
+        "setupType": "breakout",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "no_breakout",
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 370.59,
+        "freshness": "fresh",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "UNH",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 10,
+        "invalidationLevel": 325.49,
+        "freshness": "fresh",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "UNH",
+        "exchange": "NYSE",
+        "setupType": "bear_flag",
+        "direction": "bearish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 10,
+        "invalidationLevel": 351.06,
+        "freshness": "fresh",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "UNH",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "rsi_not_oversold",
+        "conditionsSatisfied": [
+          "The latest candle holds the prior low or closes above its open."
+        ],
+        "conditionsMissing": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "setupScore": 20,
+        "invalidationLevel": 337.305,
+        "freshness": "fresh",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "WMT",
+        "exchange": "NYSE",
+        "setupType": "breakout",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "no_breakout",
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 133.17,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "WMT",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "The later candles form a defined consolidation range.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 35,
+        "invalidationLevel": 118.29,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "WMT",
+        "exchange": "NYSE",
+        "setupType": "bear_flag",
+        "direction": "bearish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 55,
+        "invalidationLevel": 124.83,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "WMT",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "rsi_not_oversold",
+        "conditionsSatisfied": [
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open."
+        ],
+        "conditionsMissing": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "setupScore": 50,
+        "invalidationLevel": 118.29,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "PG",
+        "exchange": "NYSE",
+        "setupType": "breakout",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "no_breakout",
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 178.165,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "PG",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "The later candles form a defined consolidation range.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 35,
+        "invalidationLevel": 170.035,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "PG",
+        "exchange": "NYSE",
+        "setupType": "bear_flag",
+        "direction": "bearish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "The later candles form a defined consolidation range.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 35,
+        "invalidationLevel": 175.05,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "PG",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "rsi_not_oversold",
+        "conditionsSatisfied": [
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open."
+        ],
+        "conditionsMissing": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "setupScore": 50,
+        "invalidationLevel": 170.81,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "HD",
+        "exchange": "NYSE",
+        "setupType": "breakout",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "no_breakout",
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 363.55,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "HD",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 10,
+        "invalidationLevel": 323.55,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "HD",
+        "exchange": "NYSE",
+        "setupType": "bear_flag",
+        "direction": "bearish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 348.46,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "HD",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "rsi_not_oversold",
+        "conditionsSatisfied": [
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "conditionsMissing": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "setupScore": 65,
+        "invalidationLevel": 323.55,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "BAC",
+        "exchange": "NYSE",
+        "setupType": "breakout",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "no_breakout",
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 49.34,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "BAC",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "The latest completed close breaks the flag in the impulse direction.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 43.55,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "BAC",
+        "exchange": "NYSE",
+        "setupType": "bear_flag",
+        "direction": "bearish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 46.91,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "BAC",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "rsi_not_oversold",
+        "conditionsSatisfied": [
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open."
+        ],
+        "conditionsMissing": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "setupScore": 50,
+        "invalidationLevel": 45.07,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "DIS",
+        "exchange": "NYSE",
+        "setupType": "breakout",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "no_breakout",
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance."
+        ],
+        "setupScore": 30,
+        "invalidationLevel": 134.34,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "DIS",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 10,
+        "invalidationLevel": 123.615,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "DIS",
+        "exchange": "NYSE",
+        "setupType": "bear_flag",
+        "direction": "bearish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "impulse_too_weak",
+        "conditionsSatisfied": [
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "setupScore": 10,
+        "invalidationLevel": 134.34,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      },
+      {
+        "symbol": "DIS",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "direction": "bullish",
+        "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+        "matched": false,
+        "rejectionReason": "rsi_not_oversold",
+        "conditionsSatisfied": [
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open."
+        ],
+        "conditionsMissing": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "setupScore": 50,
+        "invalidationLevel": 125.06,
+        "freshness": "stale",
+        "dataSource": "alpaca_iex",
+        "feed": "iex"
+      }
+    ],
+    "issues": [
+      {
+        "symbol": "AAPL",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "MSFT",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "NVDA",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "AMZN",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "GOOGL",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "META",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "TSLA",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "AVGO",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "COST",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "NFLX",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "JPM",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "V",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "JNJ",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "XOM",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "WMT",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "PG",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "HD",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "BAC",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "DIS",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "symbol": "AAPL",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "MSFT",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "AMZN",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "GOOGL",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "META",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "TSLA",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "AVGO",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "COST",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "NFLX",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "JPM",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "V",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "JNJ",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "XOM",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "UNH",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "WMT",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "PG",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "HD",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "BAC",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "DIS",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    }
+  ],
+  "replay": {
+    "symbols": 20,
+    "lookAheadUsed": false,
+    "detectionsByStrategy": {
+      "breakout": 20,
+      "oversold_bounce": 38,
+      "bear_flag": 10,
+      "bull_flag": 35
+    },
+    "outcomeCounts": {
+      "invalidated": 52,
+      "insufficient_followthrough": 11,
+      "continued": 32,
+      "unconfirmed": 8
+    },
+    "detections": [
+      {
+        "symbol": "MSFT",
+        "exchange": "NASDAQ",
+        "setupType": "breakout",
+        "detectionTimestampUtc": "2026-11-04T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 551.08,
+        "detectionPrice": 556.07,
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "MSFT",
+        "exchange": "NASDAQ",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-12-07T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 85,
+        "invalidationLevel": 446.22,
+        "detectionPrice": 458.79,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "MSFT",
+        "exchange": "NASDAQ",
+        "setupType": "bear_flag",
+        "detectionTimestampUtc": "2026-12-17T05:00:00.000Z",
+        "matched": true,
+        "direction": "bearish",
+        "setupScore": 80,
+        "invalidationLevel": 443.235,
+        "detectionPrice": 439.46,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 1,
+        "outcome": "insufficient_followthrough",
+        "outcomeNote": "Fewer than 5 later completed candles were available. The outcome was left unconfirmed."
+      },
+      {
+        "symbol": "MSFT",
+        "exchange": "NASDAQ",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-12-17T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 418.67,
+        "detectionPrice": 439.46,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 1,
+        "outcome": "insufficient_followthrough",
+        "outcomeNote": "Fewer than 5 later completed candles were available. The outcome was left unconfirmed."
+      },
+      {
+        "symbol": "NVDA",
+        "exchange": "NASDAQ",
+        "setupType": "bear_flag",
+        "detectionTimestampUtc": "2026-10-23T04:00:00.000Z",
+        "matched": true,
+        "direction": "bearish",
+        "setupScore": 100,
+        "invalidationLevel": 222.18,
+        "detectionPrice": 211.02,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was below the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "NVDA",
+        "exchange": "NASDAQ",
+        "setupType": "bear_flag",
+        "detectionTimestampUtc": "2026-10-26T04:00:00.000Z",
+        "matched": true,
+        "direction": "bearish",
+        "setupScore": 80,
+        "invalidationLevel": 222.18,
+        "detectionPrice": 216.01,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was below the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "NVDA",
+        "exchange": "NASDAQ",
+        "setupType": "bear_flag",
+        "detectionTimestampUtc": "2026-10-27T04:00:00.000Z",
+        "matched": true,
+        "direction": "bearish",
+        "setupScore": 80,
+        "invalidationLevel": 222.18,
+        "detectionPrice": 217.87,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was below the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "NVDA",
+        "exchange": "NASDAQ",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-11-06T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 181.48,
+        "detectionPrice": 186.7,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "NVDA",
+        "exchange": "NASDAQ",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-11-11T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 85,
+        "invalidationLevel": 165.89,
+        "detectionPrice": 173.85,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "NVDA",
+        "exchange": "NASDAQ",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-11-23T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 124.51,
+        "detectionPrice": 165.185,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "unconfirmed",
+        "outcomeNote": "Later completed candles neither continued nor invalidated the recorded setup."
+      },
+      {
+        "symbol": "NVDA",
+        "exchange": "NASDAQ",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-12-16T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 118.27,
+        "detectionPrice": 123.06,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 2,
+        "outcome": "insufficient_followthrough",
+        "outcomeNote": "Fewer than 5 later completed candles were available. The outcome was left unconfirmed."
+      },
+      {
+        "symbol": "AMZN",
+        "exchange": "NASDAQ",
+        "setupType": "breakout",
+        "detectionTimestampUtc": "2026-11-04T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 265.28,
+        "detectionPrice": 266.135,
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "GOOGL",
+        "exchange": "NASDAQ",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-10-27T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 316.605,
+        "detectionPrice": 320.6,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "GOOGL",
+        "exchange": "NASDAQ",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-11-04T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 85,
+        "invalidationLevel": 277.205,
+        "detectionPrice": 288.99,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "GOOGL",
+        "exchange": "NASDAQ",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-11-06T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 85,
+        "invalidationLevel": 277.14,
+        "detectionPrice": 284.72,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "GOOGL",
+        "exchange": "NASDAQ",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-11-09T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 85,
+        "invalidationLevel": 284.64,
+        "detectionPrice": 288.15,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "GOOGL",
+        "exchange": "NASDAQ",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-11-23T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 85,
+        "invalidationLevel": 264.275,
+        "detectionPrice": 282.215,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "META",
+        "exchange": "NASDAQ",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-10-06T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 80,
+        "invalidationLevel": 721.43,
+        "detectionPrice": 739.175,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "META",
+        "exchange": "NASDAQ",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-10-08T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 80,
+        "invalidationLevel": 711.74,
+        "detectionPrice": 720.98,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "META",
+        "exchange": "NASDAQ",
+        "setupType": "bear_flag",
+        "detectionTimestampUtc": "2026-11-02T05:00:00.000Z",
+        "matched": true,
+        "direction": "bearish",
+        "setupScore": 100,
+        "invalidationLevel": 634.67,
+        "detectionPrice": 606.65,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "META",
+        "exchange": "NASDAQ",
+        "setupType": "bear_flag",
+        "detectionTimestampUtc": "2026-11-03T05:00:00.000Z",
+        "matched": true,
+        "direction": "bearish",
+        "setupScore": 80,
+        "invalidationLevel": 634.67,
+        "detectionPrice": 620.89,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "META",
+        "exchange": "NASDAQ",
+        "setupType": "bear_flag",
+        "detectionTimestampUtc": "2026-11-04T05:00:00.000Z",
+        "matched": true,
+        "direction": "bearish",
+        "setupScore": 80,
+        "invalidationLevel": 643.005,
+        "detectionPrice": 629.89,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "TSLA",
+        "exchange": "NASDAQ",
+        "setupType": "breakout",
+        "detectionTimestampUtc": "2026-10-26T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 388.84,
+        "detectionPrice": 391.69,
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "AVGO",
+        "exchange": "NASDAQ",
+        "setupType": "breakout",
+        "detectionTimestampUtc": "2026-11-12T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 356.85,
+        "detectionPrice": 364.24,
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "AVGO",
+        "exchange": "NASDAQ",
+        "setupType": "breakout",
+        "detectionTimestampUtc": "2026-12-17T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 369.1,
+        "detectionPrice": 389.19,
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 1,
+        "outcome": "insufficient_followthrough",
+        "outcomeNote": "Fewer than 5 later completed candles were available. The outcome was left unconfirmed."
+      },
+      {
+        "symbol": "COST",
+        "exchange": "NASDAQ",
+        "setupType": "breakout",
+        "detectionTimestampUtc": "2026-11-02T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 1021.17,
+        "detectionPrice": 1040.69,
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "COST",
+        "exchange": "NASDAQ",
+        "setupType": "breakout",
+        "detectionTimestampUtc": "2026-11-05T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 1053.61,
+        "detectionPrice": 1066.25,
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "COST",
+        "exchange": "NASDAQ",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-11-23T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 80,
+        "invalidationLevel": 1083.71,
+        "detectionPrice": 1097.8,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "NFLX",
+        "exchange": "NASDAQ",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-10-05T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 85,
+        "invalidationLevel": 66.54,
+        "detectionPrice": 67.5,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "NFLX",
+        "exchange": "NASDAQ",
+        "setupType": "bear_flag",
+        "detectionTimestampUtc": "2026-11-03T05:00:00.000Z",
+        "matched": true,
+        "direction": "bearish",
+        "setupScore": 80,
+        "invalidationLevel": 63.47,
+        "detectionPrice": 63.38,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "NFLX",
+        "exchange": "NASDAQ",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-11-23T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 85,
+        "invalidationLevel": 56.565,
+        "detectionPrice": 58.09,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "JPM",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-12-16T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 288.23,
+        "detectionPrice": 291.71,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 2,
+        "outcome": "insufficient_followthrough",
+        "outcomeNote": "Fewer than 5 later completed candles were available. The outcome was left unconfirmed."
+      },
+      {
+        "symbol": "JPM",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-12-17T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 85,
+        "invalidationLevel": 288.23,
+        "detectionPrice": 300.86,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "followthroughBars": 1,
+        "outcome": "insufficient_followthrough",
+        "outcomeNote": "Fewer than 5 later completed candles were available. The outcome was left unconfirmed."
+      },
+      {
+        "symbol": "V",
+        "exchange": "NYSE",
+        "setupType": "breakout",
+        "detectionTimestampUtc": "2026-10-15T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 396.13,
+        "detectionPrice": 399.51,
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "V",
+        "exchange": "NYSE",
+        "setupType": "breakout",
+        "detectionTimestampUtc": "2026-10-20T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 404.64,
+        "detectionPrice": 406.9,
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "V",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-10-20T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 389.575,
+        "detectionPrice": 406.9,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "unconfirmed",
+        "outcomeNote": "Later completed candles neither continued nor invalidated the recorded setup."
+      },
+      {
+        "symbol": "V",
+        "exchange": "NYSE",
+        "setupType": "breakout",
+        "detectionTimestampUtc": "2026-10-22T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 409.48,
+        "detectionPrice": 414.28,
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "V",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-10-22T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 398.765,
+        "detectionPrice": 414.28,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "V",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-10-23T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 80,
+        "invalidationLevel": 398.765,
+        "detectionPrice": 408,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "V",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-10-26T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 80,
+        "invalidationLevel": 402.7,
+        "detectionPrice": 404.335,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "V",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-10-27T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 80,
+        "invalidationLevel": 397.495,
+        "detectionPrice": 401.99,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "V",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-10-28T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 80,
+        "invalidationLevel": 394.85,
+        "detectionPrice": 401.02,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "JNJ",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-10-06T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 85,
+        "invalidationLevel": 251.29,
+        "detectionPrice": 254.8,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "XOM",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-10-23T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 174.64,
+        "detectionPrice": 183.21,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "XOM",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-10-26T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 174.64,
+        "detectionPrice": 184.54,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "unconfirmed",
+        "outcomeNote": "Later completed candles neither continued nor invalidated the recorded setup."
+      },
+      {
+        "symbol": "XOM",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-10-27T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 80,
+        "invalidationLevel": 174.64,
+        "detectionPrice": 179.88,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "unconfirmed",
+        "outcomeNote": "Later completed candles neither continued nor invalidated the recorded setup."
+      },
+      {
+        "symbol": "XOM",
+        "exchange": "NYSE",
+        "setupType": "breakout",
+        "detectionTimestampUtc": "2026-10-30T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 184.84,
+        "detectionPrice": 187.26,
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "XOM",
+        "exchange": "NYSE",
+        "setupType": "bear_flag",
+        "detectionTimestampUtc": "2026-11-17T05:00:00.000Z",
+        "matched": true,
+        "direction": "bearish",
+        "setupScore": 80,
+        "invalidationLevel": 171.395,
+        "detectionPrice": 167.22,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was below the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "XOM",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-12-17T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 145.7,
+        "detectionPrice": 150.11,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 1,
+        "outcome": "insufficient_followthrough",
+        "outcomeNote": "Fewer than 5 later completed candles were available. The outcome was left unconfirmed."
+      },
+      {
+        "symbol": "UNH",
+        "exchange": "NYSE",
+        "setupType": "breakout",
+        "detectionTimestampUtc": "2026-10-15T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 399.59,
+        "detectionPrice": 406.66,
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "UNH",
+        "exchange": "NYSE",
+        "setupType": "breakout",
+        "detectionTimestampUtc": "2026-10-20T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 414.11,
+        "detectionPrice": 419.47,
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "UNH",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-10-27T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 80,
+        "invalidationLevel": 408.23,
+        "detectionPrice": 410.625,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "UNH",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-10-28T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 80,
+        "invalidationLevel": 405.14,
+        "detectionPrice": 407.05,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "UNH",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-10-29T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 80,
+        "invalidationLevel": 404.39,
+        "detectionPrice": 410.91,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "UNH",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-10-30T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 80,
+        "invalidationLevel": 404.39,
+        "detectionPrice": 406.92,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "UNH",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-11-02T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 80,
+        "invalidationLevel": 394.18,
+        "detectionPrice": 400.455,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "UNH",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-11-20T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 324.7,
+        "detectionPrice": 340.03,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "UNH",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-11-24T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 85,
+        "invalidationLevel": 321.04,
+        "detectionPrice": 342,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "UNH",
+        "exchange": "NYSE",
+        "setupType": "bear_flag",
+        "detectionTimestampUtc": "2026-12-03T05:00:00.000Z",
+        "matched": true,
+        "direction": "bearish",
+        "setupScore": 80,
+        "invalidationLevel": 366.92,
+        "detectionPrice": 362.98,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "WMT",
+        "exchange": "NYSE",
+        "setupType": "breakout",
+        "detectionTimestampUtc": "2026-10-14T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 114.81,
+        "detectionPrice": 116.2,
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "WMT",
+        "exchange": "NYSE",
+        "setupType": "breakout",
+        "detectionTimestampUtc": "2026-10-15T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 116.24,
+        "detectionPrice": 117.84,
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "WMT",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-10-22T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 116.63,
+        "detectionPrice": 121.14,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "WMT",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-10-23T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 80,
+        "invalidationLevel": 116.63,
+        "detectionPrice": 119.87,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "WMT",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-10-26T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 80,
+        "invalidationLevel": 116.63,
+        "detectionPrice": 120.285,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "WMT",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-10-27T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 80,
+        "invalidationLevel": 116.63,
+        "detectionPrice": 119.3,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "WMT",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-10-29T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 80,
+        "invalidationLevel": 118.125,
+        "detectionPrice": 121.25,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "PG",
+        "exchange": "NYSE",
+        "setupType": "breakout",
+        "detectionTimestampUtc": "2026-10-15T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 156.61,
+        "detectionPrice": 157.08,
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "PG",
+        "exchange": "NYSE",
+        "setupType": "breakout",
+        "detectionTimestampUtc": "2026-10-22T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 159.95,
+        "detectionPrice": 165.6,
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "PG",
+        "exchange": "NYSE",
+        "setupType": "breakout",
+        "detectionTimestampUtc": "2026-11-04T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 166.83,
+        "detectionPrice": 167.38,
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "HD",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-10-06T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 85,
+        "invalidationLevel": 279.79,
+        "detectionPrice": 286.76,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "HD",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-10-08T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 283.06,
+        "detectionPrice": 295.47,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "HD",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-10-27T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 80,
+        "invalidationLevel": 311.235,
+        "detectionPrice": 318.52,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "HD",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-10-29T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 316.25,
+        "detectionPrice": 328.93,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "HD",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-10-30T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 316.25,
+        "detectionPrice": 329.24,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "HD",
+        "exchange": "NYSE",
+        "setupType": "breakout",
+        "detectionTimestampUtc": "2026-11-04T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 341.54,
+        "detectionPrice": 355.42,
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "HD",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-11-12T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 80,
+        "invalidationLevel": 338.39,
+        "detectionPrice": 348.275,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "HD",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-11-16T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 80,
+        "invalidationLevel": 343.415,
+        "detectionPrice": 347.65,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "BAC",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-10-05T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 85,
+        "invalidationLevel": 53.305,
+        "detectionPrice": 54.05,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "BAC",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-10-06T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 85,
+        "invalidationLevel": 53.69,
+        "detectionPrice": 54.11,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "BAC",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-10-08T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 52.24,
+        "detectionPrice": 53.59,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "BAC",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-10-09T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 85,
+        "invalidationLevel": 52.24,
+        "detectionPrice": 54.31,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "BAC",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-10-15T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 85,
+        "invalidationLevel": 49.255,
+        "detectionPrice": 51.68,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "followthroughBars": 5,
+        "outcome": "unconfirmed",
+        "outcomeNote": "Later completed candles neither continued nor invalidated the recorded setup."
+      },
+      {
+        "symbol": "BAC",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-10-20T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 85,
+        "invalidationLevel": 50.02,
+        "detectionPrice": 50.66,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "BAC",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-10-21T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 85,
+        "invalidationLevel": 50.02,
+        "detectionPrice": 50.81,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "BAC",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-10-22T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 85,
+        "invalidationLevel": 50.3,
+        "detectionPrice": 51.09,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "BAC",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-10-27T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 85,
+        "invalidationLevel": 50.46,
+        "detectionPrice": 50.67,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "BAC",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-10-28T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 85,
+        "invalidationLevel": 50.5,
+        "detectionPrice": 50.88,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "BAC",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-10-29T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 50.615,
+        "detectionPrice": 51.14,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "BAC",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-11-03T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 49.17,
+        "detectionPrice": 49.655,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "BAC",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-11-04T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 85,
+        "invalidationLevel": 49.17,
+        "detectionPrice": 51.63,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "followthroughBars": 5,
+        "outcome": "unconfirmed",
+        "outcomeNote": "Later completed candles neither continued nor invalidated the recorded setup."
+      },
+      {
+        "symbol": "BAC",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-11-23T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 46.885,
+        "detectionPrice": 48.18,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "BAC",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-12-11T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 45.05,
+        "detectionPrice": 45.325,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "BAC",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-12-16T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 43.55,
+        "detectionPrice": 44.76,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "Latest volume is at least the recent average, when volume is available.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 2,
+        "outcome": "insufficient_followthrough",
+        "outcomeNote": "Fewer than 5 later completed candles were available. The outcome was left unconfirmed."
+      },
+      {
+        "symbol": "BAC",
+        "exchange": "NYSE",
+        "setupType": "oversold_bounce",
+        "detectionTimestampUtc": "2026-12-17T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 85,
+        "invalidationLevel": 43.55,
+        "detectionPrice": 46.14,
+        "conditionsSatisfied": [
+          "Previous completed RSI(14) is strictly below the oversold threshold.",
+          "The latest completed close is strictly above the previous completed close.",
+          "The latest candle holds the prior low or closes above its open.",
+          "An RSI threshold cross alone is not treated as a bounce."
+        ],
+        "conditionsMissing": [
+          "Latest volume is at least the recent average, when volume is available."
+        ],
+        "followthroughBars": 1,
+        "outcome": "insufficient_followthrough",
+        "outcomeNote": "Fewer than 5 later completed candles were available. The outcome was left unconfirmed."
+      },
+      {
+        "symbol": "DIS",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-10-22T04:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 109.18,
+        "detectionPrice": 113.18,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "DIS",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-11-16T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 80,
+        "invalidationLevel": 117.5,
+        "detectionPrice": 118.72,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "DIS",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-11-17T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 80,
+        "invalidationLevel": 116.13,
+        "detectionPrice": 116.96,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "DIS",
+        "exchange": "NYSE",
+        "setupType": "breakout",
+        "detectionTimestampUtc": "2026-11-25T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 123.345,
+        "detectionPrice": 125.67,
+        "conditionsSatisfied": [
+          "Resistance is the highest high of the previous completed lookback candles.",
+          "The latest completed close is strictly above resistance.",
+          "Latest volume is at least the configured relative-volume multiple of the lookback average.",
+          "Breakout strength is positive versus resistance.",
+          "Invalidation is the resistance level."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "continued",
+        "outcomeNote": "The close 5 completed candles later was above the detection close and invalidation was not traded."
+      },
+      {
+        "symbol": "DIS",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-12-07T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 100,
+        "invalidationLevel": 128.03,
+        "detectionPrice": 132.96,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "The latest completed close breaks the flag in the impulse direction.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [],
+        "followthroughBars": 5,
+        "outcome": "unconfirmed",
+        "outcomeNote": "Later completed candles neither continued nor invalidated the recorded setup."
+      },
+      {
+        "symbol": "DIS",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-12-08T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 80,
+        "invalidationLevel": 129.4,
+        "detectionPrice": 133.04,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "unconfirmed",
+        "outcomeNote": "Later completed candles neither continued nor invalidated the recorded setup."
+      },
+      {
+        "symbol": "DIS",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-12-10T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 80,
+        "invalidationLevel": 129.63,
+        "detectionPrice": 132.445,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 5,
+        "outcome": "invalidated",
+        "outcomeNote": "A later completed candle traded through the recorded invalidation level."
+      },
+      {
+        "symbol": "DIS",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-12-14T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 80,
+        "invalidationLevel": 131.59,
+        "detectionPrice": 132.19,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 4,
+        "outcome": "insufficient_followthrough",
+        "outcomeNote": "Fewer than 5 later completed candles were available. The outcome was left unconfirmed."
+      },
+      {
+        "symbol": "DIS",
+        "exchange": "NYSE",
+        "setupType": "bull_flag",
+        "detectionTimestampUtc": "2026-12-15T05:00:00.000Z",
+        "matched": true,
+        "direction": "bullish",
+        "setupScore": 80,
+        "invalidationLevel": 129.615,
+        "detectionPrice": 129.72,
+        "conditionsSatisfied": [
+          "A prior directional impulse meets the configured minimum move.",
+          "The later candles form a defined consolidation range.",
+          "The flag retraces against the impulse without fully reversing it.",
+          "Invalidation is the opposite side of the flag range."
+        ],
+        "conditionsMissing": [
+          "The latest completed close breaks the flag in the impulse direction."
+        ],
+        "followthroughBars": 3,
+        "outcome": "insufficient_followthrough",
+        "outcomeNote": "Fewer than 5 later completed candles were available. The outcome was left unconfirmed."
+      }
+    ],
+    "perSymbol": [
+      {
+        "symbol": "AAPL",
+        "exchange": "NASDAQ",
+        "completedBars": 83,
+        "evaluatedCloses": 54,
+        "detectionCount": 0,
+        "lookAheadUsed": false
+      },
+      {
+        "symbol": "MSFT",
+        "exchange": "NASDAQ",
+        "completedBars": 83,
+        "evaluatedCloses": 54,
+        "detectionCount": 4,
+        "lookAheadUsed": false
+      },
+      {
+        "symbol": "NVDA",
+        "exchange": "NASDAQ",
+        "completedBars": 83,
+        "evaluatedCloses": 54,
+        "detectionCount": 7,
+        "lookAheadUsed": false
+      },
+      {
+        "symbol": "AMZN",
+        "exchange": "NASDAQ",
+        "completedBars": 83,
+        "evaluatedCloses": 54,
+        "detectionCount": 1,
+        "lookAheadUsed": false
+      },
+      {
+        "symbol": "GOOGL",
+        "exchange": "NASDAQ",
+        "completedBars": 83,
+        "evaluatedCloses": 54,
+        "detectionCount": 5,
+        "lookAheadUsed": false
+      },
+      {
+        "symbol": "META",
+        "exchange": "NASDAQ",
+        "completedBars": 83,
+        "evaluatedCloses": 54,
+        "detectionCount": 5,
+        "lookAheadUsed": false
+      },
+      {
+        "symbol": "TSLA",
+        "exchange": "NASDAQ",
+        "completedBars": 83,
+        "evaluatedCloses": 54,
+        "detectionCount": 1,
+        "lookAheadUsed": false
+      },
+      {
+        "symbol": "AVGO",
+        "exchange": "NASDAQ",
+        "completedBars": 83,
+        "evaluatedCloses": 54,
+        "detectionCount": 2,
+        "lookAheadUsed": false
+      },
+      {
+        "symbol": "COST",
+        "exchange": "NASDAQ",
+        "completedBars": 83,
+        "evaluatedCloses": 54,
+        "detectionCount": 3,
+        "lookAheadUsed": false
+      },
+      {
+        "symbol": "NFLX",
+        "exchange": "NASDAQ",
+        "completedBars": 83,
+        "evaluatedCloses": 54,
+        "detectionCount": 3,
+        "lookAheadUsed": false
+      },
+      {
+        "symbol": "JPM",
+        "exchange": "NYSE",
+        "completedBars": 83,
+        "evaluatedCloses": 54,
+        "detectionCount": 2,
+        "lookAheadUsed": false
+      },
+      {
+        "symbol": "V",
+        "exchange": "NYSE",
+        "completedBars": 83,
+        "evaluatedCloses": 54,
+        "detectionCount": 9,
+        "lookAheadUsed": false
+      },
+      {
+        "symbol": "JNJ",
+        "exchange": "NYSE",
+        "completedBars": 83,
+        "evaluatedCloses": 54,
+        "detectionCount": 1,
+        "lookAheadUsed": false
+      },
+      {
+        "symbol": "XOM",
+        "exchange": "NYSE",
+        "completedBars": 83,
+        "evaluatedCloses": 54,
+        "detectionCount": 6,
+        "lookAheadUsed": false
+      },
+      {
+        "symbol": "UNH",
+        "exchange": "NYSE",
+        "completedBars": 83,
+        "evaluatedCloses": 54,
+        "detectionCount": 10,
+        "lookAheadUsed": false
+      },
+      {
+        "symbol": "WMT",
+        "exchange": "NYSE",
+        "completedBars": 83,
+        "evaluatedCloses": 54,
+        "detectionCount": 7,
+        "lookAheadUsed": false
+      },
+      {
+        "symbol": "PG",
+        "exchange": "NYSE",
+        "completedBars": 83,
+        "evaluatedCloses": 54,
+        "detectionCount": 3,
+        "lookAheadUsed": false
+      },
+      {
+        "symbol": "HD",
+        "exchange": "NYSE",
+        "completedBars": 83,
+        "evaluatedCloses": 54,
+        "detectionCount": 8,
+        "lookAheadUsed": false
+      },
+      {
+        "symbol": "BAC",
+        "exchange": "NYSE",
+        "completedBars": 83,
+        "evaluatedCloses": 54,
+        "detectionCount": 17,
+        "lookAheadUsed": false
+      },
+      {
+        "symbol": "DIS",
+        "exchange": "NYSE",
+        "completedBars": 83,
+        "evaluatedCloses": 54,
+        "detectionCount": 9,
+        "lookAheadUsed": false
+      }
+    ]
+  }
+}

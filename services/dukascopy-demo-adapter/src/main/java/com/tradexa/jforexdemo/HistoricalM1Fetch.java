@@ -65,8 +65,19 @@ public final class HistoricalM1Fetch {
 
     private HistoricalM1Fetch() {}
 
-    public static void main(String[] args) {
+    /** The environment flag is not startup authorization. main does not connect while this is false. */
+    static boolean brokerConnectPermitted() {
+        return false;
+    }
+
+    public static void main(String[] args) throws Exception {
         LoggingIsolation.install();
+        if (!"true".equals(System.getenv("TRADEXA_HISTORICAL_FETCH_AUTHORIZED"))) {
+            fail("historical_fetch_not_authorized");
+        }
+        if (!brokerConnectPermitted()) {
+            fail("historical_startup_not_authorized");
+        }
         int code = 1;
         IClient client = null;
         FetchDeadline deadline = FetchDeadline.start(OVERALL_BUDGET_MS);

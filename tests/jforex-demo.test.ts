@@ -220,14 +220,8 @@ describe("JForex demo read-only protocol", () => {
       "src/jforex/demoRiskPolicy.ts",
       "src/jforex/preflight.ts",
       "src/jforex/firstOrderReadiness.ts",
-      "src/jforex/execution/states.ts",
       "src/jforex/execution/authorization.ts",
-      "src/jforex/execution/store.ts",
-      "src/jforex/execution/mockBroker.ts",
-      "src/jforex/execution/lifecycle.ts",
-      "src/jforex/execution/futureInterface.ts",
-      "src/jforex/execution/diagnostics.ts",
-      "src/jforex/execution/guardedDemo.ts",
+      "src/jforex/emergencyHalt.ts",
       "src/jforex/riskGate.ts",
     ].map((path) => readFileSync(path, "utf8")).join("\n");
     expect(sources.includes(".submitOrder(")).toBe(false);

@@ -118,6 +118,11 @@ describe("DEMO collection recovery decisions", () => {
     expect(decideCollectionRecovery("missing_exit").action).toBe("restart");
     expect(decideCollectionRecovery("heartbeat_stale").action).toBe("restart");
     expect(decideCollectionRecovery("identity_rejected").action).toBe("stop");
+    expect(decideCollectionRecovery("BROKER_ACCOUNT_STATUS_REJECTED")).toEqual({
+      action: "stop",
+      alert: "BROKER_ACCOUNT_STATUS_REJECTED",
+    });
+    expect(decideCollectionRecovery("start_failed").action).toBe("restart");
     expect(decideCollectionRecovery("operator_stop").action).toBe("stop");
     expect(decideCollectionRecovery("store_corrupt:store_incomplete_line").action).toBe("stop");
   });

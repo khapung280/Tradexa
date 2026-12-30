@@ -1,0 +1,48 @@
+{
+  "nowUtc": "2026-12-21T16:40:49.128Z",
+  "jpm1m": {
+    "bars": 124,
+    "closed": 124,
+    "missingSlotCount": 6,
+    "missingSlots": [
+      17,
+      26,
+      31,
+      39,
+      55,
+      86
+    ],
+    "source": "alpaca_iex",
+    "feed": "iex"
+  },
+  "staleAapl": {
+    "liveStatus": "TRIGGERED",
+    "liveLate": true,
+    "liveMinutesSince": 40,
+    "laterStatus": "TRIGGERED",
+    "laterLate": true,
+    "laterSameTrigger": true,
+    "otherDayStatus": "NO_DATA",
+    "otherDayTrigger": null
+  },
+  "dashboard": {
+    "tslaHttp": 200,
+    "tslaProvider": "alpaca_iex",
+    "tslaFeed": "iex",
+    "tslaStatus": "WAITING",
+    "tslaSource": "alpaca_iex",
+    "tslaFeedResult": "iex",
+    "tslaLastBar": "11:35",
+    "tslaOrders": false,
+    "tslaNote": "Monitoring pauses if the computer or dashboard process stops. Restart recovery keeps the first trigger for the setup and trading date. No order was placed.",
+    "aaplHttp": 200,
+    "aaplStatus": "TRIGGERED",
+    "aaplTriggerTime": "11:00 AM",
+    "aaplTriggerLate": true,
+    "aaplSource": "alpaca_iex",
+    "aaplFeed": "iex",
+    "watchHttp": 200,
+    "watchNote": "Watchlist checks are read-only. Monitoring pauses if the computer or dashboard process stops. No order was placed.",
+    "postStatus": 405
+  }
+}

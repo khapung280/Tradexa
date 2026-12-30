@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { LAST_READ_ONLY_DEMO_OBSERVATION } from "../src/jforex/lastReadOnlyObservation.js";
 import { evaluateClosedStrategies, validateLiveClosedBars, type LiveCandle } from "../src/jforex/liveCandles.js";
 import { assessRequiredMargin } from "../src/jforex/margin.js";
-import { demoPlanningDiagnostics } from "../src/jforex/execution/diagnostics.js";
 import {
   evaluateSignalReadiness,
   type SignalReadinessInput,
@@ -119,12 +118,6 @@ describe("production signal pipeline", () => {
     expect(standing.reasonCodes).toContain("standing_ema_not_crossover");
     closed(standing);
     expect(LAST_READ_ONLY_DEMO_OBSERVATION.strategyVerdict).toBe("NO VALID SIGNAL");
-    const diagnostics = demoPlanningDiagnostics(NOW);
-    expect(diagnostics.strategyStatus).toBe("NO VALID SIGNAL");
-    expect(diagnostics.signalReadiness.state).toBe("STANDBY_NO_VALID_SIGNAL");
-    expect(diagnostics.signalReadiness.reasonCodes).toContain("candles_not_supplied");
-    expect(diagnostics.executionAvailable).toBe(false);
-    expect(diagnostics.liveTradingEnabled).toBe(false);
   });
 
   it("rejects a forged direction, a replay, and a changed candle", () => {
@@ -229,8 +222,6 @@ describe("production signal pipeline", () => {
     expect(reviewed.liveTradingEnabled).toBe(false);
     expect(reviewed.emergencyHalt).toBe("fail_closed");
     expect(reviewed.authorizationIssued).toBe(false);
-    const stored = demoPlanningDiagnostics(NOW);
-    expect(stored.signalReadiness.state).not.toBe("READINESS_REVIEW_REQUIRED");
     const planning = await handleDashboardRequest({
       method: "POST",
       path: "/api/demo-planning",
@@ -240,7 +231,7 @@ describe("production signal pipeline", () => {
       nowMs: NOW,
       token: null,
     });
-    expect(planning.status).toBe(405);
+    expect(planning.status).toBe(404);
     const order = await handleDashboardRequest({
       method: "POST",
       path: "/api/order",

@@ -309,6 +309,67 @@ describe("calculateRisk limits", () => {
     expect(result).not.toHaveProperty("positionSizeLots");
   });
 
+  it("accepts a mathematically exact 2-lot size that floats one step over the cap", () => {
+    const boundaries = [
+      { stopLossPips: 11.1, riskPercent: 0.222 },
+      { stopLossPips: 16.7, riskPercent: 0.334 },
+      { stopLossPips: 22.2, riskPercent: 0.444 },
+      { stopLossPips: 25, riskPercent: 0.5 },
+      { stopLossPips: 50, riskPercent: 1 },
+      { stopLossPips: 100, riskPercent: 2 },
+    ];
+    for (const boundary of boundaries) {
+      const result = calculateRisk({
+        accountBalance: 100_000,
+        pair: "EURUSD",
+        accountCurrency: "USD",
+        ...boundary,
+      });
+      expect(result.ok).toBe(true);
+      if (!result.ok) {
+        return;
+      }
+      expect(result.positionSizeLots).toBe(2);
+      expect(result.positionSizeLots * STANDARD_LOT_UNITS).toBe(200_000);
+    }
+  });
+
+  it("rejects a size at least one EURUSD unit above 2 lots and keeps a smaller size unchanged", () => {
+    const oversized = calculateRisk({
+      accountBalance: 100_000,
+      riskPercent: 0.5,
+      pair: "EURUSD",
+      stopLossPips: 24,
+      accountCurrency: "USD",
+    });
+    expect(oversized).toEqual({ ok: false, error: "lot_size_limit" });
+    expect(oversized).not.toHaveProperty("positionSizeLots");
+    const below = calculateRisk({
+      accountBalance: 100_000,
+      riskPercent: 1.999999999999,
+      pair: "EURUSD",
+      stopLossPips: 100,
+      accountCurrency: "USD",
+    });
+    expect(below.ok).toBe(true);
+    if (!below.ok) {
+      return;
+    }
+    expect(below.positionSizeLots).toBeLessThan(2);
+    expect(below.positionSizeLots).not.toBe(2);
+  });
+
+  it("rejects a risk percentage above 2 percent before sizing", () => {
+    const result = calculateRisk({
+      accountBalance: 100_000,
+      riskPercent: 2.01,
+      pair: "EURUSD",
+      stopLossPips: 100,
+      accountCurrency: "USD",
+    });
+    expect(result).toEqual({ ok: false, error: "risk_percent_limit" });
+  });
+
   it("rejects a lot size above the maximum without returning the size", () => {
     const result = calculateRisk(request({ accountCurrency: "USD" }), {
       maxRiskPercent: 2,

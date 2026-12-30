@@ -1,0 +1,32 @@
+{
+  "symbol": "TSLA",
+  "source": "alpaca_iex",
+  "feed": "iex",
+  "pages": 2,
+  "rawBars": 4088,
+  "parsedBars": 3790,
+  "dropped": {
+    "no_price": 0,
+    "off_grid": 0,
+    "not_complete": 0,
+    "outside_hours": 298
+  },
+  "lookbackStartUtc": "2026-10-13T05:27:38.956Z",
+  "lookbackEndUtc": "2026-12-22T05:27:38.956Z",
+  "todayNy": "2026-12-22",
+  "planDate": "2026-12-18",
+  "planDayBars": 78,
+  "planDayHasEntryBar8": true,
+  "planDayHasOpeningRange": true,
+  "fullSessionsBeforePlan": 46,
+  "fullFrom": "2026-10-13",
+  "fullTo": "2026-12-17",
+  "shortSessions": [
+    {
+      "date": "2026-11-27",
+      "bars": 46
+    }
+  ],
+  "missingTradingDays": [],
+  "enoughForPool": true
+}

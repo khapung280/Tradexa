@@ -1,0 +1,460 @@
+{
+  "nowUtc": "2026-12-29T12:15:38.181Z",
+  "session": {
+    "dateKey": "2026-12-29",
+    "weekday": "Tue",
+    "newYorkTime": "07:15",
+    "tradingDayOpen": true,
+    "tradingDayReason": "",
+    "earlyClose": null,
+    "regularSession": "premarket"
+  },
+  "credentials": {
+    "marketDataEnabled": true,
+    "configuredSource": "market_data",
+    "defaultCredentialSource": "market_data",
+    "paperOverlayCredentialSource": "paper",
+    "paperOverlayFeed": "iex"
+  },
+  "provider": {
+    "available": true,
+    "reason": null,
+    "feed": "iex"
+  },
+  "liveInputs": {
+    "mode": "live",
+    "wrotePortfolio": true,
+    "wrotePrices": true,
+    "wroteBroker": true,
+    "retrievedAt": "2026-12-29T12:15:38Z",
+    "priceSymbols": [
+      "AAPL",
+      "MSFT",
+      "NVDA",
+      "AMZN",
+      "GOOGL",
+      "META",
+      "TSLA",
+      "AVGO",
+      "COST",
+      "NFLX",
+      "JPM",
+      "V",
+      "JNJ",
+      "XOM",
+      "UNH",
+      "WMT",
+      "PG",
+      "HD",
+      "BAC",
+      "DIS"
+    ],
+    "ordersEnabled": false,
+    "executionAvailable": false,
+    "liveTrading": false,
+    "orderAuthorized": false
+  },
+  "portfolio": {
+    "source": "alpaca_paper",
+    "mode": "live",
+    "cash": 100000,
+    "equity": 100000,
+    "buying_power": 200000,
+    "allocated_budget": 10000,
+    "retrieved_at": "2026-12-29T12:15:38Z",
+    "positions": 0,
+    "openOrders": 0
+  },
+  "prices": {
+    "source": "alpaca_iex",
+    "feed": "iex",
+    "as_of": "2026-12-29T12:15:51Z",
+    "rows": [
+      {
+        "symbol": "AAPL",
+        "time": "2026-12-28T21:00:00.012057229Z",
+        "freshness": "stale",
+        "kind": "iex_quote_mid"
+      },
+      {
+        "symbol": "MSFT",
+        "time": "2026-12-28T21:00:00.002487571Z",
+        "freshness": "stale",
+        "kind": "iex_quote_mid"
+      },
+      {
+        "symbol": "NVDA",
+        "time": "2026-12-28T21:37:00Z",
+        "freshness": "stale",
+        "kind": "iex_latest_bar_close"
+      },
+      {
+        "symbol": "AMZN",
+        "time": "2026-12-28T20:59:00Z",
+        "freshness": "stale",
+        "kind": "iex_latest_bar_close"
+      },
+      {
+        "symbol": "GOOGL",
+        "time": "2026-12-28T21:00:00.01572637Z",
+        "freshness": "stale",
+        "kind": "iex_quote_mid"
+      },
+      {
+        "symbol": "META",
+        "time": "2026-12-28T21:00:00.012763668Z",
+        "freshness": "stale",
+        "kind": "iex_quote_mid"
+      },
+      {
+        "symbol": "TSLA",
+        "time": "2026-12-28T21:27:00Z",
+        "freshness": "stale",
+        "kind": "iex_latest_bar_close"
+      },
+      {
+        "symbol": "AVGO",
+        "time": "2026-12-28T21:00:00.008304049Z",
+        "freshness": "stale",
+        "kind": "iex_quote_mid"
+      },
+      {
+        "symbol": "COST",
+        "time": "2026-12-28T20:59:00Z",
+        "freshness": "stale",
+        "kind": "iex_latest_bar_close"
+      },
+      {
+        "symbol": "NFLX",
+        "time": "2026-12-28T21:00:00.208688067Z",
+        "freshness": "stale",
+        "kind": "iex_quote_mid"
+      },
+      {
+        "symbol": "JPM",
+        "time": "2026-12-28T20:59:00Z",
+        "freshness": "stale",
+        "kind": "iex_latest_bar_close"
+      },
+      {
+        "symbol": "V",
+        "time": "2026-12-28T21:00:00.003196269Z",
+        "freshness": "stale",
+        "kind": "iex_quote_mid"
+      },
+      {
+        "symbol": "JNJ",
+        "time": "2026-12-28T21:00:00.005138867Z",
+        "freshness": "stale",
+        "kind": "iex_quote_mid"
+      },
+      {
+        "symbol": "XOM",
+        "time": "2026-12-28T21:00:00.150942921Z",
+        "freshness": "stale",
+        "kind": "iex_quote_mid"
+      },
+      {
+        "symbol": "UNH",
+        "time": "2026-12-28T20:59:00Z",
+        "freshness": "stale",
+        "kind": "iex_latest_bar_close"
+      },
+      {
+        "symbol": "WMT",
+        "time": "2026-12-28T21:00:00.112686748Z",
+        "freshness": "stale",
+        "kind": "iex_quote_mid"
+      },
+      {
+        "symbol": "PG",
+        "time": "2026-12-28T21:00:00.025756871Z",
+        "freshness": "stale",
+        "kind": "iex_quote_mid"
+      },
+      {
+        "symbol": "HD",
+        "time": "2026-12-28T21:00:00.00473899Z",
+        "freshness": "stale",
+        "kind": "iex_quote_mid"
+      },
+      {
+        "symbol": "BAC",
+        "time": "2026-12-28T20:59:00Z",
+        "freshness": "stale",
+        "kind": "iex_latest_bar_close"
+      },
+      {
+        "symbol": "DIS",
+        "time": "2026-12-28T21:00:00.096753883Z",
+        "freshness": "stale",
+        "kind": "iex_quote_mid"
+      }
+    ]
+  },
+  "broker": {
+    "source": "trader-paperbroker",
+    "as_of": "2026-12-29T12:15:38Z",
+    "orderCount": 0
+  },
+  "brokerSync": {
+    "action": "sync",
+    "submitted": false,
+    "networkSubmitCalled": false,
+    "lastSync": "2026-12-29T12:15:38Z",
+    "positions": 0,
+    "openOrders": 0,
+    "ordersEnabled": false
+  },
+  "scan": {
+    "scanStatus": "NO_SETUP_FOUND",
+    "provider": "alpaca_iex",
+    "feed": "iex",
+    "freshness": "fresh",
+    "symbolsScanned": 20,
+    "validSetups": 0,
+    "latestCompletedCandleUtc": "2026-12-28T05:00:00.000Z",
+    "lastSuccessfulRefreshUtc": "2026-12-29T12:15:38.181Z",
+    "issues": [
+      {
+        "symbol": "AAPL",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "MSFT",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "NVDA",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "AMZN",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "GOOGL",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "META",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "TSLA",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "AVGO",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "COST",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "NFLX",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "JPM",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "V",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "JNJ",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "XOM",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "UNH",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "WMT",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "PG",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "HD",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "BAC",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      },
+      {
+        "symbol": "DIS",
+        "code": "stale_quote",
+        "detail": "The latest quote is stale. Completed daily candles were still scanned."
+      }
+    ],
+    "strategyCounts": [
+      {
+        "setupType": "breakout",
+        "scanned": 20,
+        "matched": 0,
+        "rejected": 20,
+        "rejectionReasons": {
+          "no_breakout": 18,
+          "relative_volume_unconfirmed": 1,
+          "false_breakout": 1
+        }
+      },
+      {
+        "setupType": "bull_flag",
+        "scanned": 20,
+        "matched": 0,
+        "rejected": 20,
+        "rejectionReasons": {
+          "impulse_too_weak": 17,
+          "flag_range_invalid": 2,
+          "flag_retrace_invalid": 1
+        }
+      },
+      {
+        "setupType": "bear_flag",
+        "scanned": 20,
+        "matched": 0,
+        "rejected": 20,
+        "rejectionReasons": {
+          "impulse_too_weak": 20
+        }
+      },
+      {
+        "setupType": "oversold_bounce",
+        "scanned": 20,
+        "matched": 0,
+        "rejected": 20,
+        "rejectionReasons": {
+          "rsi_not_oversold": 20
+        }
+      }
+    ],
+    "results": []
+  },
+  "validation": {
+    "verdict": "BLOCK",
+    "reason": "no scanner setup. Entry was not considered.",
+    "reconciliation_status": "MATCHED",
+    "snapshot_fresh": true,
+    "stages": [
+      {
+        "name": "account",
+        "status": "passed",
+        "reason": null
+      },
+      {
+        "name": "reconciliation",
+        "status": "passed",
+        "reason": null
+      },
+      {
+        "name": "scanner",
+        "status": "blocked",
+        "reason": "no scanner setup. Entry was not considered."
+      },
+      {
+        "name": "entry",
+        "status": "blocked",
+        "reason": "skipped because scanner did not pass"
+      },
+      {
+        "name": "exit",
+        "status": "blocked",
+        "reason": "skipped because scanner did not pass"
+      },
+      {
+        "name": "timemachine",
+        "status": "blocked",
+        "reason": "skipped because scanner did not pass"
+      },
+      {
+        "name": "budget",
+        "status": "blocked",
+        "reason": "skipped because scanner did not pass"
+      },
+      {
+        "name": "risk",
+        "status": "blocked",
+        "reason": "skipped because scanner did not pass"
+      },
+      {
+        "name": "integration",
+        "status": "blocked",
+        "reason": "no scanner setup. Entry was not considered."
+      },
+      {
+        "name": "buying_power",
+        "status": "skipped",
+        "reason": "no proposed order notional is available"
+      },
+      {
+        "name": "bracket",
+        "status": "skipped",
+        "reason": "no bracket was prepared"
+      },
+      {
+        "name": "paperbroker",
+        "status": "skipped",
+        "reason": "no Risk PASS order to prepare"
+      }
+    ],
+    "accountCash": 100000,
+    "accountEquity": 100000,
+    "accountBuyingPower": 200000,
+    "accountStatus": "ACTIVE",
+    "retrieved_at": "2026-12-29T12:15:38Z",
+    "ordersEnabled": false,
+    "orderAuthorized": false,
+    "executionAvailable": false,
+    "liveTrading": false
+  },
+  "files": {
+    "portfolio": true,
+    "prices": true,
+    "broker": true,
+    "orders": false
+  },
+  "timemachineAuth": {
+    "note": "Credential connectivity check only. Not a live candidate performance result.",
+    "defaultEnv": {
+      "ok": false,
+      "error": "auth_rejected"
+    },
+    "paperOverlay": {
+      "ok": true,
+      "bars": 79,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    }
+  }
+}

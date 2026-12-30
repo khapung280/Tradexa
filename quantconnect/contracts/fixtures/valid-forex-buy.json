@@ -1,0 +1,18 @@
+{
+  "contract_version": "tradexa.qc.signal.v1",
+  "symbol": "EURUSD",
+  "asset_class": "forex",
+  "timeframe": "H1",
+  "signal": "BUY",
+  "model_id": "qc-forex-research-placeholder",
+  "model_version": "0.0.0-fixture",
+  "signal_timestamp": "2026-12-18T14:00:00.000Z",
+  "data_timestamp": "2026-12-18T13:00:00.000Z",
+  "data_source": "fixture",
+  "validation_status": "UNVALIDATED",
+  "evidence": {
+    "note": "QC2 fixture only. Not a live research result.",
+    "sample_size": 0
+  },
+  "execution_authorized": false
+}

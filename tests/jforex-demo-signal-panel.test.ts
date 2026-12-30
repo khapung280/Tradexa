@@ -290,7 +290,9 @@ describe("DEMO signal panel", () => {
     const html = readFileSync("src/web/public/index.html", "utf8");
     expect(page).toContain("/api/demo-signal");
     expect(page).toContain("Historical CSV. Not DEMO callback data.");
+    expect(page).toContain("<h2>DEMO signal</h2>");
     expect(page).not.toContain("submitOrder");
-    expect(html).toContain("DEMO signal");
+    expect(html).toContain("data-page=\"demo-signal\"");
+    expect(html).toContain("Demo signal");
   });
 });

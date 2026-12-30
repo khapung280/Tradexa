@@ -125,9 +125,21 @@ async function connect(storePath: string) {
     demoCandleStorePath: storePath,
   });
   const starting = client.start();
+  const request = await new Promise<string>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("start_request_not_sent")), 1000);
+    io.process.stdin.once("data", (chunk: Buffer | string) => {
+      clearTimeout(timer);
+      resolve(Buffer.isBuffer(chunk) ? chunk.toString("utf8") : chunk);
+    });
+  });
+  const parsed: unknown = JSON.parse(request);
+  const requestId = parsed !== null && typeof parsed === "object" && "id" in parsed && typeof parsed.id === "string" ? parsed.id : "";
   io.write({ v: 1, kind: "event", eventId: `status-${storePath.length}`, name: "status", connection: "connected", code: "connected", accountType: "DEMO", global: false });
-  io.write({ v: 1, kind: "response", id: "r1", ok: true, code: "connected", connection: "connected" });
-  await starting;
+  io.write({ v: 1, kind: "response", id: requestId, ok: true, code: "connected", connection: "connected" });
+  const started = await starting;
+  if (!started.ok) {
+    throw new Error(started.code);
+  }
   return { io, client };
 }
 

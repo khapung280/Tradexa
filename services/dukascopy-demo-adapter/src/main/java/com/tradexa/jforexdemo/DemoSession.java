@@ -21,5 +21,13 @@ public interface DemoSession {
         void onClosedBar(ClosedBarEvent bar);
 
         void onDiagnostics(Map<String, Object> fields);
+
+        /**
+         * Optional detail for a failure the SDK already classified.
+         * The class is a simple name. The message is already sanitized.
+         * Sessions that have no exception leave this unset.
+         */
+        default void onFailureDetail(String exceptionClass, String sanitizedMessage) {
+        }
     }
 }

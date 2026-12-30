@@ -1,15 +1,22 @@
 import { execFileSync, spawn } from "node:child_process";
-import { existsSync, mkdirSync, unlinkSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { DEMO_COLLECTION_OUTPUT_ROOT } from "../src/jforex/demoCollectionRun.ts";
 import { schedulerAttention, SUPERVISOR_HOLD_NAME, windowsBalloonArguments } from "../src/jforex/demoCollectionSchedule.ts";
-import { runDemoCollectionSupervisor, spawnDemoCollectionProcess } from "../src/jforex/demoCollectionSupervisor.ts";
+import { identifyProcess } from "../src/jforex/processIdentity.ts";
+import { runRecoveryCommand, type OwnedChild } from "../src/jforex/recoveryGate.ts";
+import { queryCollectorSightings, runDemoCollectionSupervisor, spawnDemoCollectionProcess } from "../src/jforex/demoCollectionSupervisor.ts";
 import { DEFAULT_DEMO_CANDLE_STORE_PATH } from "../src/jforex/demoSignalPanel.ts";
 
 /**
  * One DEMO supervisor process. A Windows scheduled task may start it at logon
  * and retry it after it exits. It will not start a second collector, fill a
  * candle gap, or enable orders.
+ *
+ * --clear-hold and --clear-hold-only ask the recovery gate to copy the hold,
+ * verify that copy, remove the hold, and exit without starting a session.
+ * A run with no flag is the scheduled entry and does not start a collector.
  */
 const USER_DEMO_KEYS = [
   "TRADEXA_DEMO_COLLECTION_AUTHORIZED",
@@ -20,64 +27,63 @@ const USER_DEMO_KEYS = [
 ] as const;
 
 const outputRoot = DEMO_COLLECTION_OUTPUT_ROOT;
-const holdPath = join(outputRoot, SUPERVISOR_HOLD_NAME);
 const storePath = process.env.TRADEXA_DEMO_CANDLE_STORE?.trim() || DEFAULT_DEMO_CANDLE_STORE_PATH;
+const scriptPath = fileURLToPath(import.meta.url);
+const tsxPath = join(dirname(scriptPath), "..", "node_modules", "tsx", "dist", "cli.mjs");
 
-if (process.argv.includes("--clear-hold") && existsSync(holdPath)) {
-  unlinkSync(holdPath);
-}
-if (existsSync(holdPath)) {
-  console.log(JSON.stringify({
-    alert: "supervisor_hold_active",
-    ordersEnabled: false,
-    liveTradingEnabled: false,
-    executionAvailable: false,
-    epochsStitched: false,
-  }));
-  process.exit(0);
-}
-
-loadUserDemoEnvironment();
-console.log(JSON.stringify({
-  alert: "supervisor_task_start",
-  ordersEnabled: false,
-  liveTradingEnabled: false,
-  executionAvailable: false,
-  epochsStitched: false,
-}));
-
-const result = await runDemoCollectionSupervisor({
+const report = await runRecoveryCommand(process.argv.slice(2), {
   outputRoot,
-  storePath,
-  env: process.env,
-  cwd: process.cwd(),
-  spawn: spawnDemoCollectionProcess,
-  handleSignals: true,
+  nowMs: Date.now(),
+  selfPid: process.pid,
+  parentPid: process.argv.includes("--owned-session") ? process.ppid : process.pid,
+  processes: queryCollectorSightings,
+  identify: identifyProcess,
+}, {
+  readNonce: readHiddenNonce,
+  interactive: process.stdout.isTTY === true && process.stderr.isTTY === true,
+  spawnOwned: () => spawnOwnedSession(),
+  runOwnedSession: async () => {
+    loadUserDemoEnvironment();
+    const result = await runDemoCollectionSupervisor({
+      outputRoot,
+      storePath,
+      env: process.env,
+      cwd: process.cwd(),
+      spawn: spawnDemoCollectionProcess,
+      handleSignals: true,
+    });
+    const attention = schedulerAttention(result.alert);
+    if (attention.hold) {
+      mkdirSync(outputRoot, { recursive: true });
+      writeFileSync(join(outputRoot, SUPERVISOR_HOLD_NAME), `${JSON.stringify({
+        alert: result.alert,
+        ordersEnabled: false,
+        liveTradingEnabled: false,
+        executionAvailable: false,
+        epochsStitched: false,
+      })}\n`);
+    }
+    if (attention.notify && attention.message !== null) {
+      notify(attention.message);
+    }
+    console.log(JSON.stringify({
+      alert: result.alert,
+      exitCode: attention.exitCode,
+      restarts: result.restarts,
+      ordersEnabled: false,
+      liveTradingEnabled: false,
+      executionAvailable: false,
+      epochsStitched: false,
+    }));
+    return attention.exitCode;
+  },
 });
-const attention = schedulerAttention(result.alert);
-if (attention.hold) {
-  mkdirSync(outputRoot, { recursive: true });
-  writeFileSync(holdPath, `${JSON.stringify({
-    alert: result.alert,
-    ordersEnabled: false,
-    liveTradingEnabled: false,
-    executionAvailable: false,
-    epochsStitched: false,
-  })}\n`);
+if (report.nonce !== undefined && process.stdout.isTTY === true && process.stderr.isTTY === true) {
+  process.stderr.write(`${report.nonce}\n`);
 }
-if (attention.notify && attention.message !== null) {
-  notify(attention.message);
-}
-console.log(JSON.stringify({
-  alert: result.alert,
-  exitCode: attention.exitCode,
-  restarts: result.restarts,
-  ordersEnabled: result.ordersEnabled,
-  liveTradingEnabled: result.liveTradingEnabled,
-  executionAvailable: false,
-  epochsStitched: result.epochsStitched,
-}));
-process.exit(attention.exitCode);
+const { nonce: _nonce, ...status } = report;
+console.log(JSON.stringify(status));
+process.exit(report.exitCode);
 
 function loadUserDemoEnvironment(): void {
   if (process.platform !== "win32") {
@@ -111,4 +117,55 @@ function notify(message: string): void {
   }
   const child = spawn("powershell.exe", args, { windowsHide: true, stdio: "ignore", detached: true });
   child.unref();
+}
+
+function spawnOwnedSession(): OwnedChild {
+  const child = spawn(process.execPath, [tsxPath, scriptPath, "--owned-session"], {
+    cwd: process.cwd(),
+    env: process.env,
+    windowsHide: true,
+    stdio: "inherit",
+  });
+  return {
+    pid: child.pid ?? 0,
+    hasExited: () => child.exitCode !== null || child.signalCode !== null || child.pid === undefined,
+  };
+}
+
+function readHiddenNonce(): Promise<string> {
+  return new Promise((resolve, reject) => {
+    if (!process.stdin.isTTY) {
+      const chunks: Buffer[] = [];
+      process.stdin.on("data", (chunk: Buffer | string) => chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)));
+      process.stdin.on("end", () => resolve(Buffer.concat(chunks).toString("utf8").trim()));
+      process.stdin.on("error", () => reject(new Error("nonce_unreadable")));
+      return;
+    }
+    process.stdin.setRawMode(true);
+    process.stdin.setEncoding("utf8");
+    process.stdout.write("Manual authorization nonce: ");
+    let value = "";
+    const onData = (key: string): void => {
+      if (key === "\u0003") {
+        process.stdin.setRawMode(false);
+        process.stdin.off("data", onData);
+        reject(new Error("nonce_cancelled"));
+        return;
+      }
+      if (key === "\r" || key === "\n") {
+        process.stdin.setRawMode(false);
+        process.stdin.off("data", onData);
+        process.stdin.pause();
+        process.stdout.write("\n");
+        resolve(value);
+        return;
+      }
+      if (key === "\u0008" || key === "\u007f") {
+        value = value.slice(0, -1);
+        return;
+      }
+      value += key;
+    };
+    process.stdin.on("data", onData);
+  });
 }

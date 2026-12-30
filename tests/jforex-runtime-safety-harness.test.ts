@@ -8,7 +8,7 @@ import { assessBrokerQuote, type BrokerQuote } from "../src/jforex/brokerQuote.j
 import { QUOTE_MAX_AGE_MS } from "../src/jforex/conversion.js";
 import { evaluateQuote } from "../src/jforex/demoProtocol.js";
 import { DEMO_RISK_POLICY, applyDemoRiskPolicy } from "../src/jforex/demoRiskPolicy.js";
-import { DemoExecutionStore } from "../src/jforex/execution/store.js";
+import { readEmergencyHalt } from "../src/jforex/emergencyHalt.js";
 import { assessManualPreview, computePreviewIdentity, fingerprintAccountId, type ManualPreviewCapture } from "../src/jforex/manualPreviewCapture.js";
 import { assessRequiredMargin, documentedUseOfLeveragePercent } from "../src/jforex/margin.js";
 import { estimateEurusdMargin, evaluateMarginPolicy } from "../src/jforex/marginEstimate.js";
@@ -111,8 +111,7 @@ describe("runtime safety harness", () => {
       nowMs: NOW,
       token: null,
     });
-    expect(forged.status).toBe(405);
-    expect(forged.body).toContain("No order was sent.");
+    expect(forged.status).toBe(404);
   });
 
   it("enforces the 15-second book window and the same session identity", () => {
@@ -342,12 +341,7 @@ describe("runtime safety harness", () => {
     closed(previewCannotSkipRisk);
     const directory = mkdtempSync(join(tmpdir(), "tradexa-harness-"));
     directories.push(directory);
-    const store = new DemoExecutionStore(join(directory, "demo.db"));
-    store.recordReadOnlyNote("emergency_halt", "fail_closed", NOW);
-    expect(() => store.recordReadOnlyNote("emergency_halt", "cleared", NOW)).toThrow("halt_clear_not_authorized");
-    expect(store.emergencyHaltState()).toBe("fail_closed");
-    expect(store.readOnlyCounts()).toMatchObject({ intents: 0, authorizations: 0, brokerOrders: 0, positions: 0 });
-    store.close();
+    expect(readEmergencyHalt(join(directory, "missing-demo.db"))).toBe("fail_closed");
     expect(passed.state).not.toBe("READY_TO_EXECUTE");
   });
 });

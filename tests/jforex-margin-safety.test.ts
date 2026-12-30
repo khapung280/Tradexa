@@ -622,8 +622,7 @@ describe("margin safety integration", () => {
       nowMs: NOW,
       token: null,
     });
-    expect(forged.status).toBe(405);
-    expect(forged.body).toContain("No order was sent.");
+    expect(forged.status).toBe(404);
     const order = await handleDashboardRequest({
       method: "POST",
       path: "/api/order",
@@ -635,38 +634,31 @@ describe("margin safety integration", () => {
     });
     expect(order.status).toBe(403);
     expect(order.body).toContain("No order was sent.");
-    const planning = await handleDashboardRequest({
+    const signal = await handleDashboardRequest({
       method: "GET",
-      path: "/api/demo-planning",
+      path: "/api/demo-signal",
       search: new URLSearchParams(),
       peer: "127.0.0.1",
       authorization: null,
       nowMs: NOW,
       token: null,
     });
-    const body = JSON.parse(planning.body) as {
-      estimatedMargin: string;
+    const body = JSON.parse(signal.body) as {
       ordersEnabled: boolean;
       executionAvailable: boolean;
       liveTradingEnabled: boolean;
       manualDemoExecutionEnabled: boolean;
-      accountIdentityDisplayed: boolean;
-      userReportedPreview: { brokerConfirmed: boolean; classification: string };
-      signalReadiness: SignalReadinessResult;
+      orderAuthorized: boolean;
     };
-    expect(body.estimatedMargin).toBe("unavailable");
-    expect(body.userReportedPreview.brokerConfirmed).toBe(false);
-    expect(body.userReportedPreview.classification).toBe("USER_REPORTED_MANUAL_PREVIEW");
+    expect(signal.status).toBe(200);
     expect(body.ordersEnabled).toBe(false);
     expect(body.executionAvailable).toBe(false);
     expect(body.liveTradingEnabled).toBe(false);
     expect(body.manualDemoExecutionEnabled).toBe(false);
-    expect(body.accountIdentityDisplayed).toBe(false);
-    expect(planning.body).not.toContain("accountIdFingerprint");
-    expect(body.signalReadiness.orderAuthorized).toBe(false);
+    expect(body.orderAuthorized).toBe(false);
+    expect(signal.body).not.toContain("accountIdFingerprint");
     const page = readFileSync("src/web/public/app.js", "utf8");
-    expect(page).toContain("DEMO PLANNING ONLY. NO ORDER SUBMISSION. LIVE TRADING UNAVAILABLE.");
-    expect(page).toContain("Not broker-confirmed.");
+    expect(page).not.toContain("/api/demo-planning");
     expect(page).not.toContain("submitOrder");
     expect(page).not.toContain("/api/order");
   });

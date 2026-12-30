@@ -6,6 +6,9 @@ import { isAccountFingerprint } from "./manualPreviewCapture.js";
 import { maskAccountFingerprint, readDemoSignalPanel, DEFAULT_DEMO_CANDLE_STORE_PATH } from "./demoSignalPanel.js";
 import { createJforexDemoClient } from "./demoClient.js";
 import { writeAtomicJson } from "./observationWindow.js";
+import { assessSessionProbe, sessionFailureThreshold } from "./sessionHealth.js";
+import { collectionExitRecord, type StartupReport } from "./startupEvidence.js";
+import { collectorBlockedByRecovery } from "./recoveryGate.js";
 
 /** Installed adapter endpoint. Kept equal to DemoConfig.DEMO_JNLP. */
 export const DEMO_COLLECTION_JNLP = "http://platform.dukascopy.com/demo_3/jforex_3.jnlp";
@@ -27,7 +30,7 @@ const BLOCKED_PATH = [
 export type CollectionClient = {
   start: () => Promise<unknown>;
   stop: () => Promise<unknown>;
-  getStatus: () => Promise<{ connection: string } | null>;
+  getStatus: () => Promise<{ connection: string; code?: string | null } | null>;
   getAccountSnapshot: () => Promise<{
     accountType: string | null;
     global: boolean | null;
@@ -47,6 +50,7 @@ export type CollectionClient = {
     h4CloseTimestamp?: number | null;
   };
   evaluateObservedSignal: () => { verdict: string; reason: string };
+  startupReport?: () => StartupReport;
 };
 
 export type DemoCollectionRunOptions = {
@@ -106,6 +110,10 @@ export async function runAuthorizedDemoCollection(options: DemoCollectionRunOpti
     log("demo_collection_not_authorized");
     return 2;
   }
+  if (collectorBlockedByRecovery(options.outputRoot ?? DEMO_COLLECTION_OUTPUT_ROOT)) {
+    log("recovery_lock_held");
+    return 2;
+  }
   const outputRoot = options.outputRoot ?? DEMO_COLLECTION_OUTPUT_ROOT;
   const storePath = options.storePath ?? (typeof env.TRADEXA_DEMO_CANDLE_STORE === "string" && env.TRADEXA_DEMO_CANDLE_STORE.trim().length > 0
     ? env.TRADEXA_DEMO_CANDLE_STORE.trim()
@@ -144,7 +152,29 @@ export async function runAuthorizedDemoCollection(options: DemoCollectionRunOpti
   let reason = "not_started";
   let code = 3;
   let masked: string | null = null;
+  let startupReport: StartupReport | null = null;
   let stopRequested = false;
+  const secrets = [childEnv.JFOREX_DEMO_USERNAME, childEnv.JFOREX_DEMO_PASSWORD].filter((value): value is string => typeof value === "string" && value.length > 0);
+  const evidencePath = join(planned.runDirectory, "startup-evidence.json");
+  const writeEvidence = (): void => {
+    try {
+      const record = collectionExitRecord({
+        reason,
+        code,
+        at: new Date(),
+        runId,
+        jnlp: DEMO_COLLECTION_JNLP,
+        connectTimeoutMs: DEFAULT_CONNECT_TIMEOUT_MS,
+        connectTimeoutSource: "default",
+        accountFingerprintMasked: masked,
+        secrets,
+        report: startupReport,
+      });
+      writeAtomicJson(evidencePath, record);
+    } catch {
+      // A diagnostic write must not change the collector result.
+    }
+  };
   const onStop = (): void => {
     stopRequested = true;
   };
@@ -156,15 +186,23 @@ export async function runAuthorizedDemoCollection(options: DemoCollectionRunOpti
     const starter = options.startClient ?? startRealCollectionClient;
     client = await starter(childEnv, { storePath, journalPath, runDirectory: planned.runDirectory });
     const started = await client.start();
-    const startRecord = started !== null && typeof started === "object" ? started as { ok?: unknown; connection?: unknown } : {};
+    startupReport = client.startupReport?.() ?? null;
+    const startRecord = started !== null && typeof started === "object" ? started as { ok?: unknown; connection?: unknown; code?: unknown } : {};
+    if (startupReport === null && (typeof startRecord.code === "string" || typeof startRecord.connection === "string")) {
+      startupReport = reportFromStart(startRecord, null);
+    }
     if (startRecord.ok === false || startRecord.connection === "disabled" || startRecord.connection === "failed") {
       reason = "start_failed";
+      writeEvidence();
       return code;
     }
     log(`started jnlp=${DEMO_COLLECTION_JNLP} connectTimeoutMs=${DEFAULT_CONNECT_TIMEOUT_MS} source=default`);
     const limit = options.maxPolls ?? null;
     const wait = options.sleep ?? (() => new Promise<void>((resolve) => setTimeout(resolve, options.pollIntervalMs ?? 30_000)));
+    const failureThreshold = sessionFailureThreshold(env.TRADEXA_SESSION_FAILURE_THRESHOLD);
     let polls = 0;
+    let consecutiveSessionFailures = 0;
+    let sessionState = "CONNECTED";
     let h1Epoch: string | null = null;
     let h4Epoch: string | null = null;
     while (true) {
@@ -211,9 +249,34 @@ export async function runAuthorizedDemoCollection(options: DemoCollectionRunOpti
         h4Epoch = epochs.h4;
       }
       const status = await client.getStatus();
-      if (status === null || status.connection !== "connected") {
-        reason = "session_not_connected";
+      const session = assessSessionProbe(status, consecutiveSessionFailures, failureThreshold);
+      consecutiveSessionFailures = session.consecutive;
+      if (session.state !== sessionState) {
+        sessionState = session.state;
+        appendFileSync(`${join(planned.runDirectory, "session-incidents.jsonl")}`, `${JSON.stringify({
+          at: new Date().toISOString(),
+          runId,
+          state: session.state,
+          consecutive: session.consecutive,
+          ordersEnabled: false,
+        })}\n`);
+      } else {
+        sessionState = session.state;
+      }
+      if (session.exit) {
+        reason = session.reason;
         break;
+      }
+      if (session.state !== "CONNECTED") {
+        appendFileSync(progressPath, `${JSON.stringify({
+          at: new Date().toISOString(),
+          connection: status?.connection ?? "unavailable",
+          sessionState,
+          consecutiveSessionFailures,
+          ordersEnabled: false,
+        })}\n`);
+        await wait();
+        continue;
       }
       const bars = client.observedBars();
       const diagnostics = client.sessionDiagnostics();
@@ -221,7 +284,9 @@ export async function runAuthorizedDemoCollection(options: DemoCollectionRunOpti
       const view = readDemoSignalPanel(storePath, Date.now());
       appendFileSync(progressPath, `${JSON.stringify({
         at: new Date().toISOString(),
-        connection: status.connection,
+        connection: status?.connection ?? "connected",
+        sessionState,
+        consecutiveSessionFailures,
         accountType: snapshot?.accountType ?? null,
         accountFingerprintMasked: masked,
         h1Observed: bars.hourly,
@@ -271,17 +336,26 @@ export async function runAuthorizedDemoCollection(options: DemoCollectionRunOpti
         reason = `${reason}_stop_failed`;
         code = 3;
       }
+      startupReport = client.startupReport?.() ?? startupReport;
     }
-    writeAtomicJson(exitPath, {
+    const exitRecord = collectionExitRecord({
       reason,
       code,
-      at: new Date().toISOString(),
+      at: new Date(),
+      runId,
       jnlp: DEMO_COLLECTION_JNLP,
       connectTimeoutMs: DEFAULT_CONNECT_TIMEOUT_MS,
       connectTimeoutSource: "default",
       accountFingerprintMasked: masked,
-      ordersEnabled: false,
+      secrets,
+      report: startupReport,
     });
+    try {
+      writeAtomicJson(evidencePath, exitRecord);
+    } catch {
+      // A diagnostic write must not replace the exit record.
+    }
+    writeAtomicJson(exitPath, exitRecord);
   }
   log(reason);
   return code;
@@ -289,13 +363,43 @@ export async function runAuthorizedDemoCollection(options: DemoCollectionRunOpti
 
 function startRealCollectionClient(
   env: NodeJS.ProcessEnv,
-  paths: { storePath: string; journalPath: string },
+  paths: { storePath: string; journalPath: string; runDirectory: string },
 ): Promise<CollectionClient> {
+  const runId = typeof env.TRADEXA_DEMO_COLLECTION_RUN_ID === "string" ? env.TRADEXA_DEMO_COLLECTION_RUN_ID : "";
   return Promise.resolve(createJforexDemoClient({
     env,
     demoCandleStorePath: paths.storePath,
     journalPath: paths.journalPath,
+    diagnosticDirectory: paths.runDirectory,
+    runId,
   }));
+}
+
+/** A test double that only returns the old start object still contributes its code and connection. */
+function reportFromStart(started: { ok?: unknown; connection?: unknown; code?: unknown }, durationMs: number | null): StartupReport {
+  return {
+    processLaunched: false,
+    responseReceived: started.ok === true && started.connection === "connected",
+    observedCode: typeof started.code === "string" ? started.code : null,
+    observedConnection: typeof started.connection === "string" ? started.connection : null,
+    adapterCode: null,
+    adapterConnection: null,
+    exceptionClass: null,
+    exceptionMessage: null,
+    javaProcessExitCode: null,
+    exitedDuringStart: false,
+    javaPid: null,
+    startupPhase: null,
+    lastCompletedPhase: null,
+    phases: [],
+    timeoutSource: null,
+    startTimeoutMs: null,
+    startupDurationMs: durationMs,
+    stdoutName: null,
+    stderrName: null,
+    logStatus: "not_requested",
+    logTruncated: false,
+  };
 }
 
 function assessRunPaths(runId: string, outputRoot: string, storePath: string): { ok: true; runDirectory: string } | { ok: false; reason: string } {

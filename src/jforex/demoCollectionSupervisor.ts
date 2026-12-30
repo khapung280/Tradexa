@@ -166,6 +166,7 @@ export function decideCollectionRecovery(reason: string): RecoveryDecision {
     || reason === "collector_probe_unverified"
     || reason === "collector_ownership_uncertain"
     || reason === "supervisor_hold_active"
+    || reason === "BROKER_ACCOUNT_STATUS_REJECTED"
     || reason.startsWith("configuration_not_ready")
     || reason.startsWith("store_corrupt")
   ) {

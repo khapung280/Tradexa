@@ -1,0 +1,2479 @@
+{
+  "issueCounts": {
+    "stale_quote": 19
+  },
+  "scanFreshness": "fresh",
+  "evaluationFreshness": [
+    "stale",
+    "fresh"
+  ],
+  "coverage": [
+    {
+      "symbol": "AAPL",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "MSFT",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "AMZN",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "GOOGL",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "META",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "TSLA",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "AVGO",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "COST",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "NFLX",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "JPM",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "V",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "JNJ",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "XOM",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "UNH",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "WMT",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "PG",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "HD",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "BAC",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "DIS",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true,
+      "source": "alpaca_iex",
+      "feed": "iex"
+    }
+  ],
+  "currentInteresting": [
+    {
+      "symbol": "MSFT",
+      "exchange": "NASDAQ",
+      "setupType": "bear_flag",
+      "direction": "bearish",
+      "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "matched": false,
+      "rejectionReason": "flag_range_invalid",
+      "conditionsSatisfied": [
+        "A prior directional impulse meets the configured minimum move.",
+        "The flag retraces against the impulse without fully reversing it.",
+        "Invalidation is the opposite side of the flag range."
+      ],
+      "conditionsMissing": [
+        "The later candles form a defined consolidation range.",
+        "The latest completed close breaks the flag in the impulse direction."
+      ],
+      "setupScore": 55,
+      "invalidationLevel": 453.76,
+      "freshness": "stale",
+      "dataSource": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "setupType": "bear_flag",
+      "direction": "bearish",
+      "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "matched": false,
+      "rejectionReason": "flag_range_invalid",
+      "conditionsSatisfied": [
+        "A prior directional impulse meets the configured minimum move.",
+        "Invalidation is the opposite side of the flag range."
+      ],
+      "conditionsMissing": [
+        "The later candles form a defined consolidation range.",
+        "The flag retraces against the impulse without fully reversing it.",
+        "The latest completed close breaks the flag in the impulse direction."
+      ],
+      "setupScore": 35,
+      "invalidationLevel": 141.7,
+      "freshness": "stale",
+      "dataSource": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "GOOGL",
+      "exchange": "NASDAQ",
+      "setupType": "bear_flag",
+      "direction": "bearish",
+      "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "matched": false,
+      "rejectionReason": "flag_range_invalid",
+      "conditionsSatisfied": [
+        "A prior directional impulse meets the configured minimum move.",
+        "Invalidation is the opposite side of the flag range."
+      ],
+      "conditionsMissing": [
+        "The later candles form a defined consolidation range.",
+        "The flag retraces against the impulse without fully reversing it.",
+        "The latest completed close breaks the flag in the impulse direction."
+      ],
+      "setupScore": 35,
+      "invalidationLevel": 283.25,
+      "freshness": "stale",
+      "dataSource": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "META",
+      "exchange": "NASDAQ",
+      "setupType": "breakout",
+      "direction": "bullish",
+      "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "matched": false,
+      "rejectionReason": "relative_volume_unconfirmed",
+      "conditionsSatisfied": [
+        "Resistance is the highest high of the previous completed lookback candles.",
+        "The latest completed close is strictly above resistance.",
+        "Breakout strength is positive versus resistance.",
+        "Invalidation is the resistance level."
+      ],
+      "conditionsMissing": [
+        "Latest volume is at least the configured relative-volume multiple of the lookback average."
+      ],
+      "setupScore": 75,
+      "invalidationLevel": 712.02,
+      "freshness": "stale",
+      "dataSource": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "META",
+      "exchange": "NASDAQ",
+      "setupType": "bull_flag",
+      "direction": "bullish",
+      "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "matched": false,
+      "rejectionReason": "flag_range_invalid",
+      "conditionsSatisfied": [
+        "A prior directional impulse meets the configured minimum move.",
+        "The latest completed close breaks the flag in the impulse direction.",
+        "Invalidation is the opposite side of the flag range."
+      ],
+      "conditionsMissing": [
+        "The later candles form a defined consolidation range.",
+        "The flag retraces against the impulse without fully reversing it."
+      ],
+      "setupScore": 55,
+      "invalidationLevel": 657.2,
+      "freshness": "stale",
+      "dataSource": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "TSLA",
+      "exchange": "NASDAQ",
+      "setupType": "bear_flag",
+      "direction": "bearish",
+      "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "matched": false,
+      "rejectionReason": "flag_range_invalid",
+      "conditionsSatisfied": [
+        "A prior directional impulse meets the configured minimum move.",
+        "Invalidation is the opposite side of the flag range."
+      ],
+      "conditionsMissing": [
+        "The later candles form a defined consolidation range.",
+        "The flag retraces against the impulse without fully reversing it.",
+        "The latest completed close breaks the flag in the impulse direction."
+      ],
+      "setupScore": 35,
+      "invalidationLevel": 393.81,
+      "freshness": "stale",
+      "dataSource": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "AVGO",
+      "exchange": "NASDAQ",
+      "setupType": "breakout",
+      "direction": "bullish",
+      "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "matched": false,
+      "rejectionReason": "relative_volume_unconfirmed",
+      "conditionsSatisfied": [
+        "Resistance is the highest high of the previous completed lookback candles.",
+        "The latest completed close is strictly above resistance.",
+        "Breakout strength is positive versus resistance.",
+        "Invalidation is the resistance level."
+      ],
+      "conditionsMissing": [
+        "Latest volume is at least the configured relative-volume multiple of the lookback average."
+      ],
+      "setupScore": 75,
+      "invalidationLevel": 389.64,
+      "freshness": "stale",
+      "dataSource": "alpaca_iex",
+      "feed": "iex"
+    },
+    {
+      "symbol": "AVGO",
+      "exchange": "NASDAQ",
+      "setupType": "bull_flag",
+      "direction": "bullish",
+      "detectionTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "matched": false,
+      "rejectionReason": "flag_range_invalid",
+      "conditionsSatisfied": [
+        "A prior directional impulse meets the configured minimum move.",
+        "The flag retraces against the impulse without fully reversing it.",
+        "The latest completed close breaks the flag in the impulse direction.",
+        "Invalidation is the opposite side of the flag range."
+      ],
+      "conditionsMissing": [
+        "The later candles form a defined consolidation range."
+      ],
+      "setupScore": 75,
+      "invalidationLevel": 348.11,
+      "freshness": "stale",
+      "dataSource": "alpaca_iex",
+      "feed": "iex"
+    }
+  ],
+  "currentEvaluations": [
+    {
+      "symbol": "AAPL",
+      "setupType": "breakout",
+      "rejectionReason": "no_breakout",
+      "setupScore": 30,
+      "invalidationLevel": 359.49
+    },
+    {
+      "symbol": "AAPL",
+      "setupType": "bull_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 35,
+      "invalidationLevel": 323.25
+    },
+    {
+      "symbol": "AAPL",
+      "setupType": "bear_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 55,
+      "invalidationLevel": 340.45
+    },
+    {
+      "symbol": "AAPL",
+      "setupType": "oversold_bounce",
+      "rejectionReason": "rsi_not_oversold",
+      "setupScore": 65,
+      "invalidationLevel": 324.99
+    },
+    {
+      "symbol": "MSFT",
+      "setupType": "breakout",
+      "rejectionReason": "no_breakout",
+      "setupScore": 30,
+      "invalidationLevel": 526.49
+    },
+    {
+      "symbol": "MSFT",
+      "setupType": "bull_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 30,
+      "invalidationLevel": 418.67
+    },
+    {
+      "symbol": "MSFT",
+      "setupType": "bear_flag",
+      "rejectionReason": "flag_range_invalid",
+      "setupScore": 55,
+      "invalidationLevel": 453.76
+    },
+    {
+      "symbol": "MSFT",
+      "setupType": "oversold_bounce",
+      "rejectionReason": "rsi_not_oversold",
+      "setupScore": 65,
+      "invalidationLevel": 431.47
+    },
+    {
+      "symbol": "NVDA",
+      "setupType": "breakout",
+      "rejectionReason": "no_breakout",
+      "setupScore": 30,
+      "invalidationLevel": 171.47
+    },
+    {
+      "symbol": "NVDA",
+      "setupType": "bull_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 30,
+      "invalidationLevel": 118.27
+    },
+    {
+      "symbol": "NVDA",
+      "setupType": "bear_flag",
+      "rejectionReason": "flag_range_invalid",
+      "setupScore": 35,
+      "invalidationLevel": 141.7
+    },
+    {
+      "symbol": "NVDA",
+      "setupType": "oversold_bounce",
+      "rejectionReason": "rsi_not_oversold",
+      "setupScore": 50,
+      "invalidationLevel": 130.41
+    },
+    {
+      "symbol": "AMZN",
+      "setupType": "breakout",
+      "rejectionReason": "no_breakout",
+      "setupScore": 30,
+      "invalidationLevel": 274
+    },
+    {
+      "symbol": "AMZN",
+      "setupType": "bull_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 30,
+      "invalidationLevel": 245.57
+    },
+    {
+      "symbol": "AMZN",
+      "setupType": "bear_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 10,
+      "invalidationLevel": 266.705
+    },
+    {
+      "symbol": "AMZN",
+      "setupType": "oversold_bounce",
+      "rejectionReason": "rsi_not_oversold",
+      "setupScore": 65,
+      "invalidationLevel": 253.87
+    },
+    {
+      "symbol": "GOOGL",
+      "setupType": "breakout",
+      "rejectionReason": "no_breakout",
+      "setupScore": 30,
+      "invalidationLevel": 301.645
+    },
+    {
+      "symbol": "GOOGL",
+      "setupType": "bull_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 30,
+      "invalidationLevel": 259.17
+    },
+    {
+      "symbol": "GOOGL",
+      "setupType": "bear_flag",
+      "rejectionReason": "flag_range_invalid",
+      "setupScore": 35,
+      "invalidationLevel": 283.25
+    },
+    {
+      "symbol": "GOOGL",
+      "setupType": "oversold_bounce",
+      "rejectionReason": "rsi_not_oversold",
+      "setupScore": 50,
+      "invalidationLevel": 270.98
+    },
+    {
+      "symbol": "META",
+      "setupType": "breakout",
+      "rejectionReason": "relative_volume_unconfirmed",
+      "setupScore": 75,
+      "invalidationLevel": 712.02
+    },
+    {
+      "symbol": "META",
+      "setupType": "bull_flag",
+      "rejectionReason": "flag_range_invalid",
+      "setupScore": 55,
+      "invalidationLevel": 657.2
+    },
+    {
+      "symbol": "META",
+      "setupType": "bear_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 10,
+      "invalidationLevel": 716.245
+    },
+    {
+      "symbol": "META",
+      "setupType": "oversold_bounce",
+      "rejectionReason": "rsi_not_oversold",
+      "setupScore": 50,
+      "invalidationLevel": 687.97
+    },
+    {
+      "symbol": "TSLA",
+      "setupType": "breakout",
+      "rejectionReason": "no_breakout",
+      "setupScore": 30,
+      "invalidationLevel": 430.41
+    },
+    {
+      "symbol": "TSLA",
+      "setupType": "bull_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 30,
+      "invalidationLevel": 356.23
+    },
+    {
+      "symbol": "TSLA",
+      "setupType": "bear_flag",
+      "rejectionReason": "flag_range_invalid",
+      "setupScore": 35,
+      "invalidationLevel": 393.81
+    },
+    {
+      "symbol": "TSLA",
+      "setupType": "oversold_bounce",
+      "rejectionReason": "rsi_not_oversold",
+      "setupScore": 65,
+      "invalidationLevel": 371.52
+    },
+    {
+      "symbol": "AVGO",
+      "setupType": "breakout",
+      "rejectionReason": "relative_volume_unconfirmed",
+      "setupScore": 75,
+      "invalidationLevel": 389.64
+    },
+    {
+      "symbol": "AVGO",
+      "setupType": "bull_flag",
+      "rejectionReason": "flag_range_invalid",
+      "setupScore": 75,
+      "invalidationLevel": 348.11
+    },
+    {
+      "symbol": "AVGO",
+      "setupType": "bear_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 10,
+      "invalidationLevel": 394
+    },
+    {
+      "symbol": "AVGO",
+      "setupType": "oversold_bounce",
+      "rejectionReason": "rsi_not_oversold",
+      "setupScore": 65,
+      "invalidationLevel": 368.06
+    },
+    {
+      "symbol": "COST",
+      "setupType": "breakout",
+      "rejectionReason": "no_breakout",
+      "setupScore": 30,
+      "invalidationLevel": 1122.67
+    },
+    {
+      "symbol": "COST",
+      "setupType": "bull_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 35,
+      "invalidationLevel": 998.05
+    },
+    {
+      "symbol": "COST",
+      "setupType": "bear_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 35,
+      "invalidationLevel": 1047.62
+    },
+    {
+      "symbol": "COST",
+      "setupType": "oversold_bounce",
+      "rejectionReason": "rsi_not_oversold",
+      "setupScore": 50,
+      "invalidationLevel": 1008.46
+    },
+    {
+      "symbol": "NFLX",
+      "setupType": "breakout",
+      "rejectionReason": "no_breakout",
+      "setupScore": 30,
+      "invalidationLevel": 62.7
+    },
+    {
+      "symbol": "NFLX",
+      "setupType": "bull_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 10,
+      "invalidationLevel": 57.96
+    },
+    {
+      "symbol": "NFLX",
+      "setupType": "bear_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 10,
+      "invalidationLevel": 62.27
+    },
+    {
+      "symbol": "NFLX",
+      "setupType": "oversold_bounce",
+      "rejectionReason": "rsi_not_oversold",
+      "setupScore": 50,
+      "invalidationLevel": 59.23
+    },
+    {
+      "symbol": "JPM",
+      "setupType": "breakout",
+      "rejectionReason": "no_breakout",
+      "setupScore": 30,
+      "invalidationLevel": 329.89
+    },
+    {
+      "symbol": "JPM",
+      "setupType": "bull_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 30,
+      "invalidationLevel": 288.23
+    },
+    {
+      "symbol": "JPM",
+      "setupType": "bear_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 30,
+      "invalidationLevel": 306.63
+    },
+    {
+      "symbol": "JPM",
+      "setupType": "oversold_bounce",
+      "rejectionReason": "rsi_not_oversold",
+      "setupScore": 50,
+      "invalidationLevel": 293.9
+    },
+    {
+      "symbol": "V",
+      "setupType": "breakout",
+      "rejectionReason": "no_breakout",
+      "setupScore": 30,
+      "invalidationLevel": 441.43
+    },
+    {
+      "symbol": "V",
+      "setupType": "bull_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 35,
+      "invalidationLevel": 413.32
+    },
+    {
+      "symbol": "V",
+      "setupType": "bear_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 35,
+      "invalidationLevel": 431.91
+    },
+    {
+      "symbol": "V",
+      "setupType": "oversold_bounce",
+      "rejectionReason": "rsi_not_oversold",
+      "setupScore": 50,
+      "invalidationLevel": 417.5
+    },
+    {
+      "symbol": "JNJ",
+      "setupType": "breakout",
+      "rejectionReason": "no_breakout",
+      "setupScore": 30,
+      "invalidationLevel": 278.48
+    },
+    {
+      "symbol": "JNJ",
+      "setupType": "bull_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 35,
+      "invalidationLevel": 249.95
+    },
+    {
+      "symbol": "JNJ",
+      "setupType": "bear_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 55,
+      "invalidationLevel": 262.04
+    },
+    {
+      "symbol": "JNJ",
+      "setupType": "oversold_bounce",
+      "rejectionReason": "rsi_not_oversold",
+      "setupScore": 50,
+      "invalidationLevel": 249.95
+    },
+    {
+      "symbol": "XOM",
+      "setupType": "breakout",
+      "rejectionReason": "no_breakout",
+      "setupScore": 30,
+      "invalidationLevel": 166.015
+    },
+    {
+      "symbol": "XOM",
+      "setupType": "bull_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 55,
+      "invalidationLevel": 145.7
+    },
+    {
+      "symbol": "XOM",
+      "setupType": "bear_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 55,
+      "invalidationLevel": 154.46
+    },
+    {
+      "symbol": "XOM",
+      "setupType": "oversold_bounce",
+      "rejectionReason": "rsi_not_oversold",
+      "setupScore": 50,
+      "invalidationLevel": 148.24
+    },
+    {
+      "symbol": "UNH",
+      "setupType": "breakout",
+      "rejectionReason": "no_breakout",
+      "setupScore": 30,
+      "invalidationLevel": 370.59
+    },
+    {
+      "symbol": "UNH",
+      "setupType": "bull_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 10,
+      "invalidationLevel": 325.49
+    },
+    {
+      "symbol": "UNH",
+      "setupType": "bear_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 10,
+      "invalidationLevel": 351.06
+    },
+    {
+      "symbol": "UNH",
+      "setupType": "oversold_bounce",
+      "rejectionReason": "rsi_not_oversold",
+      "setupScore": 20,
+      "invalidationLevel": 337.305
+    },
+    {
+      "symbol": "WMT",
+      "setupType": "breakout",
+      "rejectionReason": "no_breakout",
+      "setupScore": 30,
+      "invalidationLevel": 133.17
+    },
+    {
+      "symbol": "WMT",
+      "setupType": "bull_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 35,
+      "invalidationLevel": 118.29
+    },
+    {
+      "symbol": "WMT",
+      "setupType": "bear_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 55,
+      "invalidationLevel": 124.83
+    },
+    {
+      "symbol": "WMT",
+      "setupType": "oversold_bounce",
+      "rejectionReason": "rsi_not_oversold",
+      "setupScore": 50,
+      "invalidationLevel": 118.29
+    },
+    {
+      "symbol": "PG",
+      "setupType": "breakout",
+      "rejectionReason": "no_breakout",
+      "setupScore": 30,
+      "invalidationLevel": 178.165
+    },
+    {
+      "symbol": "PG",
+      "setupType": "bull_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 35,
+      "invalidationLevel": 170.035
+    },
+    {
+      "symbol": "PG",
+      "setupType": "bear_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 35,
+      "invalidationLevel": 175.05
+    },
+    {
+      "symbol": "PG",
+      "setupType": "oversold_bounce",
+      "rejectionReason": "rsi_not_oversold",
+      "setupScore": 50,
+      "invalidationLevel": 170.81
+    },
+    {
+      "symbol": "HD",
+      "setupType": "breakout",
+      "rejectionReason": "no_breakout",
+      "setupScore": 30,
+      "invalidationLevel": 363.55
+    },
+    {
+      "symbol": "HD",
+      "setupType": "bull_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 10,
+      "invalidationLevel": 323.55
+    },
+    {
+      "symbol": "HD",
+      "setupType": "bear_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 30,
+      "invalidationLevel": 348.46
+    },
+    {
+      "symbol": "HD",
+      "setupType": "oversold_bounce",
+      "rejectionReason": "rsi_not_oversold",
+      "setupScore": 65,
+      "invalidationLevel": 323.55
+    },
+    {
+      "symbol": "BAC",
+      "setupType": "breakout",
+      "rejectionReason": "no_breakout",
+      "setupScore": 30,
+      "invalidationLevel": 49.34
+    },
+    {
+      "symbol": "BAC",
+      "setupType": "bull_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 30,
+      "invalidationLevel": 43.55
+    },
+    {
+      "symbol": "BAC",
+      "setupType": "bear_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 30,
+      "invalidationLevel": 46.91
+    },
+    {
+      "symbol": "BAC",
+      "setupType": "oversold_bounce",
+      "rejectionReason": "rsi_not_oversold",
+      "setupScore": 50,
+      "invalidationLevel": 45.07
+    },
+    {
+      "symbol": "DIS",
+      "setupType": "breakout",
+      "rejectionReason": "no_breakout",
+      "setupScore": 30,
+      "invalidationLevel": 134.34
+    },
+    {
+      "symbol": "DIS",
+      "setupType": "bull_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 10,
+      "invalidationLevel": 123.615
+    },
+    {
+      "symbol": "DIS",
+      "setupType": "bear_flag",
+      "rejectionReason": "impulse_too_weak",
+      "setupScore": 10,
+      "invalidationLevel": 134.34
+    },
+    {
+      "symbol": "DIS",
+      "setupType": "oversold_bounce",
+      "rejectionReason": "rsi_not_oversold",
+      "setupScore": 50,
+      "invalidationLevel": 125.06
+    }
+  ],
+  "replayPerSymbol": [
+    {
+      "symbol": "AAPL",
+      "exchange": "NASDAQ",
+      "completedBars": 83,
+      "evaluatedCloses": 54,
+      "detectionCount": 0,
+      "lookAheadUsed": false
+    },
+    {
+      "symbol": "MSFT",
+      "exchange": "NASDAQ",
+      "completedBars": 83,
+      "evaluatedCloses": 54,
+      "detectionCount": 4,
+      "lookAheadUsed": false
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "completedBars": 83,
+      "evaluatedCloses": 54,
+      "detectionCount": 7,
+      "lookAheadUsed": false
+    },
+    {
+      "symbol": "AMZN",
+      "exchange": "NASDAQ",
+      "completedBars": 83,
+      "evaluatedCloses": 54,
+      "detectionCount": 1,
+      "lookAheadUsed": false
+    },
+    {
+      "symbol": "GOOGL",
+      "exchange": "NASDAQ",
+      "completedBars": 83,
+      "evaluatedCloses": 54,
+      "detectionCount": 5,
+      "lookAheadUsed": false
+    },
+    {
+      "symbol": "META",
+      "exchange": "NASDAQ",
+      "completedBars": 83,
+      "evaluatedCloses": 54,
+      "detectionCount": 5,
+      "lookAheadUsed": false
+    },
+    {
+      "symbol": "TSLA",
+      "exchange": "NASDAQ",
+      "completedBars": 83,
+      "evaluatedCloses": 54,
+      "detectionCount": 1,
+      "lookAheadUsed": false
+    },
+    {
+      "symbol": "AVGO",
+      "exchange": "NASDAQ",
+      "completedBars": 83,
+      "evaluatedCloses": 54,
+      "detectionCount": 2,
+      "lookAheadUsed": false
+    },
+    {
+      "symbol": "COST",
+      "exchange": "NASDAQ",
+      "completedBars": 83,
+      "evaluatedCloses": 54,
+      "detectionCount": 3,
+      "lookAheadUsed": false
+    },
+    {
+      "symbol": "NFLX",
+      "exchange": "NASDAQ",
+      "completedBars": 83,
+      "evaluatedCloses": 54,
+      "detectionCount": 3,
+      "lookAheadUsed": false
+    },
+    {
+      "symbol": "JPM",
+      "exchange": "NYSE",
+      "completedBars": 83,
+      "evaluatedCloses": 54,
+      "detectionCount": 2,
+      "lookAheadUsed": false
+    },
+    {
+      "symbol": "V",
+      "exchange": "NYSE",
+      "completedBars": 83,
+      "evaluatedCloses": 54,
+      "detectionCount": 9,
+      "lookAheadUsed": false
+    },
+    {
+      "symbol": "JNJ",
+      "exchange": "NYSE",
+      "completedBars": 83,
+      "evaluatedCloses": 54,
+      "detectionCount": 1,
+      "lookAheadUsed": false
+    },
+    {
+      "symbol": "XOM",
+      "exchange": "NYSE",
+      "completedBars": 83,
+      "evaluatedCloses": 54,
+      "detectionCount": 6,
+      "lookAheadUsed": false
+    },
+    {
+      "symbol": "UNH",
+      "exchange": "NYSE",
+      "completedBars": 83,
+      "evaluatedCloses": 54,
+      "detectionCount": 10,
+      "lookAheadUsed": false
+    },
+    {
+      "symbol": "WMT",
+      "exchange": "NYSE",
+      "completedBars": 83,
+      "evaluatedCloses": 54,
+      "detectionCount": 7,
+      "lookAheadUsed": false
+    },
+    {
+      "symbol": "PG",
+      "exchange": "NYSE",
+      "completedBars": 83,
+      "evaluatedCloses": 54,
+      "detectionCount": 3,
+      "lookAheadUsed": false
+    },
+    {
+      "symbol": "HD",
+      "exchange": "NYSE",
+      "completedBars": 83,
+      "evaluatedCloses": 54,
+      "detectionCount": 8,
+      "lookAheadUsed": false
+    },
+    {
+      "symbol": "BAC",
+      "exchange": "NYSE",
+      "completedBars": 83,
+      "evaluatedCloses": 54,
+      "detectionCount": 17,
+      "lookAheadUsed": false
+    },
+    {
+      "symbol": "DIS",
+      "exchange": "NYSE",
+      "completedBars": 83,
+      "evaluatedCloses": 54,
+      "detectionCount": 9,
+      "lookAheadUsed": false
+    }
+  ],
+  "byStrategyOutcome": {
+    "breakout": {
+      "invalidated": 14,
+      "insufficient_followthrough": 1,
+      "continued": 5
+    },
+    "oversold_bounce": {
+      "invalidated": 17,
+      "insufficient_followthrough": 7,
+      "unconfirmed": 3,
+      "continued": 11
+    },
+    "bear_flag": {
+      "insufficient_followthrough": 1,
+      "continued": 4,
+      "invalidated": 5
+    },
+    "bull_flag": {
+      "invalidated": 16,
+      "continued": 12,
+      "unconfirmed": 5,
+      "insufficient_followthrough": 2
+    }
+  },
+  "continuationMissingCount": 34,
+  "continuationMissing": [
+    {
+      "symbol": "MSFT",
+      "setupType": "bear_flag",
+      "detectionTimestampUtc": "2026-12-17T05:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "insufficient_followthrough"
+    },
+    {
+      "symbol": "NVDA",
+      "setupType": "bear_flag",
+      "detectionTimestampUtc": "2026-10-26T04:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "continued"
+    },
+    {
+      "symbol": "NVDA",
+      "setupType": "bear_flag",
+      "detectionTimestampUtc": "2026-10-27T04:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "continued"
+    },
+    {
+      "symbol": "META",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-06T04:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "invalidated"
+    },
+    {
+      "symbol": "META",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-08T04:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "continued"
+    },
+    {
+      "symbol": "META",
+      "setupType": "bear_flag",
+      "detectionTimestampUtc": "2026-11-03T05:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "invalidated"
+    },
+    {
+      "symbol": "META",
+      "setupType": "bear_flag",
+      "detectionTimestampUtc": "2026-11-04T05:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "invalidated"
+    },
+    {
+      "symbol": "COST",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-11-23T05:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "invalidated"
+    },
+    {
+      "symbol": "NFLX",
+      "setupType": "bear_flag",
+      "detectionTimestampUtc": "2026-11-03T05:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "invalidated"
+    },
+    {
+      "symbol": "V",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-23T04:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "invalidated"
+    },
+    {
+      "symbol": "V",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-26T04:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "invalidated"
+    },
+    {
+      "symbol": "V",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-27T04:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "invalidated"
+    },
+    {
+      "symbol": "V",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-28T04:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "continued"
+    },
+    {
+      "symbol": "XOM",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-27T04:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "unconfirmed"
+    },
+    {
+      "symbol": "XOM",
+      "setupType": "bear_flag",
+      "detectionTimestampUtc": "2026-11-17T05:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "continued"
+    },
+    {
+      "symbol": "UNH",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-27T04:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "invalidated"
+    },
+    {
+      "symbol": "UNH",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-28T04:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "invalidated"
+    },
+    {
+      "symbol": "UNH",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-29T04:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "invalidated"
+    },
+    {
+      "symbol": "UNH",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-30T04:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "invalidated"
+    },
+    {
+      "symbol": "UNH",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-11-02T05:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "invalidated"
+    },
+    {
+      "symbol": "UNH",
+      "setupType": "bear_flag",
+      "detectionTimestampUtc": "2026-12-03T05:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "invalidated"
+    },
+    {
+      "symbol": "WMT",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-23T04:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "continued"
+    },
+    {
+      "symbol": "WMT",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-26T04:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "continued"
+    },
+    {
+      "symbol": "WMT",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-27T04:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "continued"
+    },
+    {
+      "symbol": "WMT",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-29T04:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "continued"
+    },
+    {
+      "symbol": "HD",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-27T04:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "continued"
+    },
+    {
+      "symbol": "HD",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-11-12T05:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "invalidated"
+    },
+    {
+      "symbol": "HD",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-11-16T05:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "invalidated"
+    },
+    {
+      "symbol": "DIS",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-11-16T05:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "invalidated"
+    },
+    {
+      "symbol": "DIS",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-11-17T05:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "continued"
+    },
+    {
+      "symbol": "DIS",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-12-08T05:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "unconfirmed"
+    },
+    {
+      "symbol": "DIS",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-12-10T05:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "invalidated"
+    },
+    {
+      "symbol": "DIS",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-12-14T05:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "insufficient_followthrough"
+    },
+    {
+      "symbol": "DIS",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-12-15T05:00:00.000Z",
+      "setupScore": 80,
+      "outcome": "insufficient_followthrough"
+    }
+  ],
+  "detections": [
+    {
+      "symbol": "MSFT",
+      "setupType": "breakout",
+      "detectionTimestampUtc": "2026-11-04T05:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 551.08,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "MSFT",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-12-07T05:00:00.000Z",
+      "setupScore": 85,
+      "invalidationLevel": 446.22,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "MSFT",
+      "setupType": "bear_flag",
+      "detectionTimestampUtc": "2026-12-17T05:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 443.235,
+      "continuationMissing": true,
+      "outcome": "insufficient_followthrough",
+      "followthroughBars": 1
+    },
+    {
+      "symbol": "MSFT",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-12-17T05:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 418.67,
+      "continuationMissing": false,
+      "outcome": "insufficient_followthrough",
+      "followthroughBars": 1
+    },
+    {
+      "symbol": "NVDA",
+      "setupType": "bear_flag",
+      "detectionTimestampUtc": "2026-10-23T04:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 222.18,
+      "continuationMissing": false,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "NVDA",
+      "setupType": "bear_flag",
+      "detectionTimestampUtc": "2026-10-26T04:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 222.18,
+      "continuationMissing": true,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "NVDA",
+      "setupType": "bear_flag",
+      "detectionTimestampUtc": "2026-10-27T04:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 222.18,
+      "continuationMissing": true,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "NVDA",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-11-06T05:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 181.48,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "NVDA",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-11-11T05:00:00.000Z",
+      "setupScore": 85,
+      "invalidationLevel": 165.89,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "NVDA",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-11-23T05:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 124.51,
+      "continuationMissing": false,
+      "outcome": "unconfirmed",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "NVDA",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-12-16T05:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 118.27,
+      "continuationMissing": false,
+      "outcome": "insufficient_followthrough",
+      "followthroughBars": 2
+    },
+    {
+      "symbol": "AMZN",
+      "setupType": "breakout",
+      "detectionTimestampUtc": "2026-11-04T05:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 265.28,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "GOOGL",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-10-27T04:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 316.605,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "GOOGL",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-11-04T05:00:00.000Z",
+      "setupScore": 85,
+      "invalidationLevel": 277.205,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "GOOGL",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-11-06T05:00:00.000Z",
+      "setupScore": 85,
+      "invalidationLevel": 277.14,
+      "continuationMissing": false,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "GOOGL",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-11-09T05:00:00.000Z",
+      "setupScore": 85,
+      "invalidationLevel": 284.64,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "GOOGL",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-11-23T05:00:00.000Z",
+      "setupScore": 85,
+      "invalidationLevel": 264.275,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "META",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-06T04:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 721.43,
+      "continuationMissing": true,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "META",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-08T04:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 711.74,
+      "continuationMissing": true,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "META",
+      "setupType": "bear_flag",
+      "detectionTimestampUtc": "2026-11-02T05:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 634.67,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "META",
+      "setupType": "bear_flag",
+      "detectionTimestampUtc": "2026-11-03T05:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 634.67,
+      "continuationMissing": true,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "META",
+      "setupType": "bear_flag",
+      "detectionTimestampUtc": "2026-11-04T05:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 643.005,
+      "continuationMissing": true,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "TSLA",
+      "setupType": "breakout",
+      "detectionTimestampUtc": "2026-10-26T04:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 388.84,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "AVGO",
+      "setupType": "breakout",
+      "detectionTimestampUtc": "2026-11-12T05:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 356.85,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "AVGO",
+      "setupType": "breakout",
+      "detectionTimestampUtc": "2026-12-17T05:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 369.1,
+      "continuationMissing": false,
+      "outcome": "insufficient_followthrough",
+      "followthroughBars": 1
+    },
+    {
+      "symbol": "COST",
+      "setupType": "breakout",
+      "detectionTimestampUtc": "2026-11-02T05:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 1021.17,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "COST",
+      "setupType": "breakout",
+      "detectionTimestampUtc": "2026-11-05T05:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 1053.61,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "COST",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-11-23T05:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 1083.71,
+      "continuationMissing": true,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "NFLX",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-10-05T04:00:00.000Z",
+      "setupScore": 85,
+      "invalidationLevel": 66.54,
+      "continuationMissing": false,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "NFLX",
+      "setupType": "bear_flag",
+      "detectionTimestampUtc": "2026-11-03T05:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 63.47,
+      "continuationMissing": true,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "NFLX",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-11-23T05:00:00.000Z",
+      "setupScore": 85,
+      "invalidationLevel": 56.565,
+      "continuationMissing": false,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "JPM",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-12-16T05:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 288.23,
+      "continuationMissing": false,
+      "outcome": "insufficient_followthrough",
+      "followthroughBars": 2
+    },
+    {
+      "symbol": "JPM",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-12-17T05:00:00.000Z",
+      "setupScore": 85,
+      "invalidationLevel": 288.23,
+      "continuationMissing": false,
+      "outcome": "insufficient_followthrough",
+      "followthroughBars": 1
+    },
+    {
+      "symbol": "V",
+      "setupType": "breakout",
+      "detectionTimestampUtc": "2026-10-15T04:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 396.13,
+      "continuationMissing": false,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "V",
+      "setupType": "breakout",
+      "detectionTimestampUtc": "2026-10-20T04:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 404.64,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "V",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-20T04:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 389.575,
+      "continuationMissing": false,
+      "outcome": "unconfirmed",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "V",
+      "setupType": "breakout",
+      "detectionTimestampUtc": "2026-10-22T04:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 409.48,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "V",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-22T04:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 398.765,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "V",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-23T04:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 398.765,
+      "continuationMissing": true,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "V",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-26T04:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 402.7,
+      "continuationMissing": true,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "V",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-27T04:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 397.495,
+      "continuationMissing": true,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "V",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-28T04:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 394.85,
+      "continuationMissing": true,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "JNJ",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-10-06T04:00:00.000Z",
+      "setupScore": 85,
+      "invalidationLevel": 251.29,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "XOM",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-23T04:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 174.64,
+      "continuationMissing": false,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "XOM",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-26T04:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 174.64,
+      "continuationMissing": false,
+      "outcome": "unconfirmed",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "XOM",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-27T04:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 174.64,
+      "continuationMissing": true,
+      "outcome": "unconfirmed",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "XOM",
+      "setupType": "breakout",
+      "detectionTimestampUtc": "2026-10-30T04:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 184.84,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "XOM",
+      "setupType": "bear_flag",
+      "detectionTimestampUtc": "2026-11-17T05:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 171.395,
+      "continuationMissing": true,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "XOM",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-12-17T05:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 145.7,
+      "continuationMissing": false,
+      "outcome": "insufficient_followthrough",
+      "followthroughBars": 1
+    },
+    {
+      "symbol": "UNH",
+      "setupType": "breakout",
+      "detectionTimestampUtc": "2026-10-15T04:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 399.59,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "UNH",
+      "setupType": "breakout",
+      "detectionTimestampUtc": "2026-10-20T04:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 414.11,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "UNH",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-27T04:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 408.23,
+      "continuationMissing": true,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "UNH",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-28T04:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 405.14,
+      "continuationMissing": true,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "UNH",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-29T04:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 404.39,
+      "continuationMissing": true,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "UNH",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-30T04:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 404.39,
+      "continuationMissing": true,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "UNH",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-11-02T05:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 394.18,
+      "continuationMissing": true,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "UNH",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-11-20T05:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 324.7,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "UNH",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-11-24T05:00:00.000Z",
+      "setupScore": 85,
+      "invalidationLevel": 321.04,
+      "continuationMissing": false,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "UNH",
+      "setupType": "bear_flag",
+      "detectionTimestampUtc": "2026-12-03T05:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 366.92,
+      "continuationMissing": true,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "WMT",
+      "setupType": "breakout",
+      "detectionTimestampUtc": "2026-10-14T04:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 114.81,
+      "continuationMissing": false,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "WMT",
+      "setupType": "breakout",
+      "detectionTimestampUtc": "2026-10-15T04:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 116.24,
+      "continuationMissing": false,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "WMT",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-22T04:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 116.63,
+      "continuationMissing": false,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "WMT",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-23T04:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 116.63,
+      "continuationMissing": true,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "WMT",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-26T04:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 116.63,
+      "continuationMissing": true,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "WMT",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-27T04:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 116.63,
+      "continuationMissing": true,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "WMT",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-29T04:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 118.125,
+      "continuationMissing": true,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "PG",
+      "setupType": "breakout",
+      "detectionTimestampUtc": "2026-10-15T04:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 156.61,
+      "continuationMissing": false,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "PG",
+      "setupType": "breakout",
+      "detectionTimestampUtc": "2026-10-22T04:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 159.95,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "PG",
+      "setupType": "breakout",
+      "detectionTimestampUtc": "2026-11-04T05:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 166.83,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "HD",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-10-06T04:00:00.000Z",
+      "setupScore": 85,
+      "invalidationLevel": 279.79,
+      "continuationMissing": false,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "HD",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-10-08T04:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 283.06,
+      "continuationMissing": false,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "HD",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-27T04:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 311.235,
+      "continuationMissing": true,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "HD",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-29T04:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 316.25,
+      "continuationMissing": false,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "HD",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-30T04:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 316.25,
+      "continuationMissing": false,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "HD",
+      "setupType": "breakout",
+      "detectionTimestampUtc": "2026-11-04T05:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 341.54,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "HD",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-11-12T05:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 338.39,
+      "continuationMissing": true,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "HD",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-11-16T05:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 343.415,
+      "continuationMissing": true,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "BAC",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-10-05T04:00:00.000Z",
+      "setupScore": 85,
+      "invalidationLevel": 53.305,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "BAC",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-10-06T04:00:00.000Z",
+      "setupScore": 85,
+      "invalidationLevel": 53.69,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "BAC",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-10-08T04:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 52.24,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "BAC",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-10-09T04:00:00.000Z",
+      "setupScore": 85,
+      "invalidationLevel": 52.24,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "BAC",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-10-15T04:00:00.000Z",
+      "setupScore": 85,
+      "invalidationLevel": 49.255,
+      "continuationMissing": false,
+      "outcome": "unconfirmed",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "BAC",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-10-20T04:00:00.000Z",
+      "setupScore": 85,
+      "invalidationLevel": 50.02,
+      "continuationMissing": false,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "BAC",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-10-21T04:00:00.000Z",
+      "setupScore": 85,
+      "invalidationLevel": 50.02,
+      "continuationMissing": false,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "BAC",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-10-22T04:00:00.000Z",
+      "setupScore": 85,
+      "invalidationLevel": 50.3,
+      "continuationMissing": false,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "BAC",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-10-27T04:00:00.000Z",
+      "setupScore": 85,
+      "invalidationLevel": 50.46,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "BAC",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-10-28T04:00:00.000Z",
+      "setupScore": 85,
+      "invalidationLevel": 50.5,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "BAC",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-10-29T04:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 50.615,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "BAC",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-11-03T05:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 49.17,
+      "continuationMissing": false,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "BAC",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-11-04T05:00:00.000Z",
+      "setupScore": 85,
+      "invalidationLevel": 49.17,
+      "continuationMissing": false,
+      "outcome": "unconfirmed",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "BAC",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-11-23T05:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 46.885,
+      "continuationMissing": false,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "BAC",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-12-11T05:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 45.05,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "BAC",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-12-16T05:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 43.55,
+      "continuationMissing": false,
+      "outcome": "insufficient_followthrough",
+      "followthroughBars": 2
+    },
+    {
+      "symbol": "BAC",
+      "setupType": "oversold_bounce",
+      "detectionTimestampUtc": "2026-12-17T05:00:00.000Z",
+      "setupScore": 85,
+      "invalidationLevel": 43.55,
+      "continuationMissing": false,
+      "outcome": "insufficient_followthrough",
+      "followthroughBars": 1
+    },
+    {
+      "symbol": "DIS",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-10-22T04:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 109.18,
+      "continuationMissing": false,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "DIS",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-11-16T05:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 117.5,
+      "continuationMissing": true,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "DIS",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-11-17T05:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 116.13,
+      "continuationMissing": true,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "DIS",
+      "setupType": "breakout",
+      "detectionTimestampUtc": "2026-11-25T05:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 123.345,
+      "continuationMissing": false,
+      "outcome": "continued",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "DIS",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-12-07T05:00:00.000Z",
+      "setupScore": 100,
+      "invalidationLevel": 128.03,
+      "continuationMissing": false,
+      "outcome": "unconfirmed",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "DIS",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-12-08T05:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 129.4,
+      "continuationMissing": true,
+      "outcome": "unconfirmed",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "DIS",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-12-10T05:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 129.63,
+      "continuationMissing": true,
+      "outcome": "invalidated",
+      "followthroughBars": 5
+    },
+    {
+      "symbol": "DIS",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-12-14T05:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 131.59,
+      "continuationMissing": true,
+      "outcome": "insufficient_followthrough",
+      "followthroughBars": 4
+    },
+    {
+      "symbol": "DIS",
+      "setupType": "bull_flag",
+      "detectionTimestampUtc": "2026-12-15T05:00:00.000Z",
+      "setupScore": 80,
+      "invalidationLevel": 129.615,
+      "continuationMissing": true,
+      "outcome": "insufficient_followthrough",
+      "followthroughBars": 3
+    }
+  ]
+}

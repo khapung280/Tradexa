@@ -61,7 +61,21 @@ nav button {
   text-align: left;
   background: transparent;
   color: var(--muted);
+  border-color: transparent;
+  border-radius: 10px;
+  min-height: 40px;
 }
+.nav-label {
+  margin: 14px 8px 4px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.nav-label:first-child { margin-top: 0; }
+.section-head { display: flex; justify-content: space-between; gap: 16px; align-items: end; }
+.eyebrow { margin: 0; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; font-size: 11px; }
+.badge { margin: 0; border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; font-size: 12px; letter-spacing: 0.06em; }
 button.active, nav button.active {
   background: var(--elevated);
   color: var(--accent);
@@ -73,7 +87,7 @@ main { display: grid; gap: 16px; align-content: start; min-width: 0; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
 .card, table { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); }
 .card { padding: 16px; }
-.card p { margin: 6px 0 0; color: var(--text); line-height: 1.45; }
+.card p { margin: 6px 0 0; color: var(--text); line-height: 1.45; overflow-wrap: anywhere; }
 .ops { display: grid; gap: 22px; }
 .ops section { display: grid; gap: 10px; }
 .ops h2, .ops h3 { margin: 0; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
@@ -143,7 +157,37 @@ canvas { width: 100%; max-width: 100%; height: 360px; background: var(--panel); 
 .status-pill.ok { color: var(--buy); }
 .status-pill.bad { color: var(--sell); }
 .status-pill.muted { color: var(--muted); }
+.scanner-filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 12px 0; }
+.scanner-filters label { display: grid; gap: 4px; color: var(--muted); font-size: 12px; }
+.stock-flag { display: inline-block; margin: 0 6px 6px 0; border: 1px solid var(--border); border-radius: 999px; padding: 3px 8px; font-size: 11px; letter-spacing: 0.04em; color: var(--warn); }
+.stock-flag.closed { color: var(--sell); }
+.stocks .card.tone-buy { box-shadow: var(--shadow); }
 button:disabled { opacity: 0.45; }
+.monitor-terminal { display: grid; gap: 12px; }
+.monitor-terminal h2, .monitor-terminal h3 { margin: 0; }
+.monitor-terminal h3 { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.monitor-top, .monitor-chart-head, .monitor-status, .monitor-tf { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.monitor-refresh { display: grid; gap: 4px; color: var(--muted); font-size: 12px; }
+.monitor-status { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.monitor-status > div { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+.monitor-status span, .monitor-status em { display: block; color: var(--muted); font-size: 11px; font-style: normal; }
+.monitor-status strong { display: block; margin-top: 4px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.monitor-main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 12px; align-items: start; }
+.monitor-lower { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+.monitor-watchlist, .monitor-chart-panel, .monitor-lower > div, .monitor-errors { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px; min-width: 0; }
+.monitor-proposal { margin-top: 8px; padding: 8px; border: 1px solid var(--border); border-radius: 8px; }
+.monitor-proposal.expired { border-color: var(--warn); }
+.monitor-proposal p { margin: 4px 0; }
+.monitor-table { min-width: 640px; }
+.monitor-table th, .monitor-table td { padding: 6px 8px; font-size: 12px; }
+.monitor-row, .monitor-candidate { cursor: pointer; }
+.monitor-row.selected td, .monitor-candidate.selected td, .monitor-table tr.selected td { background: rgba(56, 189, 248, 0.12); }
+.monitor-chart-panel canvas { height: 280px; border-radius: 8px; }
+#monitor-volume { height: 110px; }
+.warn-banner { margin: 0; color: var(--warn); }
+@media (max-width: 1100px) {
+  .monitor-status, .monitor-main, .monitor-lower { grid-template-columns: 1fr; }
+}
 @media (max-width: 720px) {
   header { display: block; }
   header, nav, main { padding: 16px; }

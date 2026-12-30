@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { readAdapterBarMetadata } from "../src/jforex/demoClient.js";
-import { demoPlanningDiagnostics } from "../src/jforex/execution/diagnostics.js";
 import { evaluateClosedStrategies, validateClosedBarStructure, validateLiveClosedBars, type LiveCandle } from "../src/jforex/liveCandles.js";
 import { evaluateSignalReadiness } from "../src/jforex/signalReadiness.js";
 import { handleDashboardRequest } from "../src/web/api.js";
@@ -117,16 +116,10 @@ describe("adapter provenance label isolation", () => {
     expect(strategy.hourlyStatus).toBe("wrong_provenance");
   });
 
-  it("keeps dashboard planning closed when a response carries the label", async () => {
-    const diagnostics = demoPlanningDiagnostics(NOW);
-    expect(diagnostics.signalReadiness.state).toBe("STANDBY_NO_VALID_SIGNAL");
-    expect(diagnostics.signalReadiness.reasonCodes).toContain("candles_not_supplied");
-    expect(JSON.stringify(diagnostics)).not.toContain(LABEL);
-    expect(diagnostics.executionAvailable).toBe(false);
-    expect(diagnostics.liveTradingEnabled).toBe(false);
+  it("keeps dashboard signal display closed when a response carries the label", async () => {
     const response = await handleDashboardRequest({
       method: "GET",
-      path: "/api/demo-planning",
+      path: "/api/demo-signal",
       search: new URLSearchParams(),
       peer: "127.0.0.1",
       authorization: null,
@@ -135,8 +128,9 @@ describe("adapter provenance label isolation", () => {
     });
     expect(response.status).toBe(200);
     expect(response.body).not.toContain(LABEL);
-    const body = JSON.parse(response.body) as { signalReadiness: { state: string }; ordersEnabled: boolean };
-    expect(body.signalReadiness.state).toBe("STANDBY_NO_VALID_SIGNAL");
+    const body = JSON.parse(response.body) as { ordersEnabled: boolean; orderAuthorized: boolean; executionAvailable: boolean };
     expect(body.ordersEnabled).toBe(false);
+    expect(body.orderAuthorized).toBe(false);
+    expect(body.executionAvailable).toBe(false);
   });
 });

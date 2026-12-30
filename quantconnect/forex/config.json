@@ -1,0 +1,7 @@
+{
+  "algorithm-language": "Python",
+  "parameters": {
+    "period": "in_sample"
+  },
+  "description": "QC3 EURUSD EMA 20/50 historical baseline. Research only. No live brokerage, no orders to Tradexa, execution_authorized false."
+}

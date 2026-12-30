@@ -1,0 +1,962 @@
+{
+  "passes": [
+    {
+      "target": "2026-12-29T14:46:00Z",
+      "monitor": {
+        "ms": 16398,
+        "startedUtc": "2026-12-29T14:46:00.078Z",
+        "ok": true,
+        "value": {
+          "status": "NO_SETUP_FOUND",
+          "reason": "no genuine scanner setup. No candidate was manufactured.",
+          "session": {
+            "phase": "regular",
+            "cash_session_open": true,
+            "date_ny": "2026-12-29",
+            "time_ny": "2026-12-29 09:46:00",
+            "weekday": "Tue",
+            "timezone": "America/New_York",
+            "holiday": null,
+            "early_close": null,
+            "regular_open": "09:30",
+            "regular_close": "16:00",
+            "reason": "regular cash session"
+          },
+          "provider": "alpaca_iex",
+          "feed": "iex",
+          "credentialSource": "paper",
+          "symbolsScanned": 20,
+          "latestCompletedCandleUtc": "2026-12-28T05:00:00.000Z",
+          "scannerStatus": "NO_SETUP_FOUND",
+          "rejections": {
+            "breakout:no_breakout": 18,
+            "bull_flag:impulse_too_weak": 17,
+            "bear_flag:impulse_too_weak": 20,
+            "oversold_bounce:rsi_not_oversold": 20,
+            "bull_flag:flag_range_invalid": 2,
+            "bull_flag:flag_retrace_invalid": 1,
+            "breakout:relative_volume_unconfirmed": 1,
+            "breakout:false_breakout": 1
+          },
+          "quoteStatus": {
+            "LIVE": 19,
+            "DELAYED": 1
+          },
+          "quotes": [
+            {
+              "symbol": "AAPL",
+              "price": 344.22,
+              "time": "2026-12-29T14:45:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "MSFT",
+              "price": 462.99,
+              "time": "2026-12-29T14:45:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "NVDA",
+              "price": 141.74,
+              "time": "2026-12-29T14:45:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "AMZN",
+              "price": 274.31,
+              "time": "2026-12-29T14:45:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "GOOGL",
+              "price": 289.225,
+              "time": "2026-12-29T14:45:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "META",
+              "price": 726.4,
+              "time": "2026-12-29T14:45:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "TSLA",
+              "price": 387.265,
+              "time": "2026-12-29T14:45:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "AVGO",
+              "price": 403.505,
+              "time": "2026-12-29T14:45:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "COST",
+              "price": 1053.19,
+              "time": "2026-12-29T14:45:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "NFLX",
+              "price": 64.48,
+              "time": "2026-12-29T14:45:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "JPM",
+              "price": 311.82,
+              "time": "2026-12-29T14:45:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "V",
+              "price": 447.5,
+              "time": "2026-12-29T14:45:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "JNJ",
+              "price": 259.07,
+              "time": "2026-12-29T14:45:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "XOM",
+              "price": 162.43,
+              "time": "2026-12-29T14:45:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "UNH",
+              "price": 355.2,
+              "time": "2026-12-29T14:45:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "WMT",
+              "price": 124.34,
+              "time": "2026-12-29T14:45:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "PG",
+              "price": 174.815,
+              "time": "2026-12-29T14:45:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "HD",
+              "price": 331.065,
+              "time": "2026-12-29T14:44:00Z",
+              "status": "DELAYED"
+            },
+            {
+              "symbol": "BAC",
+              "price": 47.26,
+              "time": "2026-12-29T14:45:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "DIS",
+              "price": 135.42,
+              "time": "2026-12-29T14:45:00Z",
+              "status": "LIVE"
+            }
+          ],
+          "candidates": [],
+          "account": {
+            "retrieved_at": "2026-12-29T14:46:00Z",
+            "cash": 100000,
+            "equity": 100000,
+            "buying_power": 200000,
+            "positions_count": 0,
+            "open_orders_count": 0,
+            "existing_exposure": 0,
+            "stale": false
+          },
+          "errors": [
+            "The latest quote is stale. Completed daily candles were still scanned."
+          ],
+          "flags": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      },
+      "writers": {
+        "ms": 9152,
+        "startedUtc": "2026-12-29T14:46:16.476Z",
+        "ok": true,
+        "value": {
+          "retrievedAt": "2026-12-29T14:46:16Z",
+          "portfolio": {
+            "source": "alpaca_paper",
+            "cash": 100000,
+            "equity": 100000,
+            "buyingPower": 200000,
+            "allocatedBudget": 10000,
+            "positions": 0,
+            "openOrders": 0
+          },
+          "broker": {
+            "source": "trader-paperbroker",
+            "lastSync": "2026-12-29T14:46:16Z",
+            "orders": 0
+          },
+          "priceFreshness": {
+            "fresh": 20
+          },
+          "priceKinds": {
+            "iex_quote_mid": 20
+          },
+          "secondsAfterRunClock": {
+            "AAPL": 3,
+            "MSFT": 2,
+            "NVDA": 4,
+            "AMZN": 3,
+            "GOOGL": 4,
+            "META": 4,
+            "TSLA": 4,
+            "AVGO": 5,
+            "COST": 5,
+            "NFLX": 6,
+            "JPM": -2,
+            "V": -10,
+            "JNJ": 6,
+            "XOM": 7,
+            "UNH": 6,
+            "WMT": 7,
+            "PG": 7,
+            "HD": 6,
+            "BAC": 8,
+            "DIS": 8
+          }
+        }
+      },
+      "validation": {
+        "ms": 9066,
+        "startedUtc": "2026-12-29T14:46:25.628Z",
+        "ok": true,
+        "value": {
+          "verdict": "BLOCK",
+          "reason": "no scanner setup. Entry was not considered.",
+          "reconciliation": "MATCHED",
+          "snapshotFresh": true,
+          "accountStatus": "ACTIVE",
+          "stages": [
+            {
+              "name": "account",
+              "status": "passed",
+              "reason": null
+            },
+            {
+              "name": "reconciliation",
+              "status": "passed",
+              "reason": null
+            },
+            {
+              "name": "scanner",
+              "status": "blocked",
+              "reason": "no scanner setup. Entry was not considered."
+            },
+            {
+              "name": "entry",
+              "status": "blocked",
+              "reason": "skipped because scanner did not pass"
+            },
+            {
+              "name": "exit",
+              "status": "blocked",
+              "reason": "skipped because scanner did not pass"
+            },
+            {
+              "name": "timemachine",
+              "status": "blocked",
+              "reason": "skipped because scanner did not pass"
+            },
+            {
+              "name": "budget",
+              "status": "blocked",
+              "reason": "skipped because scanner did not pass"
+            },
+            {
+              "name": "risk",
+              "status": "blocked",
+              "reason": "skipped because scanner did not pass"
+            },
+            {
+              "name": "integration",
+              "status": "blocked",
+              "reason": "no scanner setup. Entry was not considered."
+            },
+            {
+              "name": "buying_power",
+              "status": "skipped",
+              "reason": "no proposed order notional is available"
+            },
+            {
+              "name": "bracket",
+              "status": "skipped",
+              "reason": "no bracket was prepared"
+            },
+            {
+              "name": "paperbroker",
+              "status": "skipped",
+              "reason": "no Risk PASS order to prepare"
+            }
+          ],
+          "flags": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "target": "2026-12-29T15:00:20Z",
+      "monitor": {
+        "ms": 15620,
+        "startedUtc": "2026-12-29T15:00:20.066Z",
+        "ok": true,
+        "value": {
+          "status": "NO_SETUP_FOUND",
+          "reason": "no genuine scanner setup. No candidate was manufactured.",
+          "session": {
+            "phase": "regular",
+            "cash_session_open": true,
+            "date_ny": "2026-12-29",
+            "time_ny": "2026-12-29 10:00:20",
+            "weekday": "Tue",
+            "timezone": "America/New_York",
+            "holiday": null,
+            "early_close": null,
+            "regular_open": "09:30",
+            "regular_close": "16:00",
+            "reason": "regular cash session"
+          },
+          "provider": "alpaca_iex",
+          "feed": "iex",
+          "credentialSource": "paper",
+          "symbolsScanned": 20,
+          "latestCompletedCandleUtc": "2026-12-28T05:00:00.000Z",
+          "scannerStatus": "NO_SETUP_FOUND",
+          "rejections": {
+            "breakout:no_breakout": 18,
+            "bull_flag:impulse_too_weak": 17,
+            "bear_flag:impulse_too_weak": 20,
+            "oversold_bounce:rsi_not_oversold": 20,
+            "bull_flag:flag_range_invalid": 2,
+            "bull_flag:flag_retrace_invalid": 1,
+            "breakout:relative_volume_unconfirmed": 1,
+            "breakout:false_breakout": 1
+          },
+          "quoteStatus": {
+            "LIVE": 20
+          },
+          "quotes": [
+            {
+              "symbol": "AAPL",
+              "price": 344.13,
+              "time": "2026-12-29T14:59:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "MSFT",
+              "price": 462.05,
+              "time": "2026-12-29T14:59:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "NVDA",
+              "price": 141.565,
+              "time": "2026-12-29T14:59:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "AMZN",
+              "price": 274.26,
+              "time": "2026-12-29T14:59:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "GOOGL",
+              "price": 288.47,
+              "time": "2026-12-29T14:59:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "META",
+              "price": 726.85,
+              "time": "2026-12-29T14:59:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "TSLA",
+              "price": 388.63,
+              "time": "2026-12-29T14:59:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "AVGO",
+              "price": 403.83,
+              "time": "2026-12-29T14:59:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "COST",
+              "price": 1053.72,
+              "time": "2026-12-29T14:59:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "NFLX",
+              "price": 64.525,
+              "time": "2026-12-29T14:59:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "JPM",
+              "price": 311.835,
+              "time": "2026-12-29T14:59:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "V",
+              "price": 447.26,
+              "time": "2026-12-29T14:59:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "JNJ",
+              "price": 259.31,
+              "time": "2026-12-29T14:59:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "XOM",
+              "price": 163.02,
+              "time": "2026-12-29T14:59:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "UNH",
+              "price": 355.27,
+              "time": "2026-12-29T14:59:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "WMT",
+              "price": 124.47,
+              "time": "2026-12-29T14:59:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "PG",
+              "price": 174.72,
+              "time": "2026-12-29T14:59:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "HD",
+              "price": 332.54,
+              "time": "2026-12-29T14:59:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "BAC",
+              "price": 47.275,
+              "time": "2026-12-29T14:59:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "DIS",
+              "price": 135.645,
+              "time": "2026-12-29T14:59:00Z",
+              "status": "LIVE"
+            }
+          ],
+          "candidates": [],
+          "account": {
+            "retrieved_at": "2026-12-29T15:00:20Z",
+            "cash": 100000,
+            "equity": 100000,
+            "buying_power": 200000,
+            "positions_count": 0,
+            "open_orders_count": 0,
+            "existing_exposure": 0,
+            "stale": false
+          },
+          "errors": [],
+          "flags": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      },
+      "writers": {
+        "ms": 8844,
+        "startedUtc": "2026-12-29T15:00:35.686Z",
+        "ok": true,
+        "value": {
+          "retrievedAt": "2026-12-29T15:00:35Z",
+          "portfolio": {
+            "source": "alpaca_paper",
+            "cash": 100000,
+            "equity": 100000,
+            "buyingPower": 200000,
+            "allocatedBudget": 10000,
+            "positions": 0,
+            "openOrders": 0
+          },
+          "broker": {
+            "source": "trader-paperbroker",
+            "lastSync": "2026-12-29T15:00:35Z",
+            "orders": 0
+          },
+          "priceFreshness": {
+            "fresh": 20
+          },
+          "priceKinds": {
+            "iex_quote_mid": 20
+          },
+          "secondsAfterRunClock": {
+            "AAPL": 3,
+            "MSFT": 3,
+            "NVDA": 4,
+            "AMZN": 3,
+            "GOOGL": 4,
+            "META": 4,
+            "TSLA": 5,
+            "AVGO": 5,
+            "COST": 3,
+            "NFLX": 5,
+            "JPM": 0,
+            "V": -9,
+            "JNJ": 2,
+            "XOM": 6,
+            "UNH": 6,
+            "WMT": 7,
+            "PG": 7,
+            "HD": 2,
+            "BAC": 8,
+            "DIS": 5
+          }
+        }
+      },
+      "validation": {
+        "ms": 8553,
+        "startedUtc": "2026-12-29T15:00:44.530Z",
+        "ok": true,
+        "value": {
+          "verdict": "BLOCK",
+          "reason": "no scanner setup. Entry was not considered.",
+          "reconciliation": "MATCHED",
+          "snapshotFresh": true,
+          "accountStatus": "ACTIVE",
+          "stages": [
+            {
+              "name": "account",
+              "status": "passed",
+              "reason": null
+            },
+            {
+              "name": "reconciliation",
+              "status": "passed",
+              "reason": null
+            },
+            {
+              "name": "scanner",
+              "status": "blocked",
+              "reason": "no scanner setup. Entry was not considered."
+            },
+            {
+              "name": "entry",
+              "status": "blocked",
+              "reason": "skipped because scanner did not pass"
+            },
+            {
+              "name": "exit",
+              "status": "blocked",
+              "reason": "skipped because scanner did not pass"
+            },
+            {
+              "name": "timemachine",
+              "status": "blocked",
+              "reason": "skipped because scanner did not pass"
+            },
+            {
+              "name": "budget",
+              "status": "blocked",
+              "reason": "skipped because scanner did not pass"
+            },
+            {
+              "name": "risk",
+              "status": "blocked",
+              "reason": "skipped because scanner did not pass"
+            },
+            {
+              "name": "integration",
+              "status": "blocked",
+              "reason": "no scanner setup. Entry was not considered."
+            },
+            {
+              "name": "buying_power",
+              "status": "skipped",
+              "reason": "no proposed order notional is available"
+            },
+            {
+              "name": "bracket",
+              "status": "skipped",
+              "reason": "no bracket was prepared"
+            },
+            {
+              "name": "paperbroker",
+              "status": "skipped",
+              "reason": "no Risk PASS order to prepare"
+            }
+          ],
+          "flags": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "target": "2026-12-29T15:15:20Z",
+      "monitor": {
+        "ms": 15143,
+        "startedUtc": "2026-12-29T15:15:20.014Z",
+        "ok": true,
+        "value": {
+          "status": "NO_SETUP_FOUND",
+          "reason": "no genuine scanner setup. No candidate was manufactured.",
+          "session": {
+            "phase": "regular",
+            "cash_session_open": true,
+            "date_ny": "2026-12-29",
+            "time_ny": "2026-12-29 10:15:20",
+            "weekday": "Tue",
+            "timezone": "America/New_York",
+            "holiday": null,
+            "early_close": null,
+            "regular_open": "09:30",
+            "regular_close": "16:00",
+            "reason": "regular cash session"
+          },
+          "provider": "alpaca_iex",
+          "feed": "iex",
+          "credentialSource": "paper",
+          "symbolsScanned": 20,
+          "latestCompletedCandleUtc": "2026-12-28T05:00:00.000Z",
+          "scannerStatus": "NO_SETUP_FOUND",
+          "rejections": {
+            "breakout:no_breakout": 18,
+            "bull_flag:impulse_too_weak": 17,
+            "bear_flag:impulse_too_weak": 20,
+            "oversold_bounce:rsi_not_oversold": 20,
+            "bull_flag:flag_range_invalid": 2,
+            "bull_flag:flag_retrace_invalid": 1,
+            "breakout:relative_volume_unconfirmed": 1,
+            "breakout:false_breakout": 1
+          },
+          "quoteStatus": {
+            "LIVE": 19,
+            "DELAYED": 1
+          },
+          "quotes": [
+            {
+              "symbol": "AAPL",
+              "price": 343.79,
+              "time": "2026-12-29T15:14:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "MSFT",
+              "price": 461.2,
+              "time": "2026-12-29T15:14:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "NVDA",
+              "price": 141.59,
+              "time": "2026-12-29T15:14:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "AMZN",
+              "price": 273.28,
+              "time": "2026-12-29T15:14:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "GOOGL",
+              "price": 287.37,
+              "time": "2026-12-29T15:14:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "META",
+              "price": 727.35,
+              "time": "2026-12-29T15:14:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "TSLA",
+              "price": 387.35,
+              "time": "2026-12-29T15:14:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "AVGO",
+              "price": 403.66,
+              "time": "2026-12-29T15:14:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "COST",
+              "price": 1052.575,
+              "time": "2026-12-29T15:14:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "NFLX",
+              "price": 64.135,
+              "time": "2026-12-29T15:14:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "JPM",
+              "price": 311.46,
+              "time": "2026-12-29T15:14:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "V",
+              "price": 446.11,
+              "time": "2026-12-29T15:14:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "JNJ",
+              "price": 258.54,
+              "time": "2026-12-29T15:14:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "XOM",
+              "price": 163.37,
+              "time": "2026-12-29T15:14:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "UNH",
+              "price": 354.935,
+              "time": "2026-12-29T15:14:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "WMT",
+              "price": 124.33,
+              "time": "2026-12-29T15:14:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "PG",
+              "price": 174.64,
+              "time": "2026-12-29T15:14:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "HD",
+              "price": 329.89,
+              "time": "2026-12-29T15:14:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "BAC",
+              "price": 47.205,
+              "time": "2026-12-29T15:14:00Z",
+              "status": "LIVE"
+            },
+            {
+              "symbol": "DIS",
+              "price": 135.385,
+              "time": "2026-12-29T15:13:00Z",
+              "status": "DELAYED"
+            }
+          ],
+          "candidates": [],
+          "account": {
+            "retrieved_at": "2026-12-29T15:15:20Z",
+            "cash": 100000,
+            "equity": 100000,
+            "buying_power": 200000,
+            "positions_count": 0,
+            "open_orders_count": 0,
+            "existing_exposure": 0,
+            "stale": false
+          },
+          "errors": [],
+          "flags": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      },
+      "writers": {
+        "ms": 8572,
+        "startedUtc": "2026-12-29T15:15:35.157Z",
+        "ok": true,
+        "value": {
+          "retrievedAt": "2026-12-29T15:15:35Z",
+          "portfolio": {
+            "source": "alpaca_paper",
+            "cash": 100000,
+            "equity": 100000,
+            "buyingPower": 200000,
+            "allocatedBudget": 10000,
+            "positions": 0,
+            "openOrders": 0
+          },
+          "broker": {
+            "source": "trader-paperbroker",
+            "lastSync": "2026-12-29T15:15:35Z",
+            "orders": 0
+          },
+          "priceFreshness": {
+            "fresh": 20
+          },
+          "priceKinds": {
+            "iex_quote_mid": 20
+          },
+          "secondsAfterRunClock": {
+            "AAPL": 3,
+            "MSFT": 2,
+            "NVDA": 3,
+            "AMZN": 3,
+            "GOOGL": 4,
+            "META": 1,
+            "TSLA": 2,
+            "AVGO": 4,
+            "COST": 4,
+            "NFLX": 5,
+            "JPM": -6,
+            "V": 4,
+            "JNJ": 6,
+            "XOM": 6,
+            "UNH": -13,
+            "WMT": 6,
+            "PG": 7,
+            "HD": 2,
+            "BAC": 8,
+            "DIS": 8
+          }
+        }
+      },
+      "validation": {
+        "ms": 8373,
+        "startedUtc": "2026-12-29T15:15:43.729Z",
+        "ok": true,
+        "value": {
+          "verdict": "BLOCK",
+          "reason": "no scanner setup. Entry was not considered.",
+          "reconciliation": "MATCHED",
+          "snapshotFresh": true,
+          "accountStatus": "ACTIVE",
+          "stages": [
+            {
+              "name": "account",
+              "status": "passed",
+              "reason": null
+            },
+            {
+              "name": "reconciliation",
+              "status": "passed",
+              "reason": null
+            },
+            {
+              "name": "scanner",
+              "status": "blocked",
+              "reason": "no scanner setup. Entry was not considered."
+            },
+            {
+              "name": "entry",
+              "status": "blocked",
+              "reason": "skipped because scanner did not pass"
+            },
+            {
+              "name": "exit",
+              "status": "blocked",
+              "reason": "skipped because scanner did not pass"
+            },
+            {
+              "name": "timemachine",
+              "status": "blocked",
+              "reason": "skipped because scanner did not pass"
+            },
+            {
+              "name": "budget",
+              "status": "blocked",
+              "reason": "skipped because scanner did not pass"
+            },
+            {
+              "name": "risk",
+              "status": "blocked",
+              "reason": "skipped because scanner did not pass"
+            },
+            {
+              "name": "integration",
+              "status": "blocked",
+              "reason": "no scanner setup. Entry was not considered."
+            },
+            {
+              "name": "buying_power",
+              "status": "skipped",
+              "reason": "no proposed order notional is available"
+            },
+            {
+              "name": "bracket",
+              "status": "skipped",
+              "reason": "no bracket was prepared"
+            },
+            {
+              "name": "paperbroker",
+              "status": "skipped",
+              "reason": "no Risk PASS order to prepare"
+            }
+          ],
+          "flags": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    }
+  ]
+}

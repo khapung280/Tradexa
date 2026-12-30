@@ -4,8 +4,43 @@ dist/
 data/
 *.log
 *.tsbuildinfo
+trader/entry.json
+trader/plan.json
+trader/timemachine.json
+trader/orders.json
+trader/prices.json
+trader/portfolio.json
+trader/scanner.json
+trader/integration.json
+trader/papersim/
+trader/paperbroker/
+trader/papervalidation/
+trader/paperreadiness/
+trader/paperbudget/
+trader/marketmonitor/
+trader/observation/
+trader/state/
+trader/*.tmp
 
 # Java / Maven
 target/
 *.class
 services/dukascopy-downloader/output/
+output/push/
+output/**/push-registrations.json
+output/watchdog-state.json
+output/signal-monitor/
+output/agent-controller/
+output/watchdog-events.jsonl
+output/**/watchdog-state.json
+output/**/watchdog-events.jsonl
+
+# Private or machine-specific files
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+scripts/windows/TradexaDemoCollectorSupervisor.xml
+services/dukascopy-downloader/classpath.txt
+# Vendor source, not ours to publish
+services/dukascopy-downloader/com/

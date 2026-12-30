@@ -1,5 +1,5 @@
 import { config as loadDotenv } from "dotenv";
-import { createServer, type RequestListener, type Server, type ServerResponse } from "node:http";
+import { createServer, type IncomingMessage, type RequestListener, type Server, type ServerResponse } from "node:http";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createAiProvider } from "../ai/index.js";
@@ -7,6 +7,8 @@ import { TokenBudget } from "../budget/ledger.js";
 import { readAiConfig, readBudgetConfig, readRiskLimits } from "../config/env.js";
 import { openChatStore } from "../db/store.js";
 import { dashboardHostAllowed, dashboardMobilePeer, dashboardOriginAllowed, dashboardPeerAllowed, dashboardPeerFromConnection, handleDashboardRequest, tailscaleBindIp } from "./api.js";
+import { startWatchdog } from "../alerts/watchdogRunner.js";
+import { startDashboardMarketMonitor } from "../trader-market-monitor/worker.js";
 import { DEFAULT_DEMO_CANDLE_STORE_PATH } from "../jforex/demoSignalPanel.js";
 
 const FILES: Record<string, { file: string; type: string }> = {
@@ -27,13 +29,30 @@ export function dashboardAsset(pathname: string): { file: string; type: string }
 }
 
 const PUBLIC_ROOT = resolve("src/web/public");
-export function dashboardBindAddresses(): string[] {
-  const bind = tailscaleBindIp();
+/** Exact `true` only. This changes dashboard bind addresses and nothing else. */
+export function dashboardLocalhostOnly(env: NodeJS.ProcessEnv = process.env): boolean {
+  return env.TRADEXA_DASHBOARD_LOCALHOST_ONLY === "true";
+}
+
+export function dashboardBindAddresses(env: NodeJS.ProcessEnv = process.env): string[] {
+  if (dashboardLocalhostOnly(env)) return ["127.0.0.1"];
+  const bind = env === process.env ? tailscaleBindIp() : tailscaleBindIpFrom(env);
   return bind === null || bind === "127.0.0.1" ? ["127.0.0.1"] : ["127.0.0.1", bind];
 }
 
-export function dashboardBindAllowed(host: string): boolean {
-  return host === "127.0.0.1" || host === tailscaleBindIp();
+export function dashboardBindAllowed(host: string, env: NodeJS.ProcessEnv = process.env): boolean {
+  if (dashboardLocalhostOnly(env)) return host === "127.0.0.1";
+  const bind = env === process.env ? tailscaleBindIp() : tailscaleBindIpFrom(env);
+  return host === "127.0.0.1" || host === bind;
+}
+
+function tailscaleBindIpFrom(env: NodeJS.ProcessEnv): string | null {
+  const value = env.TAILSCALE_BIND_IP?.trim() ?? "";
+  const match = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(value);
+  if (match === null || value === "0.0.0.0") return null;
+  const octets = match.slice(1).map((part) => Number(part));
+  if (octets.some((part) => !Number.isInteger(part) || part > 255)) return null;
+  return value;
 }
 
 export async function bindDashboardHosts(input: {
@@ -86,6 +105,13 @@ export function startDashboard(requestedPort?: number): void {
   for (const host of dashboardBindAddresses()) {
     openDashboardListener(port, host, handler);
   }
+  startWatchdog(process.env);
+  const monitor = startDashboardMarketMonitor();
+  if (!monitor.started) {
+    console.error(`Tradexa market monitor did not start: ${monitor.reason ?? "unknown"}`);
+  } else {
+    console.log("Tradexa market monitor started. Read-only. Monitoring stops when this backend or the computer stops.");
+  }
 }
 
 export function dashboardRequestListener(deps: {
@@ -106,9 +132,19 @@ export function dashboardRequestListener(deps: {
       return;
     }
     const mobileResume = dashboardMobilePeer(peer) && req.method === "POST" && url.pathname === "/api/mobile/collector/resume-request";
-    if (dashboardMobilePeer(peer) && req.method !== "GET" && req.method !== "HEAD" && !mobileResume) {
+    const mobilePush = dashboardMobilePeer(peer) && req.method === "POST" && (url.pathname === "/api/mobile/push/register" || url.pathname === "/api/mobile/push/test");
+    if (dashboardMobilePeer(peer) && req.method !== "GET" && req.method !== "HEAD" && !mobileResume && !mobilePush) {
       rejectDashboard(res, 405, "Mobile dashboard access is read-only. No order was sent.");
       return;
+    }
+    let body: string | undefined;
+    if (req.method === "POST" && (url.pathname === "/api/mobile/push/register" || url.pathname === "/api/mobile/push/test")) {
+      try {
+        body = await readLimitedBody(req);
+      } catch {
+        rejectDashboard(res, 400, "Invalid notification payload.");
+        return;
+      }
     }
     if (url.pathname.startsWith("/api/")) {
       const result = await handleDashboardRequest({
@@ -126,6 +162,8 @@ export function dashboardRequestListener(deps: {
         budget: deps.budget,
         riskLimits: deps.riskLimits,
         demoCandleStorePath: deps.demoCandleStorePath,
+        stockDashboard: { allowNetwork: true },
+        ...(body !== undefined ? { body } : {}),
       });
       res.writeHead(result.status, { "content-type": result.contentType, "cache-control": "no-store", ...SECURITY_HEADERS });
       res.end(result.body);
@@ -140,6 +178,18 @@ export function dashboardRequestListener(deps: {
     res.writeHead(200, { "content-type": asset.type, "cache-control": "no-store", ...SECURITY_HEADERS });
     res.end(readFileSync(resolve(PUBLIC_ROOT, asset.file)));
   };
+}
+
+async function readLimitedBody(req: IncomingMessage): Promise<string> {
+  const chunks: Buffer[] = [];
+  let size = 0;
+  for await (const chunk of req) {
+    const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+    size += buffer.length;
+    if (size > 8_192) throw new Error("body_too_large");
+    chunks.push(buffer);
+  }
+  return Buffer.concat(chunks).toString("utf8");
 }
 
 function rejectDashboard(res: ServerResponse, status: number, error: string): void {

@@ -4,8 +4,7 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { handleDashboardRequest } from "../src/web/api.js";
 import { evaluateQuote, isExecutionOp } from "../src/jforex/demoProtocol.js";
-import { DemoExecutionStore } from "../src/jforex/execution/store.js";
-import { assertTransition } from "../src/jforex/execution/states.js";
+import { readEmergencyHalt } from "../src/jforex/emergencyHalt.js";
 import {
   assessManualPreview,
   computePreviewIdentity,
@@ -148,22 +147,20 @@ describe("adversarial safety", () => {
   it("rejects forged, replayed, forming, mock, and Gemini signals without a broker session", async () => {
     for (const method of ["POST"]) {
       const forged = await dashboard("/api/demo-planning", method);
-      expect(forged.status).toBe(405);
-      expect(forged.body).toContain("No order was sent.");
+      expect(forged.status).toBe(404);
     }
     const missing = await dashboard("/api/signal", "POST");
     expect(missing.status).toBe(404);
     const order = await dashboard("/api/order", "POST");
     expect(order.status).toBe(403);
-    const planning = await dashboard("/api/demo-planning");
-    const body = JSON.parse(planning.body) as { signalReadiness: SignalReadinessResult; strategyStatus: string };
-    expect(body.strategyStatus).toBe("NO VALID SIGNAL");
-    expect(body.signalReadiness.state).toBe("STANDBY_NO_VALID_SIGNAL");
-    expect(body.signalReadiness.reasonCodes).toContain("candles_not_supplied");
+    const signal = await dashboard("/api/demo-signal");
+    const body = JSON.parse(signal.body) as { panelState: string; ordersEnabled: boolean; orderAuthorized: boolean };
+    expect(signal.status).toBe(200);
+    expect(body.ordersEnabled).toBe(false);
+    expect(body.orderAuthorized).toBe(false);
     expect(LAST_READ_ONLY_DEMO_OBSERVATION.strategyDecisions.some((item) => item.timeframe === "H4" && item.id === "EMA_TREND" && item.decision === "sell")).toBe(true);
     expect(JSON.stringify(body)).not.toContain("accountIdFingerprint");
     expect(JSON.stringify(body)).not.toContain("ready=YES");
-    closed(body.signalReadiness);
     expect(LAST_READ_ONLY_DEMO_OBSERVATION.strategyVerdict).toBe("NO VALID SIGNAL");
 
     const forming = evaluateSignalReadiness(input({ formingBarIncluded: true, hourlyStatus: "valid" }));
@@ -298,35 +295,7 @@ describe("adversarial safety", () => {
 
     const directory = mkdtempSync(join(tmpdir(), "tradexa-audit-"));
     directories.push(directory);
-    const store = new DemoExecutionStore(join(directory, "demo.db"));
-    expect(store.integrity()).toEqual({ foreignKeys: 1, journalMode: "wal" });
-    store.recordReadOnlyNote("emergency_halt", "fail_closed", NOW);
-    expect(() => store.recordReadOnlyNote("emergency_halt", "cleared", NOW + 1)).toThrow("halt_clear_not_authorized");
-    expect(store.emergencyHaltState()).toBe("fail_closed");
-    expect(() => store.beginIntent({
-      authorizationId: "missing-authorization",
-      parameterHash: "hash",
-      clientOrderId: "client",
-      idempotencyKey: "idem",
-      symbol: "EURUSD",
-      direction: "BUY",
-      baseUnits: "1000",
-      apiAmount: "0.001",
-      stopLossPrice: 1.09,
-      takeProfitPrice: 1.11,
-      slippagePips: 1,
-      nowMs: NOW,
-      submitPending: false,
-    })).toThrow();
-    expect(store.readOnlyCounts().intents).toBe(0);
-    expect(store.readOnlyCounts().authorizations).toBe(0);
-    expect(store.readOnlyCounts().brokerOrders).toBe(0);
-    store.close();
-    const reopened = new DemoExecutionStore(join(directory, "demo.db"));
-    expect(reopened.emergencyHaltState()).toBe("fail_closed");
-    expect(reopened.readOnlyCounts().intents).toBe(0);
-    reopened.close();
-    expect(() => assertTransition("DRAFT", "FILLED")).toThrow();
+    expect(readEmergencyHalt(join(directory, "missing-demo.db"))).toBe("fail_closed");
   });
 
   it("keeps order submission out of the read-only adapter and the dashboard source", () => {

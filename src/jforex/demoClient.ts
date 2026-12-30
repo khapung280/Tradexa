@@ -20,6 +20,7 @@ import {
 import { isAccountFingerprint, readAccountIdentity } from "./manualPreviewCapture.js";
 import { evaluateSignalReadiness, type SignalReadinessInput, type SignalReadinessResult } from "./signalReadiness.js";
 import type { LiveCandle } from "./liveCandles.js";
+import { openStartupChannel } from "./startupPipe.js";
 import {
   identifyProcessWithin,
   resolveJavaExecutable,
@@ -40,6 +41,14 @@ import {
   readDemoCandleStore,
 } from "./demoCandleStore.js";
 import { createSessionLedger, type ObservedSignal } from "./sessionObservation.js";
+import {
+  acceptableExceptionClass,
+  openStartupLogs,
+  sanitizeDiagnosticText,
+  type StartupLog,
+  type StartupLogStatus,
+  type StartupReport,
+} from "./startupEvidence.js";
 
 export type DemoStatus = {
   connection: string;
@@ -239,6 +248,8 @@ export type JforexDemoClient = {
    * or shutdown_unverified when the exit was seen but the identity check did not finish.
    */
   stop: () => Promise<void>;
+  /** Evidence from the latest start(). It does not contain credentials or the account id. */
+  startupReport: () => StartupReport;
 };
 
 const MODULE_DIR = resolve("services/dukascopy-demo-adapter");
@@ -281,6 +292,9 @@ export function createJforexDemoClient(options: {
    * history_backfill and historical files are never written here.
    */
   demoCandleStorePath?: string;
+  /** Run directory for this attempt. Logs are created only here and are not appended to an existing file. */
+  diagnosticDirectory?: string;
+  runId?: string;
 } = {}): JforexDemoClient {
   const parent = options.env ?? {};
   const now = options.now ?? (() => Date.now());
@@ -347,56 +361,148 @@ export function createJforexDemoClient(options: {
       }
     }
   };
-  const pending = new Map<string, { resolve: (result: DemoResult) => void; reject: (error: Error) => void }>();
+  const pending = new Map<string, { resolve: (result: DemoResult) => void; reject: (error: Error) => void; arm: () => void }>();
   let requestNumber = 0;
   let startRequestId: string | null = null;
+  let startInFlight: Promise<DemoResult> | null = null;
   let startClosed = false;
   let startConnected = false;
   let stdoutBuffer = "";
   const stdoutDecoder = new StringDecoder("utf8");
   const stderrDecoder = new StringDecoder("utf8");
+  const evidence = {
+    processLaunched: false,
+    responseReceived: false,
+    observedCode: null as string | null,
+    observedConnection: null as string | null,
+    adapterCode: null as string | null,
+    adapterConnection: null as string | null,
+    exceptionClass: null as string | null,
+    exceptionMessage: null as string | null,
+    javaProcessExitCode: null as number | null,
+    exitedDuringStart: false,
+    javaPid: null as number | null,
+    startupPhase: null as string | null,
+    lastCompletedPhase: null as string | null,
+    phases: [] as string[],
+    timeoutSource: null as "adapter" | "node" | null,
+  };
+  let captureStartPhases = false;
+  let startFinished = false;
+  let startDuration: number | null = null;
+  let stdoutLog: StartupLog | null = null;
+  let stderrLog: StartupLog | null = null;
+  let logStatus: StartupLogStatus = "not_requested";
+  let decodersEnded = false;
+
+  function rememberException(message: Record<string, unknown>): void {
+    const exceptionClass = acceptableExceptionClass(message.exceptionClass);
+    if (exceptionClass !== null) {
+      evidence.exceptionClass = exceptionClass;
+    }
+    if (typeof message.exceptionMessage === "string") {
+      const clean = sanitizeDiagnosticText(message.exceptionMessage, secrets).slice(0, 180);
+      evidence.exceptionMessage = clean.length > 0 ? clean : null;
+    }
+  }
+
+  function flushDecoders(): void {
+    if (decodersEnded) {
+      return;
+    }
+    decodersEnded = true;
+    const outRest = stdoutBuffer + stdoutDecoder.end();
+    stdoutBuffer = "";
+    if (outRest.trim().length > 0) {
+      stdoutLog?.append(outRest);
+    }
+    const errRest = stderrDecoder.end();
+    if (errRest.length > 0) {
+      stderrLog?.append(errRest);
+    }
+  }
 
   function failClosed(code: string): DemoResult {
     status = { connection: "disabled", code, accountType: null, global: null };
     return { ok: false, code, connection: "disabled" };
   }
 
-  function ensureProcess(): DemoResult | null {
+  async function ensureProcess(): Promise<DemoResult | null> {
     if (!canAttemptLogin(parent)) {
       return failClosed(configurationCode(parent));
     }
     if (process !== null) {
       return null;
     }
+    let closeChannel = (): void => undefined;
     try {
-      process = (options.spawnProcess ?? spawnJava)(childEnvironment(parent));
+      if (options.spawnProcess !== undefined) {
+        process = options.spawnProcess(childEnvironment(parent));
+      } else {
+        const channel = await openStartupChannel();
+        if (!channel.ok) {
+          status = { connection: "failed", code: channel.code, accountType: null, global: null };
+          evidence.processLaunched = false;
+          return { ok: false, code: channel.code, connection: "failed" };
+        }
+        closeChannel = channel.close;
+        process = spawnJava(childEnvironment(parent), resolveJavaExecutable, channel.args);
+      }
     } catch (error) {
+      closeChannel();
       const code = error instanceof Error && (error.message === "adapter_not_built" || error.message === "java_executable_unverified")
         ? error.message
         : "process_failed";
       status = { connection: "failed", code, accountType: null, global: null };
+      evidence.processLaunched = false;
       return { ok: false, code, connection: "failed" };
     }
-    process.stdout.on("data", (chunk: Buffer | string) => {
+    attachProcess(process, closeChannel);
+    return null;
+  }
+
+  function attachProcess(handle: AdapterProcess, closeChannel: () => void): void {
+    evidence.processLaunched = true;
+    evidence.javaPid = handle.pid ?? null;
+    if (options.diagnosticDirectory !== undefined) {
+      const runId = options.runId ?? "";
+      const opened = openStartupLogs(options.diagnosticDirectory, runId, secrets);
+      stdoutLog = opened.stdout;
+      stderrLog = opened.stderr;
+      logStatus = opened.status;
+    }
+    handle.stdout.on("data", (chunk: Buffer | string) => {
       stdoutBuffer += stdoutDecoder.write(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
       let newline = stdoutBuffer.indexOf("\n");
       while (newline >= 0) {
         const line = stdoutBuffer.slice(0, newline).trim();
         stdoutBuffer = stdoutBuffer.slice(newline + 1);
         if (line.length > 0) {
+          try {
+            stdoutLog?.append(line);
+          } catch {
+            logStatus = "log_unwritable";
+          }
           handleLine(line);
         }
         newline = stdoutBuffer.indexOf("\n");
       }
     });
-    process.stderr.on("data", (chunk: Buffer | string) => {
-      const text = redactSecrets(stderrDecoder.write(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)), secrets);
-      if (text.includes(secrets[0] ?? "\u0000") || text.includes(secrets[1] ?? "\u0000")) {
+    handle.stderr.on("data", (chunk: Buffer | string) => {
+      const raw = stderrDecoder.write(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+      const text = redactSecrets(raw, secrets);
+      if (raw !== text) {
         status = { ...status, code: "secret_leak" };
+      }
+      if (text.length > 0) {
+        try {
+          stderrLog?.append(text);
+        } catch {
+          logStatus = "log_unwritable";
+        }
       }
     });
     let markExited: () => void = () => undefined;
-    const handle = process;
     const record: Launched = {
       handle,
       exited: false,
@@ -410,7 +516,18 @@ export function createJforexDemoClient(options: {
       abandoned: false,
     };
     launched = record;
-    process.onExit((code) => {
+    handle.onExit((code) => {
+      closeChannel();
+      evidence.javaProcessExitCode = code;
+      if (!startFinished) {
+        evidence.exitedDuringStart = true;
+      }
+      flushDecoders();
+      try {
+        stderrLog?.noteExit(code);
+      } catch {
+        logStatus = "log_unwritable";
+      }
       record.exited = true;
       markExited();
       endObservation();
@@ -428,7 +545,6 @@ export function createJforexDemoClient(options: {
     if (handle.pid !== undefined) {
       record.verification = verifyLaunch(record, handle.pid);
     }
-    return null;
   }
 
   /**
@@ -463,7 +579,7 @@ export function createJforexDemoClient(options: {
       }
       message = parsed as Record<string, unknown>;
     } catch {
-      // SDK diagnostics share the process output until logging is isolated. The line is not protocol state and is not retained.
+      // The line is not protocol state. It is retained in the run log when a diagnostic directory was supplied.
       return;
     }
     if (message.kind === "response" && typeof message.id === "string") {
@@ -480,6 +596,15 @@ export function createJforexDemoClient(options: {
           startClosed = true;
           startConnected = false;
         }
+      }
+      if (message.id === startRequestId) {
+        evidence.responseReceived = true;
+        evidence.adapterCode = result.code;
+        evidence.adapterConnection = result.connection;
+        if (result.code === "timeout") {
+          evidence.timeoutSource = "adapter";
+        }
+        rememberException(message);
       }
       if (message.name === undefined && message.equityStatus !== undefined) {
         storeAccount(message);
@@ -517,6 +642,17 @@ export function createJforexDemoClient(options: {
       };
       if (accountType !== null && !acceptAccountType(accountType)) {
         status = { ...status, connection: "rejected", code: "account_type_rejected" };
+      }
+      if (captureStartPhases) {
+        const phase = `${status.connection}:${status.code}`;
+        if (evidence.phases.length < 32) {
+          evidence.phases.push(phase);
+        }
+        evidence.startupPhase = phase;
+        if (status.connection === "connecting" || status.connection === "connected") {
+          evidence.lastCompletedPhase = status.connection;
+        }
+        rememberException(message);
       }
       syncSession();
       return;
@@ -941,59 +1077,174 @@ export function createJforexDemoClient(options: {
     return !startClosed && startConnected && status.connection === "connected" && acceptAccountType(status.accountType);
   }
 
-  function request(op: string, extra?: Record<string, string>, timeoutMs = requestTimeoutMs): Promise<DemoResult> {
+  type PendingRequest = {
+    id: string;
+    message: Record<string, string | number>;
+    promise: Promise<DemoResult>;
+    timedOut: boolean;
+    sent: boolean;
+  };
+
+  async function request(op: string, extra?: Record<string, string>, timeoutMs = requestTimeoutMs): Promise<DemoResult> {
     if (isExecutionOp(op)) {
-      return Promise.resolve({ ok: false, code: "execution_not_available", connection: status.connection });
+      return { ok: false, code: "execution_not_available", connection: status.connection };
     }
-    const blocked = ensureProcess();
+    if (op === "start" && startInFlight !== null) {
+      return startInFlight;
+    }
+    if (process === null && options.spawnProcess !== undefined) {
+      const blocked = launchInjectedProcess();
+      if (blocked !== null) {
+        return blocked;
+      }
+    }
+    const ticket = openPending(op, extra, timeoutMs);
+    if (process !== null && launched !== null && launched.verification === null && !launched.exited && !launched.abandoned) {
+      writePending(process, ticket);
+    }
+    const flight = deliver(ticket).finally(() => {
+      if (op === "start" && startInFlight === flight) {
+        startInFlight = null;
+      }
+    });
+    if (op === "start") {
+      startInFlight = flight;
+    }
+    return flight;
+  }
+
+  async function deliver(ticket: PendingRequest): Promise<DemoResult> {
+    const blocked = process === null ? await ensureProcess() : null;
+    if (ticket.timedOut || !pending.has(ticket.id)) {
+      return ticket.promise;
+    }
     if (blocked !== null) {
-      return Promise.resolve(blocked);
+      settlePending(ticket.id, blocked);
+      return blocked;
     }
     const record = launched;
     if (process === null || record === null) {
-      return Promise.resolve({ ok: false, code: "process_failed", connection: "failed" });
+      const failure: DemoResult = { ok: false, code: "process_failed", connection: "failed" };
+      settlePending(ticket.id, failure);
+      return failure;
     }
-    if (record.verification === null) {
-      return send(record.handle, op, extra, timeoutMs);
-    }
-    return record.verification.then((failure) => {
+    if (record.verification !== null) {
+      const failure = await record.verification;
+      if (ticket.timedOut) {
+        return ticket.promise;
+      }
       if (failure !== null) {
+        settlePending(ticket.id, failure);
         return failure;
       }
       if (record.exited) {
-        return { ok: false, code: "crashed", connection: "crashed" };
+        const crashed: DemoResult = { ok: false, code: "crashed", connection: "crashed" };
+        settlePending(ticket.id, crashed);
+        return crashed;
       }
-      return send(record.handle, op, extra, timeoutMs);
-    });
+    }
+    if (record.exited || record.abandoned || ticket.timedOut) {
+      if (!ticket.timedOut && pending.has(ticket.id)) {
+        const crashed: DemoResult = { ok: false, code: "crashed", connection: "crashed" };
+        settlePending(ticket.id, crashed);
+        return crashed;
+      }
+      return ticket.promise;
+    }
+    writePending(record.handle, ticket);
+    return ticket.promise;
   }
 
-  function send(active: AdapterProcess, op: string, extra: Record<string, string> | undefined, timeoutMs: number): Promise<DemoResult> {
+  function openPending(op: string, extra: Record<string, string> | undefined, timeoutMs: number): PendingRequest {
     const id = `r${++requestNumber}`;
     if (op === "start") {
       startRequestId = id;
+      startClosed = false;
+      startConnected = false;
     }
     const message: Record<string, string | number> = { v: 1, kind: "request", id, op };
     if (extra !== undefined) {
       Object.assign(message, extra);
     }
-    return new Promise((resolvePromise, reject) => {
-      const timer = setTimeout(() => {
-        pending.delete(id);
-        if (id === startRequestId) {
-          startClosed = true;
-          startConnected = false;
-        }
-        resolvePromise({ ok: false, code: "timeout", connection: status.connection });
-      }, timeoutMs);
+    const ticket: PendingRequest = {
+      id,
+      message,
+      promise: Promise.resolve({ ok: false, code: "pending", connection: status.connection }),
+      timedOut: false,
+      sent: false,
+    };
+    ticket.promise = new Promise<DemoResult>((resolvePromise, reject) => {
+      let timer: ReturnType<typeof setTimeout> | null = null;
+      let armed = false;
       pending.set(id, {
+        arm: () => {
+          if (armed || ticket.timedOut) {
+            return;
+          }
+          armed = true;
+          timer = setTimeout(() => {
+            ticket.timedOut = true;
+            pending.delete(id);
+            if (id === startRequestId) {
+              startClosed = true;
+              startConnected = false;
+              if (!evidence.responseReceived) {
+                evidence.timeoutSource = "node";
+              }
+            }
+            resolvePromise({ ok: false, code: "timeout", connection: status.connection });
+          }, timeoutMs);
+        },
         resolve: (result) => {
-          clearTimeout(timer);
+          armed = true;
+          if (timer !== null) {
+            clearTimeout(timer);
+          }
           resolvePromise(result);
         },
         reject,
       });
-      active.stdin.write(`${JSON.stringify(message)}\n`);
     });
+    return ticket;
+  }
+
+  function writePending(active: AdapterProcess, ticket: PendingRequest): void {
+    if (ticket.timedOut || ticket.sent) {
+      return;
+    }
+    ticket.sent = true;
+    active.stdin.write(`${JSON.stringify(ticket.message)}\n`);
+    pending.get(ticket.id)?.arm();
+  }
+
+  function launchInjectedProcess(): DemoResult | null {
+    if (!canAttemptLogin(parent)) {
+      return failClosed(configurationCode(parent));
+    }
+    if (process !== null) {
+      return null;
+    }
+    try {
+      process = options.spawnProcess!(childEnvironment(parent));
+    } catch (error) {
+      const code = error instanceof Error && (error.message === "adapter_not_built" || error.message === "java_executable_unverified")
+        ? error.message
+        : "process_failed";
+      status = { connection: "failed", code, accountType: null, global: null };
+      evidence.processLaunched = false;
+      return { ok: false, code, connection: "failed" };
+    }
+    attachProcess(process, () => undefined);
+    return null;
+  }
+
+  function settlePending(id: string, result: DemoResult): void {
+    const waiter = pending.get(id);
+    if (waiter === undefined) {
+      return;
+    }
+    pending.delete(id);
+    waiter.resolve(result);
   }
 
   /**
@@ -1089,7 +1340,21 @@ export function createJforexDemoClient(options: {
 
   return {
     async start() {
-      return request("start", undefined, startTimeoutMs);
+      captureStartPhases = true;
+      const began = now();
+      try {
+        const result = await request("start", undefined, startTimeoutMs);
+        evidence.observedCode = result.code;
+        evidence.observedConnection = result.connection;
+        if (result.code === "timeout" && evidence.timeoutSource === null) {
+          evidence.timeoutSource = evidence.responseReceived ? "adapter" : "node";
+        }
+        return result;
+      } finally {
+        startDuration = now() - began;
+        startFinished = true;
+        captureStartPhases = false;
+      }
     },
     async getStatus() {
       if (process === null) {
@@ -1178,6 +1443,31 @@ export function createJforexDemoClient(options: {
         run.then(clear, clear);
       }
       return stopInFlight;
+    },
+    startupReport() {
+      return {
+        processLaunched: evidence.processLaunched,
+        responseReceived: evidence.responseReceived,
+        observedCode: evidence.observedCode,
+        observedConnection: evidence.observedConnection,
+        adapterCode: evidence.adapterCode,
+        adapterConnection: evidence.adapterConnection,
+        exceptionClass: evidence.exceptionClass,
+        exceptionMessage: evidence.exceptionMessage,
+        javaProcessExitCode: evidence.javaProcessExitCode,
+        exitedDuringStart: evidence.exitedDuringStart,
+        javaPid: evidence.javaPid,
+        startupPhase: evidence.startupPhase,
+        lastCompletedPhase: evidence.lastCompletedPhase,
+        phases: evidence.phases.slice(),
+        timeoutSource: evidence.timeoutSource,
+        startTimeoutMs,
+        startupDurationMs: startDuration,
+        stdoutName: stdoutLog?.name ?? null,
+        stderrName: stderrLog?.name ?? null,
+        logStatus,
+        logTruncated: (stdoutLog?.truncated === true) || (stderrLog?.truncated === true),
+      };
     },
   };
 }
@@ -1273,9 +1563,10 @@ export function adapterLaunchCommand(
 export function spawnJava(
   env: NodeJS.ProcessEnv,
   resolveExecutable: () => string | null = resolveJavaExecutable,
+  discoveryArgs: readonly string[] = [],
 ): AdapterProcess {
   const command = adapterLaunchCommand(resolveExecutable);
-  const child = spawn(command.executable, command.args, { env, stdio: ["pipe", "pipe", "pipe"], windowsHide: true });
+  const child = spawn(command.executable, [...command.args, ...discoveryArgs], { env, stdio: ["pipe", "pipe", "pipe"], windowsHide: true });
   return adaptJavaChild(child);
 }
 

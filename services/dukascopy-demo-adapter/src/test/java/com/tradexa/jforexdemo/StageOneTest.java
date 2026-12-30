@@ -262,18 +262,14 @@ public class StageOneTest {
         collect(new File("src/main/java"), files);
         assertFalse(files.isEmpty());
         StringBuilder source = new StringBuilder();
-        String armed = "";
         for (File file : files) {
             String contents = new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
-            if (file.getName().equals("JForexArmedSubmit.java")) {
-                armed = contents;
-                continue;
-            }
             source.append(contents).append('\n');
         }
         String text = source.toString();
         assertFalse(text.contains(".submitOrder("));
         assertFalse(text.contains("JForexArmedSubmit"));
+        assertFalse(text.contains("GuardedDemoExecution"));
         assertFalse(text.contains("OrderCommand"));
         assertFalse(text.contains("setStopLossPrice("));
         assertFalse(text.contains("setTakeProfitPrice("));
@@ -282,11 +278,6 @@ public class StageOneTest {
         assertFalse(text.contains("live_3"));
         assertTrue(text.contains(DemoConfig.DEMO_JNLP));
         assertEquals(1, count(text, DemoConfig.DEMO_JNLP));
-        assertEquals(1, count(armed, ".submitOrder("));
-        assertTrue(armed.contains("executionReachable()"));
-        assertFalse(armed.contains("setStopLossPrice("));
-        assertFalse(armed.contains("setTakeProfitPrice("));
-        assertFalse(GuardedDemoExecution.executionReachable());
     }
 
     private static int count(String text, String needle) {

@@ -1,0 +1,432 @@
+{
+  "completeness": [
+    {
+      "symbol": "AAPL",
+      "bars2026": 243,
+      "missing2026": [],
+      "extra2026": []
+    },
+    {
+      "symbol": "MSFT",
+      "bars2026": 243,
+      "missing2026": [],
+      "extra2026": []
+    },
+    {
+      "symbol": "NVDA",
+      "bars2026": 243,
+      "missing2026": [],
+      "extra2026": []
+    },
+    {
+      "symbol": "AMZN",
+      "bars2026": 243,
+      "missing2026": [],
+      "extra2026": []
+    },
+    {
+      "symbol": "GOOGL",
+      "bars2026": 243,
+      "missing2026": [],
+      "extra2026": []
+    },
+    {
+      "symbol": "META",
+      "bars2026": 243,
+      "missing2026": [],
+      "extra2026": []
+    },
+    {
+      "symbol": "TSLA",
+      "bars2026": 243,
+      "missing2026": [],
+      "extra2026": []
+    },
+    {
+      "symbol": "AVGO",
+      "bars2026": 243,
+      "missing2026": [],
+      "extra2026": []
+    },
+    {
+      "symbol": "COST",
+      "bars2026": 243,
+      "missing2026": [],
+      "extra2026": []
+    },
+    {
+      "symbol": "NFLX",
+      "bars2026": 243,
+      "missing2026": [],
+      "extra2026": []
+    },
+    {
+      "symbol": "JPM",
+      "bars2026": 243,
+      "missing2026": [],
+      "extra2026": []
+    },
+    {
+      "symbol": "V",
+      "bars2026": 243,
+      "missing2026": [],
+      "extra2026": []
+    },
+    {
+      "symbol": "JNJ",
+      "bars2026": 243,
+      "missing2026": [],
+      "extra2026": []
+    },
+    {
+      "symbol": "XOM",
+      "bars2026": 243,
+      "missing2026": [],
+      "extra2026": []
+    },
+    {
+      "symbol": "UNH",
+      "bars2026": 243,
+      "missing2026": [],
+      "extra2026": []
+    },
+    {
+      "symbol": "WMT",
+      "bars2026": 243,
+      "missing2026": [],
+      "extra2026": []
+    },
+    {
+      "symbol": "PG",
+      "bars2026": 243,
+      "missing2026": [],
+      "extra2026": []
+    },
+    {
+      "symbol": "HD",
+      "bars2026": 243,
+      "missing2026": [],
+      "extra2026": []
+    },
+    {
+      "symbol": "BAC",
+      "bars2026": 243,
+      "missing2026": [],
+      "extra2026": []
+    },
+    {
+      "symbol": "DIS",
+      "bars2026": 243,
+      "missing2026": [],
+      "extra2026": []
+    }
+  ],
+  "byStrategySplit": {
+    "breakout": {
+      "train": {
+        "baseline": {
+          "detections": 30,
+          "continued": 7,
+          "invalidated": 23,
+          "unconfirmed": 0,
+          "insufficientFollowthrough": 0,
+          "labeledSample": 30,
+          "invalidatedOutcomeRate": 0.7667
+        },
+        "experimental": {
+          "detections": 30,
+          "continued": 7,
+          "invalidated": 23,
+          "unconfirmed": 0,
+          "insufficientFollowthrough": 0,
+          "labeledSample": 30,
+          "invalidatedOutcomeRate": 0.7667
+        }
+      },
+      "validation": {
+        "baseline": {
+          "detections": 17,
+          "continued": 8,
+          "invalidated": 7,
+          "unconfirmed": 2,
+          "insufficientFollowthrough": 0,
+          "labeledSample": 17,
+          "invalidatedOutcomeRate": 0.4118
+        },
+        "experimental": {
+          "detections": 17,
+          "continued": 8,
+          "invalidated": 7,
+          "unconfirmed": 2,
+          "insufficientFollowthrough": 0,
+          "labeledSample": 17,
+          "invalidatedOutcomeRate": 0.4118
+        }
+      },
+      "test": {
+        "baseline": {
+          "detections": 21,
+          "continued": 5,
+          "invalidated": 15,
+          "unconfirmed": 0,
+          "insufficientFollowthrough": 1,
+          "labeledSample": 20,
+          "invalidatedOutcomeRate": 0.75
+        },
+        "experimental": {
+          "detections": 21,
+          "continued": 5,
+          "invalidated": 15,
+          "unconfirmed": 0,
+          "insufficientFollowthrough": 1,
+          "labeledSample": 20,
+          "invalidatedOutcomeRate": 0.75
+        }
+      }
+    },
+    "bull_flag": {
+      "train": {
+        "baseline": {
+          "detections": 65,
+          "continued": 25,
+          "invalidated": 30,
+          "unconfirmed": 10,
+          "insufficientFollowthrough": 0,
+          "labeledSample": 65,
+          "invalidatedOutcomeRate": 0.4615
+        },
+        "experimental": {
+          "detections": 9,
+          "continued": 3,
+          "invalidated": 0,
+          "unconfirmed": 6,
+          "insufficientFollowthrough": 0,
+          "labeledSample": 9,
+          "invalidatedOutcomeRate": 0
+        }
+      },
+      "validation": {
+        "baseline": {
+          "detections": 42,
+          "continued": 13,
+          "invalidated": 28,
+          "unconfirmed": 1,
+          "insufficientFollowthrough": 0,
+          "labeledSample": 42,
+          "invalidatedOutcomeRate": 0.6667
+        },
+        "experimental": {
+          "detections": 3,
+          "continued": 2,
+          "invalidated": 0,
+          "unconfirmed": 1,
+          "insufficientFollowthrough": 0,
+          "labeledSample": 3,
+          "invalidatedOutcomeRate": 0
+        }
+      },
+      "test": {
+        "baseline": {
+          "detections": 36,
+          "continued": 12,
+          "invalidated": 17,
+          "unconfirmed": 5,
+          "insufficientFollowthrough": 2,
+          "labeledSample": 34,
+          "invalidatedOutcomeRate": 0.5
+        },
+        "experimental": {
+          "detections": 9,
+          "continued": 4,
+          "invalidated": 2,
+          "unconfirmed": 3,
+          "insufficientFollowthrough": 0,
+          "labeledSample": 9,
+          "invalidatedOutcomeRate": 0.2222
+        }
+      }
+    },
+    "bear_flag": {
+      "train": {
+        "baseline": {
+          "detections": 37,
+          "continued": 13,
+          "invalidated": 15,
+          "unconfirmed": 9,
+          "insufficientFollowthrough": 0,
+          "labeledSample": 37,
+          "invalidatedOutcomeRate": 0.4054
+        },
+        "experimental": {
+          "detections": 3,
+          "continued": 1,
+          "invalidated": 1,
+          "unconfirmed": 1,
+          "insufficientFollowthrough": 0,
+          "labeledSample": 3,
+          "invalidatedOutcomeRate": 0.3333
+        }
+      },
+      "validation": {
+        "baseline": {
+          "detections": 14,
+          "continued": 2,
+          "invalidated": 11,
+          "unconfirmed": 1,
+          "insufficientFollowthrough": 0,
+          "labeledSample": 14,
+          "invalidatedOutcomeRate": 0.7857
+        },
+        "experimental": {
+          "detections": 0,
+          "continued": 0,
+          "invalidated": 0,
+          "unconfirmed": 0,
+          "insufficientFollowthrough": 0,
+          "labeledSample": 0,
+          "invalidatedOutcomeRate": null
+        }
+      },
+      "test": {
+        "baseline": {
+          "detections": 13,
+          "continued": 7,
+          "invalidated": 5,
+          "unconfirmed": 0,
+          "insufficientFollowthrough": 1,
+          "labeledSample": 12,
+          "invalidatedOutcomeRate": 0.4167
+        },
+        "experimental": {
+          "detections": 4,
+          "continued": 3,
+          "invalidated": 1,
+          "unconfirmed": 0,
+          "insufficientFollowthrough": 0,
+          "labeledSample": 4,
+          "invalidatedOutcomeRate": 0.25
+        }
+      }
+    },
+    "oversold_bounce": {
+      "train": {
+        "baseline": {
+          "detections": 32,
+          "continued": 13,
+          "invalidated": 15,
+          "unconfirmed": 4,
+          "insufficientFollowthrough": 0,
+          "labeledSample": 32,
+          "invalidatedOutcomeRate": 0.4688
+        },
+        "experimental": {
+          "detections": 13,
+          "continued": 7,
+          "invalidated": 3,
+          "unconfirmed": 3,
+          "insufficientFollowthrough": 0,
+          "labeledSample": 13,
+          "invalidatedOutcomeRate": 0.2308
+        }
+      },
+      "validation": {
+        "baseline": {
+          "detections": 10,
+          "continued": 6,
+          "invalidated": 3,
+          "unconfirmed": 1,
+          "insufficientFollowthrough": 0,
+          "labeledSample": 10,
+          "invalidatedOutcomeRate": 0.3
+        },
+        "experimental": {
+          "detections": 4,
+          "continued": 3,
+          "invalidated": 1,
+          "unconfirmed": 0,
+          "insufficientFollowthrough": 0,
+          "labeledSample": 4,
+          "invalidatedOutcomeRate": 0.25
+        }
+      },
+      "test": {
+        "baseline": {
+          "detections": 42,
+          "continued": 10,
+          "invalidated": 22,
+          "unconfirmed": 3,
+          "insufficientFollowthrough": 7,
+          "labeledSample": 35,
+          "invalidatedOutcomeRate": 0.6286
+        },
+        "experimental": {
+          "detections": 18,
+          "continued": 2,
+          "invalidated": 10,
+          "unconfirmed": 1,
+          "insufficientFollowthrough": 5,
+          "labeledSample": 13,
+          "invalidatedOutcomeRate": 0.7692
+        }
+      }
+    }
+  },
+  "flagContinuation": {
+    "bullWithContinuation": {
+      "detections": 21,
+      "continued": 9,
+      "invalidated": 2,
+      "unconfirmed": 10,
+      "insufficientFollowthrough": 0,
+      "labeledSample": 21,
+      "invalidatedOutcomeRate": 0.0952
+    },
+    "bullWithoutContinuation": {
+      "detections": 122,
+      "continued": 41,
+      "invalidated": 73,
+      "unconfirmed": 6,
+      "insufficientFollowthrough": 2,
+      "labeledSample": 120,
+      "invalidatedOutcomeRate": 0.6083
+    },
+    "bearWithContinuation": {
+      "detections": 7,
+      "continued": 4,
+      "invalidated": 2,
+      "unconfirmed": 1,
+      "insufficientFollowthrough": 0,
+      "labeledSample": 7,
+      "invalidatedOutcomeRate": 0.2857
+    },
+    "bearWithoutContinuation": {
+      "detections": 57,
+      "continued": 18,
+      "invalidated": 29,
+      "unconfirmed": 9,
+      "insufficientFollowthrough": 1,
+      "labeledSample": 56,
+      "invalidatedOutcomeRate": 0.5179
+    }
+  },
+  "bounceVolume": {
+    "withVolume": {
+      "detections": 35,
+      "continued": 12,
+      "invalidated": 14,
+      "unconfirmed": 4,
+      "insufficientFollowthrough": 5,
+      "labeledSample": 30,
+      "invalidatedOutcomeRate": 0.4667
+    },
+    "withoutVolume": {
+      "detections": 49,
+      "continued": 17,
+      "invalidated": 26,
+      "unconfirmed": 4,
+      "insufficientFollowthrough": 2,
+      "labeledSample": 47,
+      "invalidatedOutcomeRate": 0.5532
+    }
+  }
+}

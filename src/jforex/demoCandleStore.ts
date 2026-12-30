@@ -146,7 +146,8 @@ export function demoStorePathAllowed(path: string): boolean {
     && !normalized.includes("/historical-segments/")
     && !normalized.includes("/historical-segment-")
     && !normalized.includes("/eurusd_m1")
-    && !normalized.includes("dukascopy-downloader/output");
+    && !normalized.includes("dukascopy-downloader/output")
+    && !normalized.includes("/oanda-practice-candles/");
 }
 
 export function readDemoCandleStore(path: string): DemoStoreRead {

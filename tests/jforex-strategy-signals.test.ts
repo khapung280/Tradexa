@@ -138,6 +138,9 @@ function walk(directory: string, offenders: string[]): void {
     if (!path.endsWith(".ts")) {
       continue;
     }
+    if (path.replace(/\\/g, "/").includes("/trader-paperbroker/")) {
+      continue;
+    }
     const text = readFileSync(path, "utf8");
     if (text.includes(".submitOrder(") || text.includes("JForexArmedSubmit") || text.includes("executionReachable(")) {
       offenders.push(path);

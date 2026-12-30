@@ -38,10 +38,12 @@ public final class JforexReadOnlySession implements DemoSession {
     private final AtomicBoolean strategyStarted = new AtomicBoolean(false);
     private final AtomicReference<CountDownLatch> hold = new AtomicReference<CountDownLatch>();
     private volatile IClient client;
+    private final StartupHandoff.BrokerStartGuard brokerGuard;
 
-    public JforexReadOnlySession(DemoConfig config, Map<String, String> env) {
+    public JforexReadOnlySession(DemoConfig config, Map<String, String> env, StartupHandoff.BrokerStartGuard brokerGuard) {
         this.config = config;
         this.env = env;
+        this.brokerGuard = brokerGuard;
     }
 
     @Override
@@ -78,6 +80,11 @@ public final class JforexReadOnlySession implements DemoSession {
     }
 
     private String attemptOnce(final SessionEvents events) {
+        String gate = brokerGuard.allow();
+        if (!"allowed".equals(gate)) {
+            events.onStatus("failed", null, null, gate);
+            return gate;
+        }
         final CountDownLatch connected = new CountDownLatch(1);
         final CountDownLatch decided = new CountDownLatch(1);
         final CountDownLatch untilStop = new CountDownLatch(1);
@@ -113,6 +120,11 @@ public final class JforexReadOnlySession implements DemoSession {
                 }
             });
             events.onStatus("connecting", null, null, "connecting");
+            String again = brokerGuard.allow();
+            if (!"allowed".equals(again)) {
+                events.onStatus("failed", null, null, again);
+                return again;
+            }
             next.connect(DemoConfig.DEMO_JNLP, username, password);
             if (!connected.await(config.connectTimeoutMs, TimeUnit.MILLISECONDS) || !next.isConnected()) {
                 events.onStatus("failed", null, null, "timeout");
@@ -143,9 +155,11 @@ public final class JforexReadOnlySession implements DemoSession {
             strategyStarted.set(false);
             return "disconnect";
         } catch (JFAuthenticationException ex) {
+            events.onFailureDetail(ex.getClass().getSimpleName(), FailureDetail.message(ex.getMessage(), username, password));
             events.onStatus("failed", null, null, "authentication_failed");
             return "authentication_failed";
         } catch (Exception ex) {
+            events.onFailureDetail(ex.getClass().getSimpleName(), FailureDetail.message(ex.getMessage(), username, password));
             events.onStatus("failed", null, null, "connection_failed");
             return "connection_failed";
         }

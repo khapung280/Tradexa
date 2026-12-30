@@ -1,0 +1,135 @@
+{
+  "nowUtc": "2026-12-21T15:54:22.847Z",
+  "configOk": true,
+  "configReason": null,
+  "feed": "iex",
+  "dataOrigin": "https://data.alpaca.markets",
+  "gate": {
+    "liveDataEnabled": true,
+    "credentialsConfigured": true,
+    "enableFlagExactTrue": true,
+    "reason": null
+  },
+  "probeSymbols": [
+    "AAPL",
+    "JPM",
+    "TSLA"
+  ],
+  "provider": {
+    "providerId": "alpaca_iex",
+    "available": true,
+    "reason": null,
+    "feed": "iex",
+    "historicalOhlcv": true,
+    "fullMarketCoverage": false,
+    "licensingNote": "Alpaca IEX is a single-venue feed covering about 2.5% of US volume. It is not consolidated SIP coverage of NASDAQ or NYSE."
+  },
+  "http": {
+    "requestCount": 1,
+    "statuses": [
+      200
+    ],
+    "feeds": [
+      "iex"
+    ],
+    "paths": [
+      "/v2/stocks/bars"
+    ],
+    "barRequests": [
+      {
+        "status": 200,
+        "feed": "iex",
+        "symbols": "AAPL,JPM,TSLA"
+      }
+    ]
+  },
+  "probe": [
+    {
+      "exchange": "NASDAQ",
+      "source": "alpaca_iex",
+      "latestCompleted": {
+        "timestampUtc": "2026-12-18T05:00:00.000Z",
+        "completion": "complete"
+      },
+      "symbol": "AAPL",
+      "candleCount": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "anyIncomplete": false,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true
+    },
+    {
+      "exchange": "NYSE",
+      "source": "alpaca_iex",
+      "latestCompleted": {
+        "timestampUtc": "2026-12-18T05:00:00.000Z",
+        "completion": "complete"
+      },
+      "symbol": "JPM",
+      "candleCount": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "anyIncomplete": false,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true
+    },
+    {
+      "exchange": "NASDAQ",
+      "source": "alpaca_iex",
+      "latestCompleted": {
+        "timestampUtc": "2026-12-18T05:00:00.000Z",
+        "completion": "complete"
+      },
+      "symbol": "TSLA",
+      "candleCount": 83,
+      "firstTimestampUtc": "2026-08-24T04:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "allComplete": true,
+      "anyIncomplete": false,
+      "ohlcvConsistent": true,
+      "latestVolumePresent": true
+    }
+  ],
+  "probeOk": true,
+  "universeScan": {
+    "provider": "alpaca_iex",
+    "providerName": "Alpaca",
+    "feed": "iex",
+    "liveDataEnabled": true,
+    "symbolsFetched": 20,
+    "symbolsScanned": 20,
+    "validSetups": 0,
+    "scanStatus": "NO_SETUP_FOUND",
+    "universeSize": 20,
+    "latestCompletedCandleUtc": "2026-12-18T05:00:00.000Z",
+    "lastSuccessfulRefreshUtc": "2026-12-21T15:54:22.847Z",
+    "freshness": "fresh",
+    "issueCodes": [
+      "AAPL:stale_quote",
+      "MSFT:stale_quote",
+      "NVDA:stale_quote",
+      "AMZN:stale_quote",
+      "GOOGL:stale_quote",
+      "META:stale_quote",
+      "TSLA:stale_quote",
+      "AVGO:stale_quote",
+      "NFLX:stale_quote",
+      "JPM:stale_quote",
+      "V:stale_quote",
+      "JNJ:stale_quote",
+      "XOM:stale_quote",
+      "UNH:stale_quote",
+      "WMT:stale_quote",
+      "PG:stale_quote",
+      "HD:stale_quote",
+      "BAC:stale_quote",
+      "DIS:stale_quote"
+    ],
+    "results": [],
+    "ordersEnabled": false,
+    "executionAvailable": false
+  }
+}

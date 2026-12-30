@@ -345,7 +345,7 @@ describe("signal readiness trust boundary", () => {
       nowMs: NOW,
       token: null,
     });
-    expect(posted.status).toBe(405);
+    expect(posted.status).toBe(404);
     const order = await handleDashboardRequest({
       method: "POST",
       path: "/api/order",

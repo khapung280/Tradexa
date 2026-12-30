@@ -298,6 +298,7 @@ public class DukascopyDownloader {
         final AtomicBoolean historyRequestActive = new AtomicBoolean(false);
         final long[] strategyId = new long[] {-1L};
 
+        StandaloneBrokerLaunch.refuse();
         final IClient client = ClientFactory.getDefaultInstance();
 
         client.setSystemListener(new ISystemListener() {

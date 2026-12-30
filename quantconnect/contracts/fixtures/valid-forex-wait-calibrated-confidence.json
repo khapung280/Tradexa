@@ -1,0 +1,19 @@
+{
+  "contract_version": "tradexa.qc.signal.v1",
+  "symbol": "EURUSD",
+  "asset_class": "forex",
+  "timeframe": "D1",
+  "signal": "WAIT",
+  "model_id": "qc-forex-research-placeholder",
+  "model_version": "0.0.0-fixture",
+  "signal_timestamp": "2026-12-18T21:00:00.000Z",
+  "data_timestamp": "2026-12-18T21:00:00.000Z",
+  "data_source": "fixture",
+  "validation_status": "UNVALIDATED",
+  "evidence": {
+    "note": "Confidence is present only because this fixture marks it calibrated."
+  },
+  "confidence": 0.5,
+  "confidence_calibrated": true,
+  "execution_authorized": false
+}

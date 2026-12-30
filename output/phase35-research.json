@@ -1,0 +1,877 @@
+{
+  "nowUtc": "2026-12-21T16:13:44.507Z",
+  "provider": "alpaca_iex",
+  "feed": "iex",
+  "liveDataEnabled": true,
+  "productionLookbackDays": 120,
+  "researchLookbackDays": 365,
+  "adjustmentProduction": "raw",
+  "sipSubstituted": false,
+  "longRawStatus": 200,
+  "longSplitStatus": 200,
+  "longRawError": null,
+  "longSplitError": null,
+  "costAssumptionBps": 10,
+  "slippageAssumptionBps": 5,
+  "splits": {
+    "method": "chronological_session_dates",
+    "trainEnd": "2026-06-23",
+    "validationEnd": "2026-09-21",
+    "testEnd": "2026-12-18",
+    "sessionCount": 250
+  },
+  "quality": [
+    {
+      "symbol": "AAPL",
+      "exchange": "NASDAQ",
+      "productionBars": 83,
+      "researchBars": 250,
+      "firstTimestampUtc": "2025-12-22T05:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "sessionHoursUtc": [
+        "05:00:00",
+        "04:00:00"
+      ],
+      "missingSessions": [
+        "2025-12-25"
+      ],
+      "extraSessions": [],
+      "missingVolume": 0,
+      "relativeVolumeCount": 230,
+      "relativeVolumeMedian": 0.9161089484103258,
+      "relativeVolumeP90": 1.5580836833497933,
+      "latestRelativeVolume": 1.3360008258372669,
+      "latestCloseAboveResistance": false,
+      "latestBreakoutReason": "no_breakout",
+      "splitComparedBars": 250,
+      "maxAbsCloseDiffPct": 0,
+      "productionLatest": "2026-12-18T05:00:00.000Z"
+    },
+    {
+      "symbol": "MSFT",
+      "exchange": "NASDAQ",
+      "productionBars": 83,
+      "researchBars": 250,
+      "firstTimestampUtc": "2025-12-22T05:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "sessionHoursUtc": [
+        "05:00:00",
+        "04:00:00"
+      ],
+      "missingSessions": [
+        "2025-12-25"
+      ],
+      "extraSessions": [],
+      "missingVolume": 0,
+      "relativeVolumeCount": 230,
+      "relativeVolumeMedian": 0.9242344013657467,
+      "relativeVolumeP90": 1.528938396833521,
+      "latestRelativeVolume": 1.0059092756778425,
+      "latestCloseAboveResistance": false,
+      "latestBreakoutReason": "no_breakout",
+      "splitComparedBars": 250,
+      "maxAbsCloseDiffPct": 0,
+      "productionLatest": "2026-12-18T05:00:00.000Z"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "productionBars": 83,
+      "researchBars": 250,
+      "firstTimestampUtc": "2025-12-22T05:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "sessionHoursUtc": [
+        "05:00:00",
+        "04:00:00"
+      ],
+      "missingSessions": [
+        "2025-12-25"
+      ],
+      "extraSessions": [],
+      "missingVolume": 0,
+      "relativeVolumeCount": 230,
+      "relativeVolumeMedian": 0.9476555046878417,
+      "relativeVolumeP90": 1.5357239577589983,
+      "latestRelativeVolume": 0.8280835497289621,
+      "latestCloseAboveResistance": false,
+      "latestBreakoutReason": "no_breakout",
+      "splitComparedBars": 250,
+      "maxAbsCloseDiffPct": 0,
+      "productionLatest": "2026-12-18T05:00:00.000Z"
+    },
+    {
+      "symbol": "AMZN",
+      "exchange": "NASDAQ",
+      "productionBars": 83,
+      "researchBars": 250,
+      "firstTimestampUtc": "2025-12-22T05:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "sessionHoursUtc": [
+        "05:00:00",
+        "04:00:00"
+      ],
+      "missingSessions": [
+        "2025-12-25"
+      ],
+      "extraSessions": [],
+      "missingVolume": 0,
+      "relativeVolumeCount": 230,
+      "relativeVolumeMedian": 0.9207935273448311,
+      "relativeVolumeP90": 1.4894567119878066,
+      "latestRelativeVolume": 0.9351802815074332,
+      "latestCloseAboveResistance": false,
+      "latestBreakoutReason": "no_breakout",
+      "splitComparedBars": 250,
+      "maxAbsCloseDiffPct": 0,
+      "productionLatest": "2026-12-18T05:00:00.000Z"
+    },
+    {
+      "symbol": "GOOGL",
+      "exchange": "NASDAQ",
+      "productionBars": 83,
+      "researchBars": 250,
+      "firstTimestampUtc": "2025-12-22T05:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "sessionHoursUtc": [
+        "05:00:00",
+        "04:00:00"
+      ],
+      "missingSessions": [
+        "2025-12-25"
+      ],
+      "extraSessions": [],
+      "missingVolume": 0,
+      "relativeVolumeCount": 230,
+      "relativeVolumeMedian": 0.9198584837928719,
+      "relativeVolumeP90": 1.5971237061027406,
+      "latestRelativeVolume": 0.6329215931259549,
+      "latestCloseAboveResistance": false,
+      "latestBreakoutReason": "no_breakout",
+      "splitComparedBars": 250,
+      "maxAbsCloseDiffPct": 0,
+      "productionLatest": "2026-12-18T05:00:00.000Z"
+    },
+    {
+      "symbol": "META",
+      "exchange": "NASDAQ",
+      "productionBars": 83,
+      "researchBars": 250,
+      "firstTimestampUtc": "2025-12-22T05:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "sessionHoursUtc": [
+        "05:00:00",
+        "04:00:00"
+      ],
+      "missingSessions": [
+        "2025-12-25"
+      ],
+      "extraSessions": [],
+      "missingVolume": 0,
+      "relativeVolumeCount": 230,
+      "relativeVolumeMedian": 0.9167812645683556,
+      "relativeVolumeP90": 1.6973630679324152,
+      "latestRelativeVolume": 0.6606723055279555,
+      "latestCloseAboveResistance": true,
+      "latestBreakoutReason": "relative_volume_unconfirmed",
+      "splitComparedBars": 250,
+      "maxAbsCloseDiffPct": 0,
+      "productionLatest": "2026-12-18T05:00:00.000Z"
+    },
+    {
+      "symbol": "TSLA",
+      "exchange": "NASDAQ",
+      "productionBars": 83,
+      "researchBars": 250,
+      "firstTimestampUtc": "2025-12-22T05:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "sessionHoursUtc": [
+        "05:00:00",
+        "04:00:00"
+      ],
+      "missingSessions": [
+        "2025-12-25"
+      ],
+      "extraSessions": [],
+      "missingVolume": 0,
+      "relativeVolumeCount": 230,
+      "relativeVolumeMedian": 0.9398788250554277,
+      "relativeVolumeP90": 1.5283654331484382,
+      "latestRelativeVolume": 0.9856869197930753,
+      "latestCloseAboveResistance": false,
+      "latestBreakoutReason": "no_breakout",
+      "splitComparedBars": 250,
+      "maxAbsCloseDiffPct": 0,
+      "productionLatest": "2026-12-18T05:00:00.000Z"
+    },
+    {
+      "symbol": "AVGO",
+      "exchange": "NASDAQ",
+      "productionBars": 83,
+      "researchBars": 250,
+      "firstTimestampUtc": "2025-12-22T05:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "sessionHoursUtc": [
+        "05:00:00",
+        "04:00:00"
+      ],
+      "missingSessions": [
+        "2025-12-25"
+      ],
+      "extraSessions": [],
+      "missingVolume": 0,
+      "relativeVolumeCount": 230,
+      "relativeVolumeMedian": 0.9154149219382175,
+      "relativeVolumeP90": 1.5881334485548495,
+      "latestRelativeVolume": 1.3492047301021468,
+      "latestCloseAboveResistance": true,
+      "latestBreakoutReason": "relative_volume_unconfirmed",
+      "splitComparedBars": 250,
+      "maxAbsCloseDiffPct": 0,
+      "productionLatest": "2026-12-18T05:00:00.000Z"
+    },
+    {
+      "symbol": "COST",
+      "exchange": "NASDAQ",
+      "productionBars": 83,
+      "researchBars": 250,
+      "firstTimestampUtc": "2025-12-22T05:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "sessionHoursUtc": [
+        "05:00:00",
+        "04:00:00"
+      ],
+      "missingSessions": [
+        "2025-12-25"
+      ],
+      "extraSessions": [],
+      "missingVolume": 0,
+      "relativeVolumeCount": 230,
+      "relativeVolumeMedian": 0.9303976310954829,
+      "relativeVolumeP90": 1.548954895489549,
+      "latestRelativeVolume": 0.8782352404205827,
+      "latestCloseAboveResistance": false,
+      "latestBreakoutReason": "no_breakout",
+      "splitComparedBars": 250,
+      "maxAbsCloseDiffPct": 0,
+      "productionLatest": "2026-12-18T05:00:00.000Z"
+    },
+    {
+      "symbol": "NFLX",
+      "exchange": "NASDAQ",
+      "productionBars": 83,
+      "researchBars": 250,
+      "firstTimestampUtc": "2025-12-22T05:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "sessionHoursUtc": [
+        "05:00:00",
+        "04:00:00"
+      ],
+      "missingSessions": [
+        "2025-12-25"
+      ],
+      "extraSessions": [],
+      "missingVolume": 0,
+      "relativeVolumeCount": 230,
+      "relativeVolumeMedian": 0.9028197005395266,
+      "relativeVolumeP90": 1.519848663821572,
+      "latestRelativeVolume": 0.6949030623672245,
+      "latestCloseAboveResistance": false,
+      "latestBreakoutReason": "no_breakout",
+      "splitComparedBars": 250,
+      "maxAbsCloseDiffPct": 0,
+      "productionLatest": "2026-12-18T05:00:00.000Z"
+    },
+    {
+      "symbol": "JPM",
+      "exchange": "NYSE",
+      "productionBars": 83,
+      "researchBars": 250,
+      "firstTimestampUtc": "2025-12-22T05:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "sessionHoursUtc": [
+        "05:00:00",
+        "04:00:00"
+      ],
+      "missingSessions": [
+        "2025-12-25"
+      ],
+      "extraSessions": [],
+      "missingVolume": 0,
+      "relativeVolumeCount": 230,
+      "relativeVolumeMedian": 0.9035787893208662,
+      "relativeVolumeP90": 1.59216853528842,
+      "latestRelativeVolume": 0.7848274839405156,
+      "latestCloseAboveResistance": false,
+      "latestBreakoutReason": "no_breakout",
+      "splitComparedBars": 250,
+      "maxAbsCloseDiffPct": 0,
+      "productionLatest": "2026-12-18T05:00:00.000Z"
+    },
+    {
+      "symbol": "V",
+      "exchange": "NYSE",
+      "productionBars": 83,
+      "researchBars": 250,
+      "firstTimestampUtc": "2025-12-22T05:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "sessionHoursUtc": [
+        "05:00:00",
+        "04:00:00"
+      ],
+      "missingSessions": [
+        "2025-12-25"
+      ],
+      "extraSessions": [],
+      "missingVolume": 0,
+      "relativeVolumeCount": 230,
+      "relativeVolumeMedian": 0.9353570246042209,
+      "relativeVolumeP90": 1.575646835118817,
+      "latestRelativeVolume": 0.6031912444896672,
+      "latestCloseAboveResistance": false,
+      "latestBreakoutReason": "no_breakout",
+      "splitComparedBars": 250,
+      "maxAbsCloseDiffPct": 0,
+      "productionLatest": "2026-12-18T05:00:00.000Z"
+    },
+    {
+      "symbol": "JNJ",
+      "exchange": "NYSE",
+      "productionBars": 83,
+      "researchBars": 250,
+      "firstTimestampUtc": "2025-12-22T05:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "sessionHoursUtc": [
+        "05:00:00",
+        "04:00:00"
+      ],
+      "missingSessions": [
+        "2025-12-25"
+      ],
+      "extraSessions": [],
+      "missingVolume": 0,
+      "relativeVolumeCount": 230,
+      "relativeVolumeMedian": 0.9498873015395163,
+      "relativeVolumeP90": 1.5090171550835476,
+      "latestRelativeVolume": 0.896898676584423,
+      "latestCloseAboveResistance": false,
+      "latestBreakoutReason": "no_breakout",
+      "splitComparedBars": 250,
+      "maxAbsCloseDiffPct": 0,
+      "productionLatest": "2026-12-18T05:00:00.000Z"
+    },
+    {
+      "symbol": "XOM",
+      "exchange": "NYSE",
+      "productionBars": 83,
+      "researchBars": 250,
+      "firstTimestampUtc": "2025-12-22T05:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "sessionHoursUtc": [
+        "05:00:00",
+        "04:00:00"
+      ],
+      "missingSessions": [
+        "2025-12-25"
+      ],
+      "extraSessions": [],
+      "missingVolume": 0,
+      "relativeVolumeCount": 230,
+      "relativeVolumeMedian": 0.9004105455218444,
+      "relativeVolumeP90": 1.397060971292438,
+      "latestRelativeVolume": 1.3246626399329786,
+      "latestCloseAboveResistance": false,
+      "latestBreakoutReason": "no_breakout",
+      "splitComparedBars": 250,
+      "maxAbsCloseDiffPct": 0,
+      "productionLatest": "2026-12-18T05:00:00.000Z"
+    },
+    {
+      "symbol": "UNH",
+      "exchange": "NYSE",
+      "productionBars": 83,
+      "researchBars": 250,
+      "firstTimestampUtc": "2025-12-22T05:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "sessionHoursUtc": [
+        "05:00:00",
+        "04:00:00"
+      ],
+      "missingSessions": [
+        "2025-12-25"
+      ],
+      "extraSessions": [],
+      "missingVolume": 0,
+      "relativeVolumeCount": 230,
+      "relativeVolumeMedian": 0.8822790389524251,
+      "relativeVolumeP90": 1.7697317635158216,
+      "latestRelativeVolume": 0.4831221284295931,
+      "latestCloseAboveResistance": false,
+      "latestBreakoutReason": "no_breakout",
+      "splitComparedBars": 250,
+      "maxAbsCloseDiffPct": 0,
+      "productionLatest": "2026-12-18T05:00:00.000Z"
+    },
+    {
+      "symbol": "WMT",
+      "exchange": "NYSE",
+      "productionBars": 83,
+      "researchBars": 250,
+      "firstTimestampUtc": "2025-12-22T05:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "sessionHoursUtc": [
+        "05:00:00",
+        "04:00:00"
+      ],
+      "missingSessions": [
+        "2025-12-25"
+      ],
+      "extraSessions": [],
+      "missingVolume": 0,
+      "relativeVolumeCount": 230,
+      "relativeVolumeMedian": 0.8980238262422825,
+      "relativeVolumeP90": 1.375733020698857,
+      "latestRelativeVolume": 0.8881270138563578,
+      "latestCloseAboveResistance": false,
+      "latestBreakoutReason": "no_breakout",
+      "splitComparedBars": 250,
+      "maxAbsCloseDiffPct": 0,
+      "productionLatest": "2026-12-18T05:00:00.000Z"
+    },
+    {
+      "symbol": "PG",
+      "exchange": "NYSE",
+      "productionBars": 83,
+      "researchBars": 250,
+      "firstTimestampUtc": "2025-12-22T05:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "sessionHoursUtc": [
+        "05:00:00",
+        "04:00:00"
+      ],
+      "missingSessions": [
+        "2025-12-25"
+      ],
+      "extraSessions": [],
+      "missingVolume": 0,
+      "relativeVolumeCount": 230,
+      "relativeVolumeMedian": 0.9459080004447519,
+      "relativeVolumeP90": 1.5095430914745769,
+      "latestRelativeVolume": 1.1777103033080853,
+      "latestCloseAboveResistance": false,
+      "latestBreakoutReason": "no_breakout",
+      "splitComparedBars": 250,
+      "maxAbsCloseDiffPct": 0,
+      "productionLatest": "2026-12-18T05:00:00.000Z"
+    },
+    {
+      "symbol": "HD",
+      "exchange": "NYSE",
+      "productionBars": 83,
+      "researchBars": 250,
+      "firstTimestampUtc": "2025-12-22T05:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "sessionHoursUtc": [
+        "05:00:00",
+        "04:00:00"
+      ],
+      "missingSessions": [
+        "2025-12-25"
+      ],
+      "extraSessions": [],
+      "missingVolume": 0,
+      "relativeVolumeCount": 230,
+      "relativeVolumeMedian": 0.9029745135696883,
+      "relativeVolumeP90": 1.622104849087448,
+      "latestRelativeVolume": 1.0793533794422034,
+      "latestCloseAboveResistance": false,
+      "latestBreakoutReason": "no_breakout",
+      "splitComparedBars": 250,
+      "maxAbsCloseDiffPct": 0,
+      "productionLatest": "2026-12-18T05:00:00.000Z"
+    },
+    {
+      "symbol": "BAC",
+      "exchange": "NYSE",
+      "productionBars": 83,
+      "researchBars": 250,
+      "firstTimestampUtc": "2025-12-22T05:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "sessionHoursUtc": [
+        "05:00:00",
+        "04:00:00"
+      ],
+      "missingSessions": [
+        "2025-12-25"
+      ],
+      "extraSessions": [],
+      "missingVolume": 0,
+      "relativeVolumeCount": 230,
+      "relativeVolumeMedian": 0.9468293988384551,
+      "relativeVolumeP90": 1.476201766835007,
+      "latestRelativeVolume": 0.9945227125264234,
+      "latestCloseAboveResistance": false,
+      "latestBreakoutReason": "no_breakout",
+      "splitComparedBars": 250,
+      "maxAbsCloseDiffPct": 0,
+      "productionLatest": "2026-12-18T05:00:00.000Z"
+    },
+    {
+      "symbol": "DIS",
+      "exchange": "NYSE",
+      "productionBars": 83,
+      "researchBars": 250,
+      "firstTimestampUtc": "2025-12-22T05:00:00.000Z",
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "sessionHoursUtc": [
+        "05:00:00",
+        "04:00:00"
+      ],
+      "missingSessions": [
+        "2025-12-25"
+      ],
+      "extraSessions": [],
+      "missingVolume": 0,
+      "relativeVolumeCount": 230,
+      "relativeVolumeMedian": 0.9183497074459704,
+      "relativeVolumeP90": 1.6067585857167912,
+      "latestRelativeVolume": 0.8060362434330011,
+      "latestCloseAboveResistance": false,
+      "latestBreakoutReason": "no_breakout",
+      "splitComparedBars": 250,
+      "maxAbsCloseDiffPct": 0,
+      "productionLatest": "2026-12-18T05:00:00.000Z"
+    }
+  ],
+  "rsiLatest": [
+    {
+      "symbol": "AAPL",
+      "previousRsi": 35.11220462741146
+    },
+    {
+      "symbol": "MSFT",
+      "previousRsi": 37.36172416454161
+    },
+    {
+      "symbol": "NVDA",
+      "previousRsi": 43.886793828436176
+    },
+    {
+      "symbol": "AMZN",
+      "previousRsi": 53.377540372563395
+    },
+    {
+      "symbol": "GOOGL",
+      "previousRsi": 47.67935221036832
+    },
+    {
+      "symbol": "META",
+      "previousRsi": 63.3612392802875
+    },
+    {
+      "symbol": "TSLA",
+      "previousRsi": 49.35715302217686
+    },
+    {
+      "symbol": "AVGO",
+      "previousRsi": 67.15509897658106
+    },
+    {
+      "symbol": "COST",
+      "previousRsi": 35.71840367573928
+    },
+    {
+      "symbol": "NFLX",
+      "previousRsi": 48.80988007879233
+    },
+    {
+      "symbol": "JPM",
+      "previousRsi": 37.1583594115447
+    },
+    {
+      "symbol": "V",
+      "previousRsi": 50.964937441018165
+    },
+    {
+      "symbol": "JNJ",
+      "previousRsi": 33.86026734942422
+    },
+    {
+      "symbol": "XOM",
+      "previousRsi": 33.32717096525022
+    },
+    {
+      "symbol": "UNH",
+      "previousRsi": 43.052016956347614
+    },
+    {
+      "symbol": "WMT",
+      "previousRsi": 36.490827735779234
+    },
+    {
+      "symbol": "PG",
+      "previousRsi": 52.52044008949482
+    },
+    {
+      "symbol": "HD",
+      "previousRsi": 38.143707734021554
+    },
+    {
+      "symbol": "BAC",
+      "previousRsi": 40.8939340160578
+    },
+    {
+      "symbol": "DIS",
+      "previousRsi": 51.456952623065355
+    }
+  ],
+  "evaluatedCloses": 4420,
+  "rejectionCounts": {
+    "bull_flag": {
+      "impulse_too_weak": 4054,
+      "flag_retrace_invalid": 36,
+      "flag_range_invalid": 187
+    },
+    "bear_flag": {
+      "impulse_too_weak": 4137,
+      "flag_retrace_invalid": 9,
+      "flag_range_invalid": 210
+    },
+    "oversold_bounce": {
+      "rsi_not_oversold": 4265,
+      "falling_without_reversal": 65,
+      "no_stabilization": 6
+    },
+    "breakout": {
+      "false_breakout": 283,
+      "no_breakout": 3809,
+      "relative_volume_unconfirmed": 260
+    }
+  },
+  "productionReplayDetections": 103,
+  "productionContinuationMissing": 34,
+  "baselineByStrategy": {
+    "breakout": {
+      "detections": 68,
+      "continued": 20,
+      "invalidated": 45,
+      "unconfirmed": 2,
+      "insufficientFollowthrough": 1,
+      "labeledSample": 67,
+      "invalidatedOutcomeRate": 0.6716417910447762,
+      "averageSubsequentMovePct": -0.6883586901234532,
+      "averageMaePct": 3.9988511862005756,
+      "averageMfePct": 3.327446217258874,
+      "averageNetMovePct": -0.8383586901234542,
+      "continuationMissing": 0,
+      "bounceVolumeMissing": 0
+    },
+    "bull_flag": {
+      "detections": 143,
+      "continued": 50,
+      "invalidated": 75,
+      "unconfirmed": 16,
+      "insufficientFollowthrough": 2,
+      "labeledSample": 141,
+      "invalidatedOutcomeRate": 0.5319148936170213,
+      "averageSubsequentMovePct": 0.21852489537328054,
+      "averageMaePct": 3.030164004999798,
+      "averageMfePct": 3.288612064999039,
+      "averageNetMovePct": 0.06852489537328063,
+      "continuationMissing": 122,
+      "bounceVolumeMissing": 0
+    },
+    "bear_flag": {
+      "detections": 64,
+      "continued": 22,
+      "invalidated": 31,
+      "unconfirmed": 10,
+      "insufficientFollowthrough": 1,
+      "labeledSample": 63,
+      "invalidatedOutcomeRate": 0.49206349206349204,
+      "averageSubsequentMovePct": -0.1269087039243299,
+      "averageMaePct": 3.0574989157962182,
+      "averageMfePct": 3.04973169280738,
+      "averageNetMovePct": -0.27690870392432987,
+      "continuationMissing": 57,
+      "bounceVolumeMissing": 0
+    },
+    "oversold_bounce": {
+      "detections": 84,
+      "continued": 29,
+      "invalidated": 40,
+      "unconfirmed": 8,
+      "insufficientFollowthrough": 7,
+      "labeledSample": 77,
+      "invalidatedOutcomeRate": 0.5194805194805194,
+      "averageSubsequentMovePct": -0.4093012589939164,
+      "averageMaePct": 3.824830026022732,
+      "averageMfePct": 3.324610401367439,
+      "averageNetMovePct": -0.5593012589939166,
+      "continuationMissing": 0,
+      "bounceVolumeMissing": 49
+    }
+  },
+  "experimentalByStrategy": {
+    "breakout": {
+      "detections": 68,
+      "continued": 20,
+      "invalidated": 45,
+      "unconfirmed": 2,
+      "insufficientFollowthrough": 1,
+      "labeledSample": 67,
+      "invalidatedOutcomeRate": 0.6716417910447762,
+      "averageSubsequentMovePct": -0.6883586901234532,
+      "averageMaePct": 3.9988511862005756,
+      "averageMfePct": 3.327446217258874,
+      "averageNetMovePct": -0.8383586901234542,
+      "continuationMissing": 0,
+      "bounceVolumeMissing": 0
+    },
+    "bull_flag": {
+      "detections": 21,
+      "continued": 9,
+      "invalidated": 2,
+      "unconfirmed": 10,
+      "insufficientFollowthrough": 0,
+      "labeledSample": 21,
+      "invalidatedOutcomeRate": 0.09523809523809523,
+      "averageSubsequentMovePct": 1.1434088568075678,
+      "averageMaePct": 2.2031484721286008,
+      "averageMfePct": 3.613355911962711,
+      "averageNetMovePct": 0.9934088568075677,
+      "continuationMissing": 0,
+      "bounceVolumeMissing": 0
+    },
+    "bear_flag": {
+      "detections": 7,
+      "continued": 4,
+      "invalidated": 2,
+      "unconfirmed": 1,
+      "insufficientFollowthrough": 0,
+      "labeledSample": 7,
+      "invalidatedOutcomeRate": 0.2857142857142857,
+      "averageSubsequentMovePct": -0.6468157138244494,
+      "averageMaePct": 3.1927148537839827,
+      "averageMfePct": 2.5425511153087137,
+      "averageNetMovePct": -0.7968157138244495,
+      "continuationMissing": 0,
+      "bounceVolumeMissing": 0
+    },
+    "oversold_bounce": {
+      "detections": 35,
+      "continued": 12,
+      "invalidated": 14,
+      "unconfirmed": 4,
+      "insufficientFollowthrough": 5,
+      "labeledSample": 30,
+      "invalidatedOutcomeRate": 0.4666666666666667,
+      "averageSubsequentMovePct": -0.4439214784789585,
+      "averageMaePct": 4.431126968146494,
+      "averageMfePct": 3.78011940813094,
+      "averageNetMovePct": -0.5939214784789587,
+      "continuationMissing": 0,
+      "bounceVolumeMissing": 0
+    }
+  },
+  "bySplit": {
+    "train": {
+      "baseline": {
+        "detections": 164,
+        "continued": 58,
+        "invalidated": 83,
+        "unconfirmed": 23,
+        "insufficientFollowthrough": 0,
+        "labeledSample": 164,
+        "invalidatedOutcomeRate": 0.5060975609756098,
+        "averageSubsequentMovePct": -0.1729970026966711,
+        "averageMaePct": 3.3192212012237885,
+        "averageMfePct": 3.57285686899744,
+        "averageNetMovePct": -0.32299700269667136,
+        "continuationMissing": 90,
+        "bounceVolumeMissing": 19
+      },
+      "experimental": {
+        "detections": 55,
+        "continued": 18,
+        "invalidated": 27,
+        "unconfirmed": 10,
+        "insufficientFollowthrough": 0,
+        "labeledSample": 55,
+        "invalidatedOutcomeRate": 0.4909090909090909,
+        "averageSubsequentMovePct": -0.5008447422967912,
+        "averageMaePct": 3.8020286902734766,
+        "averageMfePct": 3.864244814877443,
+        "averageNetMovePct": -0.6508447422967911,
+        "continuationMissing": 0,
+        "bounceVolumeMissing": 0
+      }
+    },
+    "validation": {
+      "baseline": {
+        "detections": 83,
+        "continued": 29,
+        "invalidated": 49,
+        "unconfirmed": 5,
+        "insufficientFollowthrough": 0,
+        "labeledSample": 83,
+        "invalidatedOutcomeRate": 0.5903614457831325,
+        "averageSubsequentMovePct": -0.37636078998548345,
+        "averageMaePct": 3.3082111822649143,
+        "averageMfePct": 2.5515045706743376,
+        "averageNetMovePct": -0.5263607899854835,
+        "continuationMissing": 53,
+        "bounceVolumeMissing": 6
+      },
+      "experimental": {
+        "detections": 24,
+        "continued": 13,
+        "invalidated": 8,
+        "unconfirmed": 3,
+        "insufficientFollowthrough": 0,
+        "labeledSample": 24,
+        "invalidatedOutcomeRate": 0.3333333333333333,
+        "averageSubsequentMovePct": 1.1830510153073552,
+        "averageMaePct": 2.6256965047034755,
+        "averageMfePct": 3.8995633865846124,
+        "averageNetMovePct": 1.033051015307355,
+        "continuationMissing": 0,
+        "bounceVolumeMissing": 0
+      }
+    },
+    "test": {
+      "baseline": {
+        "detections": 112,
+        "continued": 34,
+        "invalidated": 59,
+        "unconfirmed": 8,
+        "insufficientFollowthrough": 11,
+        "labeledSample": 101,
+        "invalidatedOutcomeRate": 0.5841584158415841,
+        "averageSubsequentMovePct": 0.04742561119451528,
+        "averageMaePct": 3.5977890371349805,
+        "averageMfePct": 3.3370088058595773,
+        "averageNetMovePct": -0.10257438880548468,
+        "continuationMissing": 36,
+        "bounceVolumeMissing": 24
+      },
+      "experimental": {
+        "detections": 52,
+        "continued": 14,
+        "invalidated": 28,
+        "unconfirmed": 4,
+        "insufficientFollowthrough": 6,
+        "labeledSample": 46,
+        "invalidatedOutcomeRate": 0.6086956521739131,
+        "averageSubsequentMovePct": -0.8869687855979428,
+        "averageMaePct": 4.290079702893419,
+        "averageMfePct": 2.693430970920882,
+        "averageNetMovePct": -1.0369687855979433,
+        "continuationMissing": 0,
+        "bounceVolumeMissing": 0
+      }
+    }
+  },
+  "baselineDetections": 359,
+  "experimentalDetections": 131,
+  "lookAheadUsed": false
+}

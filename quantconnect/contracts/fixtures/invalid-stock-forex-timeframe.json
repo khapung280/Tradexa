@@ -1,0 +1,17 @@
+{
+  "contract_version": "tradexa.qc.signal.v1",
+  "symbol": "TSLA",
+  "asset_class": "us_equity",
+  "timeframe": "H1",
+  "signal": "WAIT",
+  "model_id": "qc-stock-research-placeholder",
+  "model_version": "0.0.0-fixture",
+  "signal_timestamp": "2026-12-18T15:05:00.000Z",
+  "data_timestamp": "2026-12-18T15:00:00.000Z",
+  "data_source": "fixture",
+  "validation_status": "UNVALIDATED",
+  "evidence": {
+    "note": "Invalid because H1 is a Forex timeframe."
+  },
+  "execution_authorized": false
+}

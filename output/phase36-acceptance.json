@@ -1,0 +1,454 @@
+{
+  "nowUtc": "2026-12-21T16:20:10.063Z",
+  "credentials": {
+    "keyPresent": true,
+    "secretPresent": true,
+    "keyPatternOk": true,
+    "secretPatternOk": true,
+    "enableFlagExactTrue": true,
+    "credentialsConfigured": true,
+    "liveDataEnabled": true,
+    "configOk": true,
+    "configReason": null
+  },
+  "http": {
+    "requests": 21,
+    "statuses": [
+      200
+    ],
+    "feeds": [
+      "iex"
+    ],
+    "barRequests": 1,
+    "quoteRequests": 20
+  },
+  "elapsedMs": 7653,
+  "scan": {
+    "provider": "alpaca_iex",
+    "providerName": "Alpaca",
+    "feed": "iex",
+    "liveDataEnabled": true,
+    "lastSuccessfulRefreshUtc": "2026-12-21T16:20:10.063Z",
+    "latestCompletedCandleUtc": "2026-12-18T05:00:00.000Z",
+    "freshness": "fresh",
+    "symbolsFetched": 20,
+    "symbolsScanned": 20,
+    "validSetups": 0,
+    "scanStatus": "NO_SETUP_FOUND",
+    "universeSize": 20,
+    "ordersEnabled": false,
+    "executionAvailable": false,
+    "liveTrading": false,
+    "strategyCounts": [
+      {
+        "setupType": "breakout",
+        "scanned": 20,
+        "matched": 0,
+        "rejected": 20,
+        "rejectionReasons": {
+          "no_breakout": 18,
+          "relative_volume_unconfirmed": 2
+        }
+      },
+      {
+        "setupType": "bull_flag",
+        "scanned": 20,
+        "matched": 0,
+        "rejected": 20,
+        "rejectionReasons": {
+          "impulse_too_weak": 18,
+          "flag_range_invalid": 2
+        }
+      },
+      {
+        "setupType": "bear_flag",
+        "scanned": 20,
+        "matched": 0,
+        "rejected": 20,
+        "rejectionReasons": {
+          "impulse_too_weak": 16,
+          "flag_range_invalid": 4
+        }
+      },
+      {
+        "setupType": "oversold_bounce",
+        "scanned": 20,
+        "matched": 0,
+        "rejected": 20,
+        "rejectionReasons": {
+          "rsi_not_oversold": 20
+        }
+      }
+    ],
+    "issues": [
+      {
+        "symbol": "AAPL",
+        "code": "stale_quote"
+      },
+      {
+        "symbol": "MSFT",
+        "code": "stale_quote"
+      },
+      {
+        "symbol": "NVDA",
+        "code": "stale_quote"
+      },
+      {
+        "symbol": "AMZN",
+        "code": "stale_quote"
+      },
+      {
+        "symbol": "GOOGL",
+        "code": "stale_quote"
+      },
+      {
+        "symbol": "META",
+        "code": "stale_quote"
+      },
+      {
+        "symbol": "TSLA",
+        "code": "stale_quote"
+      },
+      {
+        "symbol": "AVGO",
+        "code": "stale_quote"
+      },
+      {
+        "symbol": "COST",
+        "code": "stale_quote"
+      },
+      {
+        "symbol": "NFLX",
+        "code": "stale_quote"
+      },
+      {
+        "symbol": "JPM",
+        "code": "stale_quote"
+      },
+      {
+        "symbol": "JNJ",
+        "code": "stale_quote"
+      },
+      {
+        "symbol": "XOM",
+        "code": "stale_quote"
+      },
+      {
+        "symbol": "WMT",
+        "code": "stale_quote"
+      },
+      {
+        "symbol": "PG",
+        "code": "stale_quote"
+      },
+      {
+        "symbol": "BAC",
+        "code": "stale_quote"
+      },
+      {
+        "symbol": "DIS",
+        "code": "stale_quote"
+      }
+    ],
+    "resultSources": [],
+    "evaluationSources": [
+      "alpaca_iex"
+    ],
+    "scoreNotes": []
+  },
+  "calibration": {
+    "status": "available",
+    "experimental": {
+      "id": "phase35_flag_continuation_required",
+      "status": "isolated_not_promoted",
+      "productionPromoted": false,
+      "flagRequireContinuation": true,
+      "bounceRequireVolumeConfirmation": false,
+      "productionRulesUnchanged": true,
+      "note": "Experimental results require flag continuation. Production detectors still score continuation without requiring it. Bounce volume remains optional."
+    },
+    "sample": {
+      "symbols": 20,
+      "completedBarsMin": 83,
+      "evaluatedCloses": 1080,
+      "trainEndUtc": "2026-10-20T04:00:00.000Z",
+      "validationEndUtc": "2026-11-18T05:00:00.000Z",
+      "testEndUtc": "2026-12-18T05:00:00.000Z"
+    },
+    "strategies": [
+      {
+        "setupType": "breakout",
+        "baselineCurrentMatches": 0,
+        "experimentalCurrentMatches": 0,
+        "baselineDetections": 20,
+        "experimentalDetections": 20
+      },
+      {
+        "setupType": "bull_flag",
+        "baselineCurrentMatches": 0,
+        "experimentalCurrentMatches": 0,
+        "baselineDetections": 35,
+        "experimentalDetections": 9
+      },
+      {
+        "setupType": "bear_flag",
+        "baselineCurrentMatches": 0,
+        "experimentalCurrentMatches": 0,
+        "baselineDetections": 10,
+        "experimentalDetections": 2
+      },
+      {
+        "setupType": "oversold_bounce",
+        "baselineCurrentMatches": 0,
+        "experimentalCurrentMatches": 0,
+        "baselineDetections": 38,
+        "experimentalDetections": 38
+      }
+    ]
+  },
+  "rules": {
+    "minDailyBars": 30,
+    "breakoutLookback": 20,
+    "breakoutRelativeVolume": 1.5,
+    "flagPoleBars": 10,
+    "flagBars": 5,
+    "flagMinImpulsePct": 8,
+    "flagMaxRangePct": 6,
+    "flagMaxRetracePct": 50,
+    "rsiPeriod": 14,
+    "rsiOversold": 30,
+    "staleDailyMaxAgeMs": 345600000,
+    "staleQuoteMaxAgeMs": 15000,
+    "includeEtfs": false
+  },
+  "coverage": [
+    {
+      "symbol": "AAPL",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "allComplete": true,
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "source": "alpaca_iex",
+      "incompletePresent": false,
+      "quoteFreshness": "stale"
+    },
+    {
+      "symbol": "MSFT",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "allComplete": true,
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "source": "alpaca_iex",
+      "incompletePresent": false,
+      "quoteFreshness": "stale"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "allComplete": true,
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "source": "alpaca_iex",
+      "incompletePresent": false,
+      "quoteFreshness": "stale"
+    },
+    {
+      "symbol": "AMZN",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "allComplete": true,
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "source": "alpaca_iex",
+      "incompletePresent": false,
+      "quoteFreshness": "stale"
+    },
+    {
+      "symbol": "GOOGL",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "allComplete": true,
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "source": "alpaca_iex",
+      "incompletePresent": false,
+      "quoteFreshness": "stale"
+    },
+    {
+      "symbol": "META",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "allComplete": true,
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "source": "alpaca_iex",
+      "incompletePresent": false,
+      "quoteFreshness": "stale"
+    },
+    {
+      "symbol": "TSLA",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "allComplete": true,
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "source": "alpaca_iex",
+      "incompletePresent": false,
+      "quoteFreshness": "stale"
+    },
+    {
+      "symbol": "AVGO",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "allComplete": true,
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "source": "alpaca_iex",
+      "incompletePresent": false,
+      "quoteFreshness": "stale"
+    },
+    {
+      "symbol": "COST",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "allComplete": true,
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "source": "alpaca_iex",
+      "incompletePresent": false,
+      "quoteFreshness": "stale"
+    },
+    {
+      "symbol": "NFLX",
+      "exchange": "NASDAQ",
+      "error": null,
+      "completedBars": 83,
+      "allComplete": true,
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "source": "alpaca_iex",
+      "incompletePresent": false,
+      "quoteFreshness": "stale"
+    },
+    {
+      "symbol": "JPM",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "allComplete": true,
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "source": "alpaca_iex",
+      "incompletePresent": false,
+      "quoteFreshness": "stale"
+    },
+    {
+      "symbol": "V",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "allComplete": true,
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "source": "alpaca_iex",
+      "incompletePresent": false,
+      "quoteFreshness": "fresh"
+    },
+    {
+      "symbol": "JNJ",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "allComplete": true,
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "source": "alpaca_iex",
+      "incompletePresent": false,
+      "quoteFreshness": "stale"
+    },
+    {
+      "symbol": "XOM",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "allComplete": true,
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "source": "alpaca_iex",
+      "incompletePresent": false,
+      "quoteFreshness": "stale"
+    },
+    {
+      "symbol": "UNH",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "allComplete": true,
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "source": "alpaca_iex",
+      "incompletePresent": false,
+      "quoteFreshness": "fresh"
+    },
+    {
+      "symbol": "WMT",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "allComplete": true,
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "source": "alpaca_iex",
+      "incompletePresent": false,
+      "quoteFreshness": "stale"
+    },
+    {
+      "symbol": "PG",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "allComplete": true,
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "source": "alpaca_iex",
+      "incompletePresent": false,
+      "quoteFreshness": "stale"
+    },
+    {
+      "symbol": "HD",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "allComplete": true,
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "source": "alpaca_iex",
+      "incompletePresent": false,
+      "quoteFreshness": "stale"
+    },
+    {
+      "symbol": "BAC",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "allComplete": true,
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "source": "alpaca_iex",
+      "incompletePresent": false,
+      "quoteFreshness": "stale"
+    },
+    {
+      "symbol": "DIS",
+      "exchange": "NYSE",
+      "error": null,
+      "completedBars": 83,
+      "allComplete": true,
+      "latestTimestampUtc": "2026-12-18T05:00:00.000Z",
+      "source": "alpaca_iex",
+      "incompletePresent": false,
+      "quoteFreshness": "stale"
+    }
+  ],
+  "nasdaq": 10,
+  "nyse": 10,
+  "quoteFreshness": {
+    "fresh": 2,
+    "stale": 18,
+    "unknown": 0,
+    "missing": 0
+  }
+}

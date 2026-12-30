@@ -14,6 +14,7 @@ import com.dukascopy.api.OfferSide;
 import com.dukascopy.api.system.ClientFactory;
 import com.dukascopy.api.system.IClient;
 import com.dukascopy.api.system.ISystemListener;
+import com.tradexa.dukascopy.StandaloneBrokerLaunch;
 import com.tradexa.dukascopy.diagnostic.NativeTransportLog;
 import com.tradexa.dukascopy.nativehist.NativeDownloadEngine.Report;
 import com.tradexa.dukascopy.nativehist.NativeDownloadEngine.Request;
@@ -48,6 +49,7 @@ public final class NativeHistoryDownloader {
     }
 
     public static void main(String[] args) throws Exception {
+        StandaloneBrokerLaunch.refuse();
         if (args.length == 1 && "retry-m5-2024-01-14".equals(args[0])) {
             retrySundayM5();
             return;

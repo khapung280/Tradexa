@@ -13,6 +13,7 @@ import com.dukascopy.api.LoadingProgressListener;
 import com.dukascopy.api.OfferSide;
 import com.dukascopy.api.Period;
 import com.dukascopy.api.system.ClientFactory;
+import com.tradexa.dukascopy.StandaloneBrokerLaunch;
 import com.dukascopy.api.system.IClient;
 import com.dukascopy.api.system.ISystemListener;
 import java.io.BufferedWriter;
@@ -78,6 +79,7 @@ public class HistoryStatusProbe {
     };
 
     public static void main(String[] args) throws Exception {
+        StandaloneBrokerLaunch.refuse();
         if (args.length != 1
                 || (!"getbars".equals(args[0]) && !"readbars".equals(args[0]))) {
             System.out.println("FAIL: Usage: HistoryStatusProbe getbars|readbars");

@@ -10,6 +10,7 @@ import { handleLearn } from "./learn.js";
 import { handleRisk } from "./risk.js";
 import { handleSession } from "./session.js";
 import { handleStart } from "./start.js";
+import { handleStockTelegramCommand, STOCK_TELEGRAM_COMMANDS } from "./stocks.js";
 import { handleTimeframe } from "./timeframe.js";
 
 export type { ChatCommandDeps };
@@ -81,6 +82,13 @@ export function registerCommands(
     logger.info({ command: "risk", chatId: ctx.chat?.id ?? null }, "Command received");
     await handleRisk(ctx, riskLimits, deps.store);
   });
+
+  for (const command of STOCK_TELEGRAM_COMMANDS) {
+    bot.command(command, async (ctx) => {
+      logger.info({ command, chatId: ctx.chat?.id ?? null }, "Command received");
+      await handleStockTelegramCommand(ctx, command, { allowNetwork: true });
+    });
+  }
 
   bot.on("message:text", async (ctx) => {
     await handlePrivateText(ctx, deps);

@@ -7,7 +7,6 @@ import {
 } from "../src/jforex/candleProvenance.js";
 import { LAST_READ_ONLY_DEMO_OBSERVATION } from "../src/jforex/lastReadOnlyObservation.js";
 import { evaluateVerifiedBars } from "../src/jforex/liveCandles.js";
-import { demoPlanningDiagnostics } from "../src/jforex/execution/diagnostics.js";
 import { evaluateSignalReadiness, type SignalReadinessResult } from "../src/jforex/signalReadiness.js";
 import { handleDashboardRequest } from "../src/web/api.js";
 import { readinessEvidence, sealFixtureBars, strategyEvidence } from "./jforex-readiness-fixture.js";
@@ -283,10 +282,7 @@ describe("trusted candle provenance", () => {
     closed(replay);
 
     expect(LAST_READ_ONLY_DEMO_OBSERVATION.strategyVerdict).toBe("NO VALID SIGNAL");
-    const diagnostics = demoPlanningDiagnostics(NOW);
-    expect(diagnostics.signalReadiness.reasonCodes).toContain("candles_not_supplied");
-    expect(diagnostics.signalReadiness.state).not.toBe("READINESS_REVIEW_REQUIRED");
-    const planning = await handleDashboardRequest({
+    const removedPlanning = await handleDashboardRequest({
       method: "POST",
       path: "/api/demo-planning",
       search: new URLSearchParams("direction=BUY"),
@@ -304,9 +300,8 @@ describe("trusted candle provenance", () => {
       nowMs: NOW,
       token: null,
     });
-    expect(planning.status).toBe(405);
+    expect(removedPlanning.status).toBe(404);
     expect(order.status).toBe(403);
     expect(order.body).toContain("No order was sent.");
-    closed(diagnostics.signalReadiness);
   });
 });

@@ -1,0 +1,14 @@
+{
+  "initial_cash": 10000,
+  "commission_per_share": 0.005,
+  "fee_bps": 0,
+  "slippage_bps": 5,
+  "fill_model": "next_bar_open",
+  "max_position_shares": 100,
+  "max_position_usd": 4000,
+  "freshness_minutes": 15,
+  "simulation_mode": "replay",
+  "seed": 19,
+  "volume_participation": 0.1,
+  "interval": "5m"
+}

@@ -65,6 +65,9 @@ describe("operations overview", () => {
     expect(view.collection.h1.epochCount).toBe(2);
     expect(view.collection.h1.storedProgressPercent).toBe(1.5);
     expect(view.collection.h1.progressPercent).toBe(0.5);
+    expect(view.collection.h1.progressPercent).toBe(Number(((view.collection.h1.accepted! / 200) * 100).toFixed(1)));
+    expect(view.collection.h1.accepted! + view.collection.h1.archived!).toBe(view.collection.h1.stored);
+    expect(view.collection.h1.progressPercent).not.toBe(view.collection.h1.storedProgressPercent);
     expect(view.collection.h4.stored).toBe(0);
     expect(view.collection.h4.accepted).toBe(0);
     expect(view.collection.h4.archived).toBe(0);
@@ -225,5 +228,17 @@ describe("operations overview", () => {
       expect(view.collection.rejectionLog.count).toBeNull();
     }
     expect(view.signal.candidate === null || view.signal.candidate.direction === "BUY" || view.signal.candidate.direction === "SELL").toBe(true);
+    expect(view.collection.h1.progressPercent).toBe(Number((((view.collection.h1.accepted ?? 0) / 200) * 100).toFixed(1)));
+    expect(view.collection.h4.progressPercent).toBe(Number((((view.collection.h4.accepted ?? 0) / 200) * 100).toFixed(1)));
+  });
+
+  it("labels browser warmup with the active epoch rather than the stored total", () => {
+    const source = readFileSync("src/web/public/app.js", "utf8");
+    const card = source.slice(source.indexOf("function collectionCard"), source.indexOf("function continuityText"));
+    expect(card).toContain("Active Epoch Progress: ${row.accepted} / ${row.required}");
+    expect(card).toContain("Total Stored: ${row.stored}");
+    expect(card).toContain("Archived: ${row.archived}");
+    expect(card).toContain("row.progressPercent");
+    expect(card).not.toContain("${row.stored} / ${row.required}");
   });
 });

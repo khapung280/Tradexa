@@ -1,0 +1,325 @@
+{
+  "passes": [
+    {
+      "target": "2026-12-29T12:20:13.152Z",
+      "monitor": {
+        "ms": 15977,
+        "startedUtc": "2026-12-29T12:20:14.660Z",
+        "ok": true,
+        "value": {
+          "status": "MARKET_CLOSED",
+          "reason": "pre-market is not the cash session",
+          "session": {
+            "phase": "pre_market",
+            "cash_session_open": false,
+            "date_ny": "2026-12-29",
+            "time_ny": "2026-12-29 07:20:14",
+            "weekday": "Tue",
+            "timezone": "America/New_York",
+            "holiday": null,
+            "early_close": null,
+            "regular_open": "09:30",
+            "regular_close": "16:00",
+            "reason": "pre-market is not the cash session"
+          },
+          "provider": "alpaca_iex",
+          "feed": "iex",
+          "credentialSource": "paper",
+          "symbolsScanned": 20,
+          "latestCompletedCandleUtc": "2026-12-28T05:00:00.000Z",
+          "scannerStatus": "NO_SETUP_FOUND",
+          "rejections": {
+            "breakout:no_breakout": 18,
+            "bull_flag:impulse_too_weak": 17,
+            "bear_flag:impulse_too_weak": 20,
+            "oversold_bounce:rsi_not_oversold": 20,
+            "bull_flag:flag_range_invalid": 2,
+            "bull_flag:flag_retrace_invalid": 1,
+            "breakout:relative_volume_unconfirmed": 1,
+            "breakout:false_breakout": 1
+          },
+          "quoteStatus": {
+            "MARKET CLOSED": 20
+          },
+          "quotes": [
+            {
+              "symbol": "AAPL",
+              "price": 343.81,
+              "time": "2026-12-28T20:59:00Z",
+              "status": "MARKET CLOSED"
+            },
+            {
+              "symbol": "MSFT",
+              "price": 463.73,
+              "time": "2026-12-28T20:59:00Z",
+              "status": "MARKET CLOSED"
+            },
+            {
+              "symbol": "NVDA",
+              "price": 141.6,
+              "time": "2026-12-28T21:37:00Z",
+              "status": "MARKET CLOSED"
+            },
+            {
+              "symbol": "AMZN",
+              "price": 274.005,
+              "time": "2026-12-28T20:59:00Z",
+              "status": "MARKET CLOSED"
+            },
+            {
+              "symbol": "GOOGL",
+              "price": 290.14,
+              "time": "2026-12-28T20:59:00Z",
+              "status": "MARKET CLOSED"
+            },
+            {
+              "symbol": "META",
+              "price": 728.46,
+              "time": "2026-12-28T21:11:00Z",
+              "status": "MARKET CLOSED"
+            },
+            {
+              "symbol": "TSLA",
+              "price": 385.35,
+              "time": "2026-12-28T21:27:00Z",
+              "status": "MARKET CLOSED"
+            },
+            {
+              "symbol": "AVGO",
+              "price": 404.24,
+              "time": "2026-12-28T21:04:00Z",
+              "status": "MARKET CLOSED"
+            },
+            {
+              "symbol": "COST",
+              "price": 1052.81,
+              "time": "2026-12-28T20:59:00Z",
+              "status": "MARKET CLOSED"
+            },
+            {
+              "symbol": "NFLX",
+              "price": 64.59,
+              "time": "2026-12-28T20:59:00Z",
+              "status": "MARKET CLOSED"
+            },
+            {
+              "symbol": "JPM",
+              "price": 311.435,
+              "time": "2026-12-28T20:59:00Z",
+              "status": "MARKET CLOSED"
+            },
+            {
+              "symbol": "V",
+              "price": 446.935,
+              "time": "2026-12-28T20:59:00Z",
+              "status": "MARKET CLOSED"
+            },
+            {
+              "symbol": "JNJ",
+              "price": 259.125,
+              "time": "2026-12-28T20:59:00Z",
+              "status": "MARKET CLOSED"
+            },
+            {
+              "symbol": "XOM",
+              "price": 161.39,
+              "time": "2026-12-28T20:59:00Z",
+              "status": "MARKET CLOSED"
+            },
+            {
+              "symbol": "UNH",
+              "price": 355.145,
+              "time": "2026-12-28T20:59:00Z",
+              "status": "MARKET CLOSED"
+            },
+            {
+              "symbol": "WMT",
+              "price": 124.31,
+              "time": "2026-12-28T20:59:00Z",
+              "status": "MARKET CLOSED"
+            },
+            {
+              "symbol": "PG",
+              "price": 175.37,
+              "time": "2026-12-28T20:59:00Z",
+              "status": "MARKET CLOSED"
+            },
+            {
+              "symbol": "HD",
+              "price": 331.56,
+              "time": "2026-12-28T20:59:00Z",
+              "status": "MARKET CLOSED"
+            },
+            {
+              "symbol": "BAC",
+              "price": 47.21,
+              "time": "2026-12-28T20:59:00Z",
+              "status": "MARKET CLOSED"
+            },
+            {
+              "symbol": "DIS",
+              "price": 135.27,
+              "time": "2026-12-28T20:59:00Z",
+              "status": "MARKET CLOSED"
+            }
+          ],
+          "candidates": [],
+          "account": {
+            "retrieved_at": "2026-12-29T12:20:14Z",
+            "cash": 100000,
+            "equity": 100000,
+            "buying_power": 200000,
+            "positions_count": 0,
+            "open_orders_count": 0,
+            "existing_exposure": 0,
+            "stale": false
+          },
+          "errors": [
+            "The latest quote is stale. Completed daily candles were still scanned."
+          ],
+          "flags": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      },
+      "writers": {
+        "ms": 10610,
+        "startedUtc": "2026-12-29T12:20:30.637Z",
+        "ok": true,
+        "value": {
+          "retrievedAt": "2026-12-29T12:20:30Z",
+          "portfolio": {
+            "source": "alpaca_paper",
+            "cash": 100000,
+            "equity": 100000,
+            "buyingPower": 200000,
+            "allocatedBudget": 10000,
+            "positions": 0,
+            "openOrders": 0
+          },
+          "broker": {
+            "source": "trader-paperbroker",
+            "lastSync": "2026-12-29T12:20:30Z",
+            "orders": 0
+          },
+          "priceFreshness": {
+            "stale": 20
+          },
+          "priceKinds": {
+            "iex_quote_mid": 13,
+            "iex_latest_bar_close": 7
+          },
+          "secondsAfterRunClock": {
+            "AAPL": -55231,
+            "MSFT": -55231,
+            "NVDA": -53011,
+            "AMZN": -55291,
+            "GOOGL": -55231,
+            "META": -55231,
+            "TSLA": -53611,
+            "AVGO": -55231,
+            "COST": -55291,
+            "NFLX": -55230,
+            "JPM": -55291,
+            "V": -55231,
+            "JNJ": -55231,
+            "XOM": -55230,
+            "UNH": -55291,
+            "WMT": -55231,
+            "PG": -55231,
+            "HD": -55231,
+            "BAC": -55291,
+            "DIS": -55231
+          }
+        }
+      },
+      "validation": {
+        "ms": 8639,
+        "startedUtc": "2026-12-29T12:20:41.247Z",
+        "ok": true,
+        "value": {
+          "verdict": "BLOCK",
+          "reason": "no scanner setup. Entry was not considered.",
+          "reconciliation": "MATCHED",
+          "snapshotFresh": true,
+          "accountStatus": "ACTIVE",
+          "stages": [
+            {
+              "name": "account",
+              "status": "passed",
+              "reason": null
+            },
+            {
+              "name": "reconciliation",
+              "status": "passed",
+              "reason": null
+            },
+            {
+              "name": "scanner",
+              "status": "blocked",
+              "reason": "no scanner setup. Entry was not considered."
+            },
+            {
+              "name": "entry",
+              "status": "blocked",
+              "reason": "skipped because scanner did not pass"
+            },
+            {
+              "name": "exit",
+              "status": "blocked",
+              "reason": "skipped because scanner did not pass"
+            },
+            {
+              "name": "timemachine",
+              "status": "blocked",
+              "reason": "skipped because scanner did not pass"
+            },
+            {
+              "name": "budget",
+              "status": "blocked",
+              "reason": "skipped because scanner did not pass"
+            },
+            {
+              "name": "risk",
+              "status": "blocked",
+              "reason": "skipped because scanner did not pass"
+            },
+            {
+              "name": "integration",
+              "status": "blocked",
+              "reason": "no scanner setup. Entry was not considered."
+            },
+            {
+              "name": "buying_power",
+              "status": "skipped",
+              "reason": "no proposed order notional is available"
+            },
+            {
+              "name": "bracket",
+              "status": "skipped",
+              "reason": "no bracket was prepared"
+            },
+            {
+              "name": "paperbroker",
+              "status": "skipped",
+              "reason": "no Risk PASS order to prepare"
+            }
+          ],
+          "flags": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    }
+  ]
+}

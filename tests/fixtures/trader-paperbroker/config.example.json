@@ -1,0 +1,7 @@
+{
+  "paper_only": true,
+  "submission_enabled": false,
+  "endpoint": "https://paper-api.alpaca.markets",
+  "request_timeout_ms": 10000,
+  "get_retry_limit": 1
+}

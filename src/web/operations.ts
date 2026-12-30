@@ -9,9 +9,8 @@ import { observeCollectorControl } from "../jforex/collectorResume.js";
 import { describeContinuityStep, readDemoCandleStore, readDemoRejections, type DemoCandleRecord } from "../jforex/demoCandleStore.js";
 import { activeDemoSeries } from "../jforex/demoCandleStore.js";
 import { DEFAULT_DEMO_CANDLE_STORE_PATH, readDemoSignalPanel } from "../jforex/demoSignalPanel.js";
-import { demoPlanningDiagnostics } from "../jforex/execution/diagnostics.js";
-import { DEFAULT_DEMO_DATABASE_PATH, readEmergencyHalt } from "../jforex/execution/store.js";
-import { LAST_READ_ONLY_DEMO_OBSERVATION } from "../jforex/lastReadOnlyObservation.js";
+import { DEFAULT_DEMO_DATABASE_PATH, readEmergencyHalt } from "../jforex/emergencyHalt.js";
+import { LAST_READ_ONLY_DEMO_OBSERVATION, lastObservationFreshness } from "../jforex/lastReadOnlyObservation.js";
 import { evaluateClosedCandleStrategies, MINIMUM_BARS } from "../jforex/liveCandles.js";
 import { createLiveQuoteProvider } from "../market/liveQuote.js";
 import { DEFAULT_RISK_LIMITS, type RiskLimits } from "../risk/limits.js";
@@ -26,6 +25,7 @@ export type TaskView = {
   registered: boolean;
   state: "ready" | "running" | "disabled" | "not_registered" | "unknown";
   statusText: string | null;
+  lastResult?: number | null;
 };
 
 export type OperationsInput = {
@@ -44,7 +44,7 @@ export async function readOperationalOverview(input: OperationsInput) {
   const panel = readDemoSignalPanel(storePath, input.nowMs);
   const store = readDemoCandleStore(storePath);
   const rejections = readDemoRejections(storePath);
-  const planning = demoPlanningDiagnostics(input.nowMs);
+  const snapshotFreshness = lastObservationFreshness(input.nowMs);
   const quote = await createLiveQuoteProvider().quote("EURUSD", input.nowMs);
   const processes = safeProbe(input.collectors ?? defaultCollectors);
   const task = safeTask(input.task ?? defaultTask);
@@ -100,6 +100,8 @@ export async function readOperationalOverview(input: OperationsInput) {
       supervisorProcess: supervisorAlive,
       latestExit: exit,
       dashboardApi: "ok" as const,
+      sessionState: typeof progress?.sessionState === "string" ? progress.sessionState : null,
+      consecutiveSessionFailures: typeof progress?.consecutiveSessionFailures === "number" ? progress.consecutiveSessionFailures : null,
     },
     collectorControl: observeCollectorControl({
       nowMs: input.nowMs,
@@ -165,7 +167,7 @@ export async function readOperationalOverview(input: OperationsInput) {
         observedAt: LAST_READ_ONLY_DEMO_OBSERVATION.eurusdBrokerTimestamp,
         bid: LAST_READ_ONLY_DEMO_OBSERVATION.eurusdBid,
         ask: LAST_READ_ONLY_DEMO_OBSERVATION.eurusdAsk,
-        freshness: planning.eurusdQuoteFreshness,
+        freshness: snapshotFreshness.eurusd,
         usableForCurrentPreflight: false as const,
       },
     },
@@ -199,8 +201,8 @@ export async function readOperationalOverview(input: OperationsInput) {
       maxRiskPercent: limits.maxRiskPercent,
       maxLots: limits.maxLots,
       maxDailyLoss: limits.maxDailyLoss,
-      orderLifecycle: planning.orderLifecycle,
-      executionStatus: planning.executionStatus,
+      orderLifecycle: "NO_ORDER_SUBMISSION" as const,
+      executionStatus: "NOT_AUTHORIZED" as const,
     },
     events: eventsFrom(outputRoot, runs, rejections, input.nowMs),
   };
@@ -607,16 +609,18 @@ function defaultTask(): TaskView {
     });
     const status = /Status:\s+(.+)/i.exec(output)?.[1]?.trim().toLowerCase() ?? "";
     const stateText = /Scheduled Task State:\s+(.+)/i.exec(output)?.[1]?.trim().toLowerCase() ?? "";
+    const lastResultText = /Last Result:\s+(-?\d+)/i.exec(output)?.[1];
+    const lastResult = lastResultText === undefined ? null : Number(lastResultText);
     if (stateText.includes("disabled")) {
-      return { registered: true, state: "disabled", statusText: status || stateText };
+      return { registered: true, state: "disabled", statusText: status || stateText, lastResult };
     }
     if (status === "running") {
-      return { registered: true, state: "running", statusText: status };
+      return { registered: true, state: "running", statusText: status, lastResult };
     }
     if (status === "ready") {
-      return { registered: true, state: "ready", statusText: status };
+      return { registered: true, state: "ready", statusText: status, lastResult };
     }
-    return { registered: true, state: "unknown", statusText: status || null };
+    return { registered: true, state: "unknown", statusText: status || null, lastResult };
   } catch (error) {
     const message = error instanceof Error ? error.message : "";
     if (message.toLowerCase().includes("cannot find")) {

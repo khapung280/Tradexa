@@ -1,0 +1,731 @@
+{
+  "nowUtc": "2026-12-21T16:40:27.061Z",
+  "nowNy": "2026-12-21 11:40:27",
+  "weekday": "Mon",
+  "marketOpen": true,
+  "session": {
+    "closeHour": 16,
+    "earlyClose": null
+  },
+  "alpacaConfigOk": true,
+  "alpacaReason": null,
+  "provider": {
+    "providerId": "alpaca_iex",
+    "feed": "iex",
+    "available": true,
+    "reason": null,
+    "unofficial": false,
+    "note": "Alpaca IEX is a single-venue feed. It is not mixed with Yahoo bars in one evaluation."
+  },
+  "urlAllowed": true,
+  "liveHostRejected": false,
+  "live": [
+    {
+      "symbol": "TSLA",
+      "interval": "5m",
+      "mixedProviders": false,
+      "audit": {
+        "bars": 26,
+        "source": "alpaca_iex",
+        "feed": "iex",
+        "unofficial": false,
+        "granularity": "5m",
+        "firstNy": "2026-12-21 09:30",
+        "lastNy": "2026-12-21 11:35",
+        "firstIsOpen": true,
+        "missingVolume": 0,
+        "offGrid": 0,
+        "incomplete": 0,
+        "outOfOrder": 0,
+        "duplicates": 0,
+        "ohlcvPresent": true,
+        "issues": [],
+        "sessionDate": "2026-12-21"
+      },
+      "independent": {
+        "barsClosed": 26,
+        "formingPresent": false,
+        "pendingPresent": false,
+        "duplicates": 0,
+        "offGrid": 0,
+        "rangeBars": 3,
+        "rangeHigh": 406.02,
+        "rangeLow": 398.74,
+        "lastBarStart": "11:35",
+        "lastCloseAgeSec": 27,
+        "trigger": null,
+        "wickOnly": 0,
+        "equalClose": 0,
+        "incompleteExcluded": true
+      },
+      "engine": {
+        "status": "waiting",
+        "displayStatus": "WAITING",
+        "phase": "open",
+        "source": "alpaca_iex",
+        "feed": "iex",
+        "barsClosed": 26,
+        "rangeHigh": 406.02,
+        "rangeLow": 398.74,
+        "rangeBars": 3,
+        "lastBarStart": "11:35",
+        "triggerTime": null,
+        "triggerBarStart": null,
+        "triggerBarIndex": null,
+        "triggerLate": null,
+        "minutesSince": null,
+        "forming": null,
+        "volumeDisabled": true,
+        "ordersEnabled": false,
+        "reasonHasExplanation": true
+      },
+      "levelCrossCheck": {
+        "status": "waiting",
+        "triggerTime": null,
+        "triggerBarIndex": null,
+        "matchesOrbTrigger": true
+      },
+      "orbMatch": {
+        "rangeHighMatch": true,
+        "rangeLowMatch": true,
+        "triggerSlotMatch": true,
+        "statusTriggered": false,
+        "independentTriggered": false
+      }
+    },
+    {
+      "symbol": "TSLA",
+      "interval": "1m",
+      "mixedProviders": false,
+      "audit": {
+        "bars": 130,
+        "source": "alpaca_iex",
+        "feed": "iex",
+        "unofficial": false,
+        "granularity": "1m",
+        "firstNy": "2026-12-21 09:30",
+        "lastNy": "2026-12-21 11:39",
+        "firstIsOpen": true,
+        "missingVolume": 0,
+        "offGrid": 0,
+        "incomplete": 0,
+        "outOfOrder": 0,
+        "duplicates": 0,
+        "ohlcvPresent": true,
+        "issues": [],
+        "sessionDate": "2026-12-21"
+      },
+      "independent": {
+        "barsClosed": 130,
+        "formingPresent": false,
+        "pendingPresent": false,
+        "duplicates": 0,
+        "offGrid": 0,
+        "rangeBars": 15,
+        "rangeHigh": 406.02,
+        "rangeLow": 398.74,
+        "lastBarStart": "11:39",
+        "lastCloseAgeSec": 27,
+        "trigger": null,
+        "wickOnly": 0,
+        "equalClose": 0,
+        "incompleteExcluded": true
+      },
+      "engine": {
+        "status": "waiting",
+        "displayStatus": "WAITING",
+        "phase": "open",
+        "source": "alpaca_iex",
+        "feed": "iex",
+        "barsClosed": 130,
+        "rangeHigh": 406.02,
+        "rangeLow": 398.74,
+        "rangeBars": 15,
+        "lastBarStart": "11:39",
+        "triggerTime": null,
+        "triggerBarStart": null,
+        "triggerBarIndex": null,
+        "triggerLate": null,
+        "minutesSince": null,
+        "forming": null,
+        "volumeDisabled": true,
+        "ordersEnabled": false,
+        "reasonHasExplanation": true
+      },
+      "levelCrossCheck": {
+        "status": "waiting",
+        "triggerTime": null,
+        "triggerBarIndex": null,
+        "matchesOrbTrigger": true
+      },
+      "orbMatch": {
+        "rangeHighMatch": true,
+        "rangeLowMatch": true,
+        "triggerSlotMatch": true,
+        "statusTriggered": false,
+        "independentTriggered": false
+      }
+    },
+    {
+      "symbol": "AAPL",
+      "interval": "5m",
+      "mixedProviders": false,
+      "audit": {
+        "bars": 26,
+        "source": "alpaca_iex",
+        "feed": "iex",
+        "unofficial": false,
+        "granularity": "5m",
+        "firstNy": "2026-12-21 09:30",
+        "lastNy": "2026-12-21 11:35",
+        "firstIsOpen": true,
+        "missingVolume": 0,
+        "offGrid": 0,
+        "incomplete": 0,
+        "outOfOrder": 0,
+        "duplicates": 0,
+        "ohlcvPresent": true,
+        "issues": [],
+        "sessionDate": "2026-12-21"
+      },
+      "independent": {
+        "barsClosed": 26,
+        "formingPresent": false,
+        "pendingPresent": false,
+        "duplicates": 0,
+        "offGrid": 0,
+        "rangeBars": 3,
+        "rangeHigh": 341.43,
+        "rangeLow": 336.34,
+        "lastBarStart": "11:35",
+        "lastCloseAgeSec": 27,
+        "trigger": {
+          "barStart": "10:55",
+          "closeTime": "11:00 AM",
+          "slot": 17,
+          "closeAbove": true
+        },
+        "wickOnly": 0,
+        "equalClose": 0,
+        "incompleteExcluded": true
+      },
+      "engine": {
+        "status": "triggered",
+        "displayStatus": "TRIGGERED",
+        "phase": "open",
+        "source": "alpaca_iex",
+        "feed": "iex",
+        "barsClosed": 26,
+        "rangeHigh": 341.43,
+        "rangeLow": 336.34,
+        "rangeBars": 3,
+        "lastBarStart": "11:35",
+        "triggerTime": "11:00 AM",
+        "triggerBarStart": "10:55",
+        "triggerBarIndex": 17,
+        "triggerLate": true,
+        "minutesSince": 40,
+        "forming": null,
+        "volumeDisabled": true,
+        "ordersEnabled": false,
+        "reasonHasExplanation": true
+      },
+      "levelCrossCheck": {
+        "status": "triggered",
+        "triggerTime": "11:00 AM",
+        "triggerBarIndex": 17,
+        "matchesOrbTrigger": true
+      },
+      "orbMatch": {
+        "rangeHighMatch": true,
+        "rangeLowMatch": true,
+        "triggerSlotMatch": true,
+        "statusTriggered": true,
+        "independentTriggered": true
+      }
+    },
+    {
+      "symbol": "AAPL",
+      "interval": "1m",
+      "mixedProviders": false,
+      "audit": {
+        "bars": 130,
+        "source": "alpaca_iex",
+        "feed": "iex",
+        "unofficial": false,
+        "granularity": "1m",
+        "firstNy": "2026-12-21 09:30",
+        "lastNy": "2026-12-21 11:39",
+        "firstIsOpen": true,
+        "missingVolume": 0,
+        "offGrid": 0,
+        "incomplete": 0,
+        "outOfOrder": 0,
+        "duplicates": 0,
+        "ohlcvPresent": true,
+        "issues": [],
+        "sessionDate": "2026-12-21"
+      },
+      "independent": {
+        "barsClosed": 130,
+        "formingPresent": false,
+        "pendingPresent": false,
+        "duplicates": 0,
+        "offGrid": 0,
+        "rangeBars": 15,
+        "rangeHigh": 341.43,
+        "rangeLow": 336.34,
+        "lastBarStart": "11:39",
+        "lastCloseAgeSec": 27,
+        "trigger": {
+          "barStart": "10:55",
+          "closeTime": "10:56 AM",
+          "slot": 85,
+          "closeAbove": true
+        },
+        "wickOnly": 0,
+        "equalClose": 0,
+        "incompleteExcluded": true
+      },
+      "engine": {
+        "status": "triggered",
+        "displayStatus": "TRIGGERED",
+        "phase": "open",
+        "source": "alpaca_iex",
+        "feed": "iex",
+        "barsClosed": 130,
+        "rangeHigh": 341.43,
+        "rangeLow": 336.34,
+        "rangeBars": 15,
+        "lastBarStart": "11:39",
+        "triggerTime": "10:56 AM",
+        "triggerBarStart": "10:55",
+        "triggerBarIndex": 85,
+        "triggerLate": true,
+        "minutesSince": 44,
+        "forming": null,
+        "volumeDisabled": true,
+        "ordersEnabled": false,
+        "reasonHasExplanation": true
+      },
+      "levelCrossCheck": {
+        "status": "triggered",
+        "triggerTime": "10:56 AM",
+        "triggerBarIndex": 85,
+        "matchesOrbTrigger": true
+      },
+      "orbMatch": {
+        "rangeHighMatch": true,
+        "rangeLowMatch": true,
+        "triggerSlotMatch": true,
+        "statusTriggered": true,
+        "independentTriggered": true
+      }
+    },
+    {
+      "symbol": "JPM",
+      "interval": "5m",
+      "mixedProviders": false,
+      "audit": {
+        "bars": 26,
+        "source": "alpaca_iex",
+        "feed": "iex",
+        "unofficial": false,
+        "granularity": "5m",
+        "firstNy": "2026-12-21 09:30",
+        "lastNy": "2026-12-21 11:35",
+        "firstIsOpen": true,
+        "missingVolume": 0,
+        "offGrid": 0,
+        "incomplete": 0,
+        "outOfOrder": 0,
+        "duplicates": 0,
+        "ohlcvPresent": true,
+        "issues": [],
+        "sessionDate": "2026-12-21"
+      },
+      "independent": {
+        "barsClosed": 26,
+        "formingPresent": false,
+        "pendingPresent": false,
+        "duplicates": 0,
+        "offGrid": 0,
+        "rangeBars": 3,
+        "rangeHigh": 305.44,
+        "rangeLow": 303.68,
+        "lastBarStart": "11:35",
+        "lastCloseAgeSec": 27,
+        "trigger": {
+          "barStart": "10:40",
+          "closeTime": "10:45 AM",
+          "slot": 14,
+          "closeAbove": true
+        },
+        "wickOnly": 0,
+        "equalClose": 0,
+        "incompleteExcluded": true
+      },
+      "engine": {
+        "status": "triggered",
+        "displayStatus": "TRIGGERED",
+        "phase": "open",
+        "source": "alpaca_iex",
+        "feed": "iex",
+        "barsClosed": 26,
+        "rangeHigh": 305.44,
+        "rangeLow": 303.68,
+        "rangeBars": 3,
+        "lastBarStart": "11:35",
+        "triggerTime": "10:45 AM",
+        "triggerBarStart": "10:40",
+        "triggerBarIndex": 14,
+        "triggerLate": true,
+        "minutesSince": 55,
+        "forming": null,
+        "volumeDisabled": true,
+        "ordersEnabled": false,
+        "reasonHasExplanation": true
+      },
+      "levelCrossCheck": {
+        "status": "triggered",
+        "triggerTime": "10:45 AM",
+        "triggerBarIndex": 14,
+        "matchesOrbTrigger": true
+      },
+      "orbMatch": {
+        "rangeHighMatch": true,
+        "rangeLowMatch": true,
+        "triggerSlotMatch": true,
+        "statusTriggered": true,
+        "independentTriggered": true
+      }
+    },
+    {
+      "symbol": "JPM",
+      "interval": "1m",
+      "mixedProviders": false,
+      "audit": {
+        "bars": 124,
+        "source": "alpaca_iex",
+        "feed": "iex",
+        "unofficial": false,
+        "granularity": "1m",
+        "firstNy": "2026-12-21 09:30",
+        "lastNy": "2026-12-21 11:39",
+        "firstIsOpen": true,
+        "missingVolume": 0,
+        "offGrid": 0,
+        "incomplete": 0,
+        "outOfOrder": 0,
+        "duplicates": 0,
+        "ohlcvPresent": true,
+        "issues": [],
+        "sessionDate": "2026-12-21"
+      },
+      "independent": {
+        "barsClosed": 124,
+        "formingPresent": false,
+        "pendingPresent": false,
+        "duplicates": 0,
+        "offGrid": 0,
+        "rangeBars": 15,
+        "rangeHigh": 305.44,
+        "rangeLow": 303.68,
+        "lastBarStart": "11:39",
+        "lastCloseAgeSec": 27,
+        "trigger": {
+          "barStart": "10:44",
+          "closeTime": "10:45 AM",
+          "slot": 74,
+          "closeAbove": true
+        },
+        "wickOnly": 0,
+        "equalClose": 0,
+        "incompleteExcluded": true
+      },
+      "engine": {
+        "status": "triggered",
+        "displayStatus": "TRIGGERED",
+        "phase": "open",
+        "source": "alpaca_iex",
+        "feed": "iex",
+        "barsClosed": 124,
+        "rangeHigh": 305.44,
+        "rangeLow": 303.68,
+        "rangeBars": 15,
+        "lastBarStart": "11:39",
+        "triggerTime": "10:45 AM",
+        "triggerBarStart": "10:44",
+        "triggerBarIndex": 74,
+        "triggerLate": true,
+        "minutesSince": 55,
+        "forming": null,
+        "volumeDisabled": true,
+        "ordersEnabled": false,
+        "reasonHasExplanation": true
+      },
+      "levelCrossCheck": {
+        "status": "triggered",
+        "triggerTime": "10:45 AM",
+        "triggerBarIndex": 74,
+        "matchesOrbTrigger": true
+      },
+      "orbMatch": {
+        "rangeHighMatch": true,
+        "rangeLowMatch": true,
+        "triggerSlotMatch": true,
+        "statusTriggered": true,
+        "independentTriggered": true
+      }
+    },
+    {
+      "symbol": "MSFT",
+      "interval": "5m",
+      "mixedProviders": false,
+      "audit": {
+        "bars": 26,
+        "source": "alpaca_iex",
+        "feed": "iex",
+        "unofficial": false,
+        "granularity": "5m",
+        "firstNy": "2026-12-21 09:30",
+        "lastNy": "2026-12-21 11:35",
+        "firstIsOpen": true,
+        "missingVolume": 0,
+        "offGrid": 0,
+        "incomplete": 0,
+        "outOfOrder": 0,
+        "duplicates": 0,
+        "ohlcvPresent": true,
+        "issues": [],
+        "sessionDate": "2026-12-21"
+      },
+      "independent": {
+        "barsClosed": 26,
+        "formingPresent": false,
+        "pendingPresent": false,
+        "duplicates": 0,
+        "offGrid": 0,
+        "rangeBars": 3,
+        "rangeHigh": 464.64,
+        "rangeLow": 460.04,
+        "lastBarStart": "11:35",
+        "lastCloseAgeSec": 27,
+        "trigger": {
+          "barStart": "10:15",
+          "closeTime": "10:20 AM",
+          "slot": 9,
+          "closeAbove": true
+        },
+        "wickOnly": 0,
+        "equalClose": 0,
+        "incompleteExcluded": true
+      },
+      "engine": {
+        "status": "triggered",
+        "displayStatus": "TRIGGERED",
+        "phase": "open",
+        "source": "alpaca_iex",
+        "feed": "iex",
+        "barsClosed": 26,
+        "rangeHigh": 464.64,
+        "rangeLow": 460.04,
+        "rangeBars": 3,
+        "lastBarStart": "11:35",
+        "triggerTime": "10:20 AM",
+        "triggerBarStart": "10:15",
+        "triggerBarIndex": 9,
+        "triggerLate": true,
+        "minutesSince": 80,
+        "forming": null,
+        "volumeDisabled": true,
+        "ordersEnabled": false,
+        "reasonHasExplanation": true
+      },
+      "levelCrossCheck": {
+        "status": "triggered",
+        "triggerTime": "10:20 AM",
+        "triggerBarIndex": 9,
+        "matchesOrbTrigger": true
+      },
+      "orbMatch": {
+        "rangeHighMatch": true,
+        "rangeLowMatch": true,
+        "triggerSlotMatch": true,
+        "statusTriggered": true,
+        "independentTriggered": true
+      }
+    },
+    {
+      "symbol": "MSFT",
+      "interval": "1m",
+      "mixedProviders": false,
+      "audit": {
+        "bars": 130,
+        "source": "alpaca_iex",
+        "feed": "iex",
+        "unofficial": false,
+        "granularity": "1m",
+        "firstNy": "2026-12-21 09:30",
+        "lastNy": "2026-12-21 11:39",
+        "firstIsOpen": true,
+        "missingVolume": 0,
+        "offGrid": 0,
+        "incomplete": 0,
+        "outOfOrder": 0,
+        "duplicates": 0,
+        "ohlcvPresent": true,
+        "issues": [],
+        "sessionDate": "2026-12-21"
+      },
+      "independent": {
+        "barsClosed": 130,
+        "formingPresent": false,
+        "pendingPresent": false,
+        "duplicates": 0,
+        "offGrid": 0,
+        "rangeBars": 15,
+        "rangeHigh": 464.64,
+        "rangeLow": 460.04,
+        "lastBarStart": "11:39",
+        "lastCloseAgeSec": 27,
+        "trigger": {
+          "barStart": "10:17",
+          "closeTime": "10:18 AM",
+          "slot": 47,
+          "closeAbove": true
+        },
+        "wickOnly": 0,
+        "equalClose": 0,
+        "incompleteExcluded": true
+      },
+      "engine": {
+        "status": "triggered",
+        "displayStatus": "TRIGGERED",
+        "phase": "open",
+        "source": "alpaca_iex",
+        "feed": "iex",
+        "barsClosed": 130,
+        "rangeHigh": 464.64,
+        "rangeLow": 460.04,
+        "rangeBars": 15,
+        "lastBarStart": "11:39",
+        "triggerTime": "10:18 AM",
+        "triggerBarStart": "10:17",
+        "triggerBarIndex": 47,
+        "triggerLate": true,
+        "minutesSince": 82,
+        "forming": null,
+        "volumeDisabled": true,
+        "ordersEnabled": false,
+        "reasonHasExplanation": true
+      },
+      "levelCrossCheck": {
+        "status": "triggered",
+        "triggerTime": "10:18 AM",
+        "triggerBarIndex": 47,
+        "matchesOrbTrigger": true
+      },
+      "orbMatch": {
+        "rangeHighMatch": true,
+        "rangeLowMatch": true,
+        "triggerSlotMatch": true,
+        "statusTriggered": true,
+        "independentTriggered": true
+      }
+    }
+  ],
+  "failures": {
+    "missingCredentials": {
+      "displayStatus": "DATA_UNAVAILABLE",
+      "status": "no-data",
+      "ordersEnabled": false
+    },
+    "invalidCredentials": {
+      "displayStatus": "DATA_UNAVAILABLE",
+      "reason": "invalid_credentials"
+    },
+    "timeout": {
+      "displayStatus": "DATA_UNAVAILABLE",
+      "status": "no-data",
+      "trigger": null
+    },
+    "rateLimit": {
+      "displayStatus": "DATA_UNAVAILABLE",
+      "attempts": 3,
+      "trigger": null
+    },
+    "empty": {
+      "displayStatus": "NO_DATA",
+      "status": "no-data",
+      "trigger": null
+    },
+    "partial": {
+      "displayStatus": "DATA_UNAVAILABLE",
+      "trigger": null
+    },
+    "missingVolume": {
+      "status": "waiting",
+      "displayStatus": "WAITING",
+      "invented": false,
+      "reasonMentionsVolume": true
+    },
+    "staleOrLater": {
+      "displayStatus": "WAITING",
+      "status": "waiting",
+      "late": null,
+      "phase": "open"
+    },
+    "duplicates": {
+      "duplicates": 1
+    },
+    "outOfOrder": {
+      "statusMatch": true,
+      "triggerMatch": true
+    },
+    "incomplete": {
+      "formingBarPresent": false,
+      "lastClosedIsForming": false,
+      "triggerOnForming": false
+    },
+    "marketClosed": {
+      "displayStatus": "MARKET_CLOSED",
+      "status": "no-data",
+      "trigger": null
+    },
+    "fixtureRules": {
+      "orbTriggerTime": "10:15 AM",
+      "equalOrWickWaiting": "waiting",
+      "equalLastCloseEqualsRangeHigh": true
+    }
+  },
+  "persistence": {
+    "keptTriggered": true,
+    "recoveredStatus": "triggered",
+    "recoveredBarIndex": 8,
+    "alreadyTriggered": true,
+    "watchRestartNoDuplicate": true,
+    "watchStoppedOnTrigger": true
+  },
+  "watchlist": {
+    "source": "watchlist",
+    "triggered": 0,
+    "rows": [
+      {
+        "symbol": "TSLA",
+        "status": "WAITING",
+        "source": "alpaca_iex",
+        "feed": "iex",
+        "error": null
+      }
+    ],
+    "monitoringNote": "Watchlist checks are read-only. Monitoring pauses if the computer or dashboard process stops. No order was placed."
+  },
+  "singleSymbol": {
+    "status": "WAITING",
+    "source": "alpaca_iex",
+    "feed": "iex",
+    "ordersEnabled": false
+  },
+  "secretsPresentInOutput": false
+}

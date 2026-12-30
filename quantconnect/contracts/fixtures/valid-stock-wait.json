@@ -1,0 +1,18 @@
+{
+  "contract_version": "tradexa.qc.signal.v1",
+  "symbol": "TSLA",
+  "asset_class": "us_equity",
+  "timeframe": "5m",
+  "signal": "WAIT",
+  "model_id": "qc-stock-research-placeholder",
+  "model_version": "0.0.0-fixture",
+  "signal_timestamp": "2026-12-18T15:05:00.000Z",
+  "data_timestamp": "2026-12-18T15:00:00.000Z",
+  "data_source": "fixture",
+  "validation_status": "INSUFFICIENT_DATA",
+  "evidence": {
+    "note": "QC2 fixture only. Genuine TSLA history is not present.",
+    "feed_required_for_tradexa_stock_path": "iex"
+  },
+  "execution_authorized": false
+}

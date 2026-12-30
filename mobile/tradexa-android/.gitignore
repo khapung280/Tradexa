@@ -1,0 +1,15 @@
+/.gradle/
+/build/
+**/build/
+/local.properties
+/local.network.properties
+/.idea/
+*.iml
+.DS_Store
+captures/
+*.jks
+*.keystore
+
+# Private network address. Overrides the config in src/main.
+/app/src/debug/res/xml/network_security_config.xml
+/app/src/release/res/xml/network_security_config.xml

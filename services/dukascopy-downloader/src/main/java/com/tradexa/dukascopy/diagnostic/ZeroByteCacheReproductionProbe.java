@@ -11,6 +11,7 @@ import com.dukascopy.api.JFException;
 import com.dukascopy.api.OfferSide;
 import com.dukascopy.api.Period;
 import com.dukascopy.api.system.ClientFactory;
+import com.tradexa.dukascopy.StandaloneBrokerLaunch;
 import com.dukascopy.api.system.IClient;
 import com.dukascopy.api.system.ISystemListener;
 import com.dukascopy.dds2.greed.util.FilePathManager;
@@ -55,6 +56,7 @@ public class ZeroByteCacheReproductionProbe {
     private static final String END_TEXT = "2024-05-21 23:59:00";
 
     public static void main(String[] args) throws Exception {
+        StandaloneBrokerLaunch.refuse();
         if (args.length != 0) {
             System.out.println("FAIL: Usage: ZeroByteCacheReproductionProbe");
             System.exit(2);

@@ -191,4 +191,48 @@ describe("DEMO collection run plan", () => {
     expect(exit).toContain("h1_continuity_failure");
     expect(readFileSync(storePath, "utf8").trim().split("\n")).toHaveLength(2);
   });
+
+  it("does not stop after one disconnected probe and does stop after three", async () => {
+    const directory = root();
+    const storePath = join(directory, "store.jsonl");
+    let calls = 0;
+    const client = fakeClient();
+    client.getStatus = async () => {
+      calls += 1;
+      return calls === 1 ? { connection: "disconnected", code: "disconnect" } : { connection: "connected" };
+    };
+    const recovered = await runAuthorizedDemoCollection({
+      env: authorized("run-suspected"),
+      outputRoot: directory,
+      storePath,
+      maxPolls: 2,
+      handleSignals: false,
+      sleep: async () => undefined,
+      log() {
+        return undefined;
+      },
+      startClient: () => Promise.resolve(client),
+    });
+    expect(recovered).toBe(0);
+    expect(readFileSync(join(directory, "run-suspected", "exit.json"), "utf8")).toContain("poll_limit");
+
+    const failedDir = root();
+    const failedStore = join(failedDir, "store.jsonl");
+    const failing = fakeClient();
+    failing.getStatus = async () => ({ connection: "disconnected", code: "disconnect" });
+    const failed = await runAuthorizedDemoCollection({
+      env: authorized("run-disconnected"),
+      outputRoot: failedDir,
+      storePath: failedStore,
+      handleSignals: false,
+      sleep: async () => undefined,
+      log() {
+        return undefined;
+      },
+      startClient: () => Promise.resolve(failing),
+    });
+    expect(failed).toBe(3);
+    expect(readFileSync(join(failedDir, "run-disconnected", "exit.json"), "utf8")).toContain("session_not_connected");
+    expect(failing.stopped).toBe(true);
+  });
 });

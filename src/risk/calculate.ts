@@ -14,6 +14,26 @@ function readAccountCurrency(request: RiskRequest): string | null {
   return currency.length > 0 ? currency : null;
 }
 
+const UNIT_GRID_TOLERANCE = 1e-6;
+
+/**
+ * A size a fraction of a unit above the lot cap is the same integer unit count.
+ * A size at least one tradable unit above the cap stays rejected and is not reduced to the cap.
+ */
+function alignLotBoundary(lots: number, maxLots: number, unitsPerLot: number): number | null {
+  if (lots <= maxLots) {
+    return lots;
+  }
+  const units = lots * unitsPerLot;
+  const maxUnits = maxLots * unitsPerLot;
+  const nearestUnits = Math.round(units);
+  const onUnitGrid = Number.isFinite(units) && Math.abs(units - nearestUnits) <= UNIT_GRID_TOLERANCE;
+  if (!onUnitGrid || nearestUnits > maxUnits) {
+    return null;
+  }
+  return nearestUnits / unitsPerLot;
+}
+
 function readQuoteToAccountRate(request: RiskRequest): number | null {
   if (!("quoteToAccountRate" in request) || request.quoteToAccountRate === undefined) {
     return null;
@@ -72,8 +92,9 @@ export function calculateRisk(
   const pipValueQuotePerLot = pair.unitsPerLot * pair.pipSize;
   const pipValueAccountPerLot = pipValueQuotePerLot * quoteToAccountRate;
   const riskAmount = request.accountBalance * (request.riskPercent / 100);
-  const positionSizeLots = riskAmount / (request.stopLossPips * pipValueAccountPerLot);
-  if (positionSizeLots > limits.maxLots) {
+  const rawLots = riskAmount / (request.stopLossPips * pipValueAccountPerLot);
+  const positionSizeLots = alignLotBoundary(rawLots, limits.maxLots, pair.unitsPerLot);
+  if (positionSizeLots === null) {
     return { ok: false, error: "lot_size_limit" };
   }
 

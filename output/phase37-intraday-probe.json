@@ -1,0 +1,61 @@
+{
+  "nowUtc": "2026-12-21T16:30:17.655Z",
+  "alpacaConfigOk": true,
+  "alpacaReason": null,
+  "alpaca": [
+    {
+      "symbol": "TSLA",
+      "timeframe": "5Min",
+      "status": 200,
+      "bars": 24,
+      "firstUtc": "2026-12-21T14:30:00Z",
+      "lastUtc": "2026-12-21T16:25:00Z",
+      "error": null
+    },
+    {
+      "symbol": "TSLA",
+      "timeframe": "1Min",
+      "status": 200,
+      "bars": 120,
+      "firstUtc": "2026-12-21T14:30:00Z",
+      "lastUtc": "2026-12-21T16:29:00Z",
+      "error": null
+    },
+    {
+      "symbol": "AAPL",
+      "timeframe": "5Min",
+      "status": 200,
+      "bars": 24,
+      "firstUtc": "2026-12-21T14:30:00Z",
+      "lastUtc": "2026-12-21T16:25:00Z",
+      "error": null
+    },
+    {
+      "symbol": "JPM",
+      "timeframe": "5Min",
+      "status": 200,
+      "bars": 24,
+      "firstUtc": "2026-12-21T14:30:00Z",
+      "lastUtc": "2026-12-21T16:25:00Z",
+      "error": null
+    }
+  ],
+  "yahoo": [
+    {
+      "symbol": "TSLA",
+      "interval": "5m",
+      "status": 200,
+      "bars": 26,
+      "granularity": "5m",
+      "error": null
+    },
+    {
+      "symbol": "TSLA",
+      "interval": "1m",
+      "status": 200,
+      "bars": 122,
+      "granularity": "1m",
+      "error": null
+    }
+  ]
+}

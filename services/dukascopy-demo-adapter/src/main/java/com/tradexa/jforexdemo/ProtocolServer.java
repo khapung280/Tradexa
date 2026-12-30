@@ -26,6 +26,8 @@ public final class ProtocolServer {
     private volatile String accountType = null;
     private volatile Boolean global = null;
     private volatile String code = "idle";
+    private volatile String failureClass = null;
+    private volatile String failureMessage = null;
     private volatile AccountSnapshot account = null;
     private volatile EurusdFacts instrument = null;
     private volatile QuoteCheck quote = null;
@@ -140,9 +142,19 @@ public final class ProtocolServer {
                 try {
                 active.open(new DemoSession.SessionEvents() {
             @Override
+            public void onFailureDetail(String exceptionClass, String sanitizedMessage) {
+                if (generation != sessionGeneration) {
+                    return;
+                }
+                noteFailure(exceptionClass, sanitizedMessage);
+            }
+
             public void onStatus(String nextConnection, String nextType, Boolean nextGlobal, String nextCode) {
                 if (generation != sessionGeneration) {
                     return;
+                }
+                if ("connecting".equals(nextConnection) || "connected".equals(nextConnection)) {
+                    clearFailure();
                 }
                 connection = nextConnection;
                 accountType = nextType;
@@ -263,7 +275,9 @@ public final class ProtocolServer {
                 }
             }
         }
-        send(response(id, "connected".equals(connection), code, connection));
+        Map<String, Object> reply = response(id, "connected".equals(connection), code, connection);
+        attachFailure(reply);
+        send(reply);
     }
 
     private void instrument(String id, String symbol) {
@@ -342,7 +356,27 @@ public final class ProtocolServer {
         event.put("accountType", accountType);
         event.put("global", global);
         event.put("code", code);
+        attachFailure(event);
         return event;
+    }
+
+    private void noteFailure(String exceptionClass, String sanitizedMessage) {
+        failureClass = FailureDetail.className(exceptionClass);
+        failureMessage = FailureDetail.message(sanitizedMessage, null, null);
+    }
+
+    private void clearFailure() {
+        failureClass = null;
+        failureMessage = null;
+    }
+
+    private void attachFailure(Map<String, Object> message) {
+        if (failureClass != null) {
+            message.put("exceptionClass", failureClass);
+        }
+        if (failureMessage != null) {
+            message.put("exceptionMessage", failureMessage);
+        }
     }
 
     private Map<String, Object> accountEvent(AccountSnapshot snapshot) {
